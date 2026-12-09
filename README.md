@@ -1,0 +1,45 @@
+# 마음테스트 — 심리테스트 사이트
+
+빌드 과정이 필요 없는 정적 사이트(HTML/CSS/JS)입니다. 무료 호스팅에 그대로 올리면 됩니다.
+
+## 구조
+```
+index.html      메인 (테스트 목록)
+test.html       테스트 진행 + 결과 (?t=테스트ID&r=결과키 로 결과 공유)
+about.html      사이트 소개 (애드센스 심사용)
+privacy.html    개인정보처리방침 (애드센스 필수)
+js/config.js    ★ 설정: 도메인, 애드센스, GA, 카카오 키
+js/tests.js     ★ 테스트 데이터 (여기에 추가하면 자동으로 목록에 뜸)
+js/app.js       동작 로직
+ads.txt         애드센스 승인 후 pub ID로 교체
+```
+
+## 로컬 실행
+```
+cd simtest && python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## 배포 (무료)
+- **Cloudflare Pages / Netlify**: 폴더를 드래그 앤 드롭하면 끝
+- **GitHub Pages**: 저장소에 올리고 Settings → Pages
+- 도메인은 꼭 구매해서 연결하세요 (연 1~2만 원). 애드센스 승인에 유리합니다.
+
+## 수익화 순서
+1. 배포 + 도메인 연결 → `config.js`의 `siteUrl`, `robots.txt` 도메인 수정
+2. 테스트를 **최소 15~20개 이상**으로 늘리기 (콘텐츠가 적으면 애드센스 거절됨)
+3. Google Search Console 등록, 네이버 서치어드바이저 등록
+4. Google AdSense 신청 → 승인되면
+   - `config.js` → `adsenseClient: 'ca-pub-...'`, `adSlots`에 광고 단위 ID 입력
+   - `ads.txt`의 `pub-0000000000000000`을 본인 ID로 교체
+5. (선택) 카카오 개발자센터에서 JS 키 발급 → `kakaoKey` 입력, 사이트 도메인 등록
+6. 1200×630 공유 이미지를 `og.png`로 추가
+
+## 테스트 추가 방법
+`js/tests.js` 배열에 객체 하나 추가:
+- `questions[].a` = `[보기 문구, { 결과키: 점수 }]`
+- `results` 에 결과키별 내용 작성, `good`/`bad`는 궁합 결과키
+
+## 주의
+- 광고를 클릭 유도하거나 버튼 바로 옆에 붙이면 애드센스 정책 위반 → 계정 정지될 수 있음
+- 기존 사이트(푸망 등)의 테스트 문구·이미지를 복사하지 말 것 (저작권)
