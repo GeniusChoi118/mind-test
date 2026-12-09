@@ -60,3 +60,10 @@ cd simtest && python3 -m http.server 8000
 ## 주의
 - 광고를 클릭 유도하거나 버튼 바로 옆에 붙이면 애드센스 정책 위반 → 계정 정지될 수 있음
 - 기존 사이트(푸망 등)의 테스트 문구·이미지를 복사하지 말 것 (저작권)
+
+## 테스트별 페이지 · 공유 이미지 · 칼럼
+- 테스트 주소는 `사이트주소/<테스트id>/` 예요. 예전 주소(`test.html?t=id`)는 자동으로 새 주소로 이동해요.
+- `./bump-version.sh` 를 실행하면 `tools/build-pages.js` 가 함께 돌아서 테스트별 페이지(`<id>/index.html`)와 `sitemap.xml` 을 다시 만들어요. 테스트를 추가·수정했다면 꼭 실행하세요.
+- 공유 미리보기 이미지(`og/<id>.png`)는 `tools/make-og.js` 로 만들어요. (Playwright 필요, 로컬 서버를 8765 포트로 켠 뒤 실행)
+- 심리 칼럼은 `articles/` 폴더에 있어요. 새 글은 기존 글 파일을 복사해서 내용만 바꾸고, `articles/index.html` 목록에 추가하세요.
+- 문의 메일은 `js/config.js` 의 `contactEmail` 에 넣으면 문의하기 페이지에 표시돼요.

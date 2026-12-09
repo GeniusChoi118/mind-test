@@ -253,3 +253,20 @@ a.chip:hover { color: var(--ink); }
 .meter-lb i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .meter-lb em { font-style: normal; font-size: 11px; opacity: .8; font-variant-numeric: tabular-nums; }
 .card .pic { box-shadow: 0 1px 0 var(--line); }
+
+/* 심리 칼럼 */
+.col-sec { margin-top: 40px; }
+.col-sec small a { color: var(--muted); }
+.col-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.col-list a { display: block; padding: 18px; border-radius: 18px; background: var(--surface); }
+.col-list b { display: block; font-size: 16px; }
+.col-list span { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+.art-list { list-style: none; padding: 0 !important; gap: 12px !important; }
+.art-list li { padding: 16px 18px; border-radius: 16px; background: var(--surface); }
+.art-list a { text-decoration: none !important; color: var(--ink) !important; }
+.doc .btn { text-decoration: none; }
+.static-intro h1 { font-size: 26px; margin: 6px 0 10px; }
+.static-intro h2 { font-size: 17px; margin: 20px 0 6px; }
+.static-intro ul, .static-intro ol { padding-left: 20px; }
+.doc p { margin: 0 0 12px; line-height: 1.75; }
+.doc ul + p, .doc h2 + p { margin-top: 4px; }

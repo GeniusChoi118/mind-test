@@ -10,12 +10,14 @@ window.SITE_CONFIG = {
   adSlots: {
     home: '',      // 메인 목록 중간
     quiz: '',      // 문제 화면 하단
-    loading: '',   // 결과 분석 중 화면
     result: '',    // 결과 화면
   },
 
   // Google Analytics 4 (선택) 예: 'G-XXXXXXXXXX'
   gaId: '',
+
+  // 문의 메일 (문의하기 페이지에 표시) 예: 'hello@example.com'
+  contactEmail: '',
 
   // 카카오톡 공유 (선택) — developers.kakao.com 에서 JavaScript 키 발급
   kakaoKey: '',

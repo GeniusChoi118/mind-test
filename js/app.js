@@ -20,7 +20,7 @@
   };
 
   function cardHTML(t) {
-    return `<a class="card" href="test.html?t=${t.id}">
+    return `<a class="card" href="${t.id}/">
       <div class="pic">${coverSVG(t)}${t.isNew ? '<span class="badge-new">NEW</span>' : ''}${isSci(t) ? '<span class="badge-sci">연구 기반</span>' : ''}</div>
       <h3>${esc(t.title)}</h3>
       <p class="meta">${esc(t.cat)} · ${qs(t).length}문항 · 약 ${mins(t)}분</p>
@@ -33,7 +33,7 @@
     const feat = TESTS.filter((t) => t.featured);
     const hero = $('#hero'), dots = $('#dots');
     hero.innerHTML = feat.map((t) => `
-      <a class="slide" href="test.html?t=${t.id}" style="--tc:${t.color}">
+      <a class="slide" href="${t.id}/" style="--tc:${t.color}">
         ${window.mangaWide && window.MANGA && MANGA[t.id] ? mangaWide(t) : thumbSVG(t)}
         <div class="txt">
           <span class="chip">${isSci(t) ? '연구 기반 · ' : ''}${esc(t.cat)}</span>
@@ -113,7 +113,14 @@
   // =============== 테스트 ===============
   function initTest() {
     const p = new URLSearchParams(location.search);
-    const test = TESTS.find((t) => t.id === p.get('t'));
+    // 예전 주소(test.html?t=id)는 테스트별 페이지(id/)로 이동
+    if (!window.TEST_ID) {
+      const id = p.get('t');
+      if (id && TESTS.some((t) => t.id === id)) { p.delete('t'); const q = p.toString(); location.replace(id + '/' + (q ? '?' + q : '')); }
+      else location.replace('index.html');
+      return;
+    }
+    const test = TESTS.find((t) => t.id === window.TEST_ID);
     if (!test) { location.replace('index.html'); return; }
     document.body.style.setProperty('--tc', test.color);
     const r = p.get('r');
@@ -135,7 +142,7 @@
 
   function showIntro(test) {
     setMeta(test.title, test.desc);
-    history.replaceState(null, '', `?t=${test.id}`);
+    history.replaceState(null, '', location.pathname);
     const keys = Object.keys(test.results);
     $('#app').innerHTML = `
       <section class="intro fade-in">
@@ -235,9 +242,7 @@
         <h2>결과를 분석하고 있어요</h2>
         <p id="msg">${msgs[0]}</p>
         <div class="progress"><i id="lbar" style="width:0"></i></div>
-      </section>
-      <div class="ad" id="ad-loading"></div>`;
-    renderAd($('#ad-loading'), 'loading');
+      </section>`;
     window.scrollTo(0, 0);
     requestAnimationFrame(() => { $('#lbar').style.transition = 'width 2.6s linear'; $('#lbar').style.width = '100%'; });
     let m = 0;
@@ -254,9 +259,9 @@
     const good = R.good && test.results[R.good], bad = R.bad && test.results[R.bad];
     const overall = score && (test.mode === 'total' ? avg(score) : isC(test) ? score.total : null);
     const L = isL(test);
-    const qsx = `?t=${test.id}&r=${key}` + (L && score ? '&s=' + Object.keys(test.dims).map((d) => score[d]).join('.') : '') + (isC(test) && score ? '&s=' + score.total : '');
-    const url = `${location.origin}${location.pathname}${qsx}`;
-    history.replaceState(null, '', qsx);
+    const qsx = `?r=${key}` + (L && score ? '&s=' + Object.keys(test.dims).map((d) => score[d]).join('.') : '') + (isC(test) && score ? '&s=' + score.total : '');
+    const url = `${C.siteUrl}/${test.id}/${qsx}`;
+    history.replaceState(null, '', location.pathname + qsx);
     setMeta(`${R.title} - ${test.title}`, R.sub);
     window.scrollTo(0, 0);
     document.body.style.setProperty('--rc', R.color);
@@ -287,7 +292,7 @@
         ${overall != null ? `<p class="r-score">${test.id === 'chrono' ? '아침형 지수' : '종합 점수'} <b>${overall}</b><small>/100</small></p>` : ''}
         <ul class="tags">${R.tags.map((t) => `<li>#${esc(t)}</li>`).join('')}</ul>
       </section>
-      ${fromLink ? `<div style="margin-top:14px"><a class="btn brand" href="test.html?t=${test.id}">나도 테스트 하기 ${ICON.arrow}</a></div>` : ''}
+      ${fromLink ? `<div style="margin-top:14px"><a class="btn brand" href="${test.id}/">나도 테스트 하기 ${ICON.arrow}</a></div>` : ''}
       ${distHTML}
       <div class="panel"><h2>${fromLink ? '이 유형은' : '나는 이런 사람'}</h2><p class="desc">${esc(R.desc)}</p></div>
       <div class="two">
@@ -300,8 +305,8 @@
       <div class="ad" id="ad-result"></div>
       ${good && bad ? `<div class="panel"><h2>${test.id === 'attach' ? '잘 맞는 유형 · 부딪히기 쉬운 유형' : '궁합'}</h2>
         <div class="match">
-          <a class="good" href="test.html?t=${test.id}&r=${R.good}"><span>${test.id === 'attach' ? '잘 맞는 유형' : '찰떡궁합'}</span>${mascotSVG(good.color, good.look)}<b>${esc(good.title)}</b></a>
-          <a class="bad" href="test.html?t=${test.id}&r=${R.bad}"><span>${test.id === 'attach' ? '부딪히기 쉬운 유형' : '환장궁합'}</span>${mascotSVG(bad.color, bad.look)}<b>${esc(bad.title)}</b></a>
+          <a class="good" href="${test.id}/?r=${R.good}"><span>${test.id === 'attach' ? '잘 맞는 유형' : '찰떡궁합'}</span>${mascotSVG(good.color, good.look)}<b>${esc(good.title)}</b></a>
+          <a class="bad" href="${test.id}/?r=${R.bad}"><span>${test.id === 'attach' ? '부딪히기 쉬운 유형' : '환장궁합'}</span>${mascotSVG(bad.color, bad.look)}<b>${esc(bad.title)}</b></a>
         </div>
       </div>` : ''}
       ${test.source ? `<div class="panel note"><h2>검사 안내</h2><p class="small">${esc(test.source)}</p><p class="small">이 결과는 자기 이해를 돕기 위한 참고 자료이며 의학적·심리학적 진단이 아니에요.</p></div>` : ''}
@@ -313,7 +318,7 @@
           <button class="btn" id="s-copy">${ICON.link} 링크 복사</button>
           <button class="btn" id="s-native">${ICON.share} 공유하기</button>
         </div>
-        <a class="btn" href="test.html?t=${test.id}">${ICON.retry} ${fromLink ? '나도 테스트 하기' : '테스트 다시 하기'}</a>
+        <a class="btn" href="${test.id}/">${ICON.retry} ${fromLink ? '나도 테스트 하기' : '테스트 다시 하기'}</a>
       </section>
       ${others.length ? `<h2 class="sec-title">이 테스트도 해보세요</h2><div class="grid">${others.slice(0, 4).map(cardHTML).join('')}</div>` : ''}
       <div class="ad" id="ad-result2"></div>`;
@@ -453,7 +458,7 @@
       if (!Kakao.isInitialized()) Kakao.init(C.kakaoKey);
       Kakao.Share.sendDefault({
         objectType: 'feed',
-        content: { title: `나는 ${R.title}`, description: test.title, imageUrl: C.siteUrl + '/og.png', link: { mobileWebUrl: url, webUrl: url } },
+        content: { title: `나는 ${R.title}`, description: test.title, imageUrl: `${C.siteUrl}/og/${test.id}.png`, link: { mobileWebUrl: url, webUrl: url } },
         buttons: [{ title: '나도 해보기', link: { mobileWebUrl: url, webUrl: url } }],
       });
       track('share', { method: 'kakao', test: test.id });
