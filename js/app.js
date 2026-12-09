@@ -1,55 +1,105 @@
 (function () {
   const C = window.SITE_CONFIG;
-  const $ = (s) => document.querySelector(s);
+  const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const mins = (t) => Math.max(1, Math.round(t.questions.length * 10 / 60));
+  const ICON = {
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+    retry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>',
+  };
 
   function cardHTML(t) {
-    return `<a class="test-card" href="test.html?t=${t.id}" style="--c:${t.color}">
-      <div class="thumb">${t.emoji}</div>
-      <div class="info"><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p></div>
+    return `<a class="card" href="test.html?t=${t.id}">
+      <div class="pic">${thumbSVG(t)}${t.isNew ? '<span class="badge-new">NEW</span>' : ''}</div>
+      <h3>${esc(t.title)}</h3>
+      <p class="meta">${esc(t.cat)} · ${t.questions.length}문항 · 약 ${mins(t)}분</p>
     </a>`;
   }
 
-  // ---------- 메인 페이지 ----------
+  // =============== 메인 ===============
   function initHome() {
-    const list = $('#test-list');
-    const html = [];
-    TESTS.forEach((t, i) => {
-      html.push(cardHTML(t));
-      if (i === 1) html.push('<div class="ad" data-ad="home"></div>'); // 2번째 카드 뒤 광고
-    });
-    if (TESTS.length < 2) html.push('<div class="ad" data-ad="home"></div>');
-    list.innerHTML = html.join('');
+    // 배너
+    const feat = TESTS.filter((t) => t.featured);
+    const hero = $('#hero'), dots = $('#dots');
+    hero.innerHTML = feat.map((t) => `
+      <a class="slide" href="test.html?t=${t.id}" style="--tc:${t.color}">
+        ${thumbSVG(t)}
+        <div class="txt">
+          <span class="chip">${esc(t.cat)}</span>
+          <h2>${esc(t.title)}</h2>
+          <p>${esc(t.desc)}</p>
+          <span class="go">테스트 하러 가기 ${ICON.arrow}</span>
+        </div>
+      </a>`).join('');
+    dots.innerHTML = feat.map((t, i) => `<button aria-label="${i + 1}번째 배너"${i ? '' : ' class="on"'}></button>`).join('');
+    const slides = [...hero.children];
+    let cur = 0, paused = false;
+    const go = (i) => { cur = (i + slides.length) % slides.length; hero.scrollTo({ left: slides[cur].offsetLeft - hero.offsetLeft - 20, behavior: 'smooth' }); };
+    [...dots.children].forEach((d, i) => d.onclick = () => go(i));
+    hero.addEventListener('scroll', () => {
+      const i = Math.round(hero.scrollLeft / (slides[0].offsetWidth + 12));
+      if (i !== cur) cur = i;
+      [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i));
+    }, { passive: true });
+    ['pointerdown', 'mouseenter', 'focusin'].forEach((e) => hero.addEventListener(e, () => paused = true));
+    hero.addEventListener('mouseleave', () => paused = false);
+    setInterval(() => { if (!paused && !document.hidden && slides.length > 1) go(cur + 1); }, 4500);
+
+    // 새로 나온 테스트
+    const fresh = TESTS.filter((t) => t.isNew);
+    if (fresh.length) $('#new-sec').innerHTML = `<h2 class="sec-title">새로 나온 테스트 <small>NEW</small></h2><div class="row">${fresh.map(cardHTML).join('')}</div>`;
+
+    // 카테고리 + 그리드
+    const cats = $('#cats');
+    const draw = (c) => {
+      const list = c === '전체' ? TESTS : TESTS.filter((t) => t.cat === c);
+      $('#grid-title').innerHTML = `${c === '전체' ? '전체 테스트' : esc(c) + ' 테스트'} <small>${list.length}개</small>`;
+      $('#grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">곧 새로운 테스트가 올라와요!</p>';
+      [...cats.children].forEach((b) => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    };
+    cats.innerHTML = CATEGORIES.map((c) => `<button role="tab" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+    cats.onclick = (e) => { const b = e.target.closest('button'); if (b) { draw(b.dataset.c); track('category', { name: b.dataset.c }); } };
+    draw('전체');
+
     document.querySelectorAll('[data-ad]').forEach((el) => renderAd(el, el.dataset.ad));
   }
 
-  // ---------- 테스트 페이지 ----------
+  // =============== 테스트 ===============
   function initTest() {
     const p = new URLSearchParams(location.search);
     const test = TESTS.find((t) => t.id === p.get('t'));
     if (!test) { location.replace('index.html'); return; }
-    document.documentElement.style.setProperty('--c', test.color);
-
+    document.body.style.setProperty('--tc', test.color);
     const r = p.get('r');
-    if (r && test.results[r]) { showResult(test, r, true); return; }
-    showIntro(test);
+    if (r && test.results[r]) showResult(test, r, null, true);
+    else showIntro(test);
   }
 
   function setMeta(title, desc) {
     document.title = title + ' | ' + C.siteName;
-    const d = document.querySelector('meta[name="description"]');
+    const d = $('meta[name="description"]');
     if (d) d.setAttribute('content', desc);
   }
 
   function showIntro(test) {
     setMeta(test.title, test.desc);
+    history.replaceState(null, '', `?t=${test.id}`);
+    const keys = Object.keys(test.results);
     $('#app').innerHTML = `
-      <section class="intro">
-        <div class="big-emoji">${test.emoji}</div>
+      <section class="intro fade-in">
+        <div class="cover">${thumbSVG(test)}</div>
         <h1>${esc(test.title)}</h1>
         <p class="lead">${esc(test.desc)}</p>
-        <p class="meta">총 ${test.questions.length}문항 · 약 1분</p>
-        <button class="btn primary" id="start">테스트 시작하기</button>
+        <div class="facts"><span class="chip">${esc(test.cat)}</span><span class="chip">${test.questions.length}문항</span><span class="chip">약 ${mins(test)}분</span><span class="chip">결과 ${keys.length}가지</span></div>
+        <div class="panel"><h2>이런 걸 알 수 있어요</h2><ul class="checks">${test.about.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
+        <div class="panel"><h2>${keys.length}가지 유형 중 나는 누구일까?</h2>
+          <div class="cast">${keys.map((k) => `<div>${mascotSVG('#c9c7c1', { ears: test.results[k].look.ears, eyes: 'dot' })}?</div>`).join('')}</div>
+        </div>
+        <div class="start-wrap"><button class="btn brand" id="start">테스트 시작하기 ${ICON.arrow}</button></div>
       </section>
       <div class="ad" id="ad-intro"></div>`;
     renderAd($('#ad-intro'), 'quiz');
@@ -57,130 +107,210 @@
   }
 
   function runQuiz(test) {
-    const score = {};
-    const history = [];
-    let i = 0;
-
+    const N = test.questions.length;
+    const picks = [];
+    let i = 0, busy = false;
     $('#app').innerHTML = `
       <section class="quiz">
-        <div class="progress"><div class="bar" id="bar"></div></div>
-        <div class="q-top"><button class="back" id="back" aria-label="이전 문제">←</button><span id="count"></span></div>
-        <h2 id="question"></h2>
-        <div class="answers" id="answers"></div>
+        <div class="q-head">
+          <button class="back" id="back" aria-label="이전 문제">${ICON.back}</button>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${N}"><i id="bar"></i></div>
+          <span class="q-count" id="count"></span>
+        </div>
+        <div id="qwrap"></div>
       </section>
       <div class="ad" id="ad-quiz"></div>`;
     renderAd($('#ad-quiz'), 'quiz');
+    window.scrollTo(0, 0);
 
     function draw() {
       const Q = test.questions[i];
-      $('#bar').style.width = (i / test.questions.length) * 100 + '%';
-      $('#count').textContent = `${i + 1} / ${test.questions.length}`;
-      $('#back').style.visibility = i === 0 ? 'hidden' : 'visible';
-      $('#question').textContent = Q.q;
-      const box = $('#answers');
-      box.innerHTML = '';
-      Q.a.forEach(([text, pts]) => {
-        const b = document.createElement('button');
-        b.className = 'btn answer';
-        b.textContent = text;
-        b.onclick = () => {
-          for (const k in pts) score[k] = (score[k] || 0) + pts[k];
-          history.push(pts);
-          i++;
-          if (i < test.questions.length) draw();
-          else finish();
-        };
-        box.appendChild(b);
-      });
-      box.classList.remove('fade'); void box.offsetWidth; box.classList.add('fade');
+      $('#bar').style.width = (i / N) * 100 + '%';
+      $('.progress').setAttribute('aria-valuenow', i);
+      $('#count').textContent = `${i + 1} / ${N}`;
+      $('#back').disabled = i === 0;
+      $('#qwrap').innerHTML = `
+        <div class="fade-in">
+          <div class="q-box"><div class="q-no">Q${i + 1}.</div><h2 class="q-text">${esc(Q.q)}</h2></div>
+          <div class="answers">${Q.a.map((a, j) => `<button class="answer${picks[i] === j ? ' picked' : ''}" data-j="${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(a[0])}</span></button>`).join('')}</div>
+        </div>`;
+      busy = false;
     }
 
-    $('#back').onclick = () => {
-      if (!i) return;
-      const pts = history.pop();
-      for (const k in pts) score[k] -= pts[k];
-      i--; draw();
+    $('#qwrap').onclick = (e) => {
+      const b = e.target.closest('.answer');
+      if (!b || busy) return;
+      busy = true;
+      picks[i] = +b.dataset.j;
+      b.classList.add('picked');
+      setTimeout(() => { i++; i < N ? draw() : finish(); }, 220);
     };
+    $('#back').onclick = () => { if (i > 0 && !busy) { i--; draw(); } };
 
     function finish() {
-      const keys = Object.keys(test.results);
+      const score = {};
+      Object.keys(test.results).forEach((k) => score[k] = 0);
+      picks.forEach((j, qi) => { const pts = test.questions[qi].a[j][1]; for (const k in pts) score[k] += pts[k]; });
+      const keys = Object.keys(score);
       let best = keys[0];
-      keys.forEach((k) => { if ((score[k] || 0) > (score[best] || 0)) best = k; });
-      showLoading(test, best);
+      keys.forEach((k) => { if (score[k] > score[best]) best = k; });
+      showLoading(test, best, score);
     }
-
     draw();
   }
 
-  function showLoading(test, key) {
+  function showLoading(test, key, score) {
+    const R = test.results[key];
+    const msgs = ['답변 패턴을 살펴보는 중…', '성향 분포를 계산하는 중…', '나와 닮은 캐릭터를 찾는 중…'];
     $('#app').innerHTML = `
       <section class="loading">
-        <div class="spinner"></div>
-        <p>결과를 분석하고 있어요…</p>
+        ${mascotSVG('#c9c7c1', { ears: R.look.ears, eyes: 'dot' })}
+        <h2>결과를 분석하고 있어요</h2>
+        <p id="msg">${msgs[0]}</p>
+        <div class="progress"><i id="lbar" style="width:0"></i></div>
       </section>
       <div class="ad" id="ad-loading"></div>`;
     renderAd($('#ad-loading'), 'loading');
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => { $('#lbar').style.transition = 'width 2.6s linear'; $('#lbar').style.width = '100%'; });
+    let m = 0;
+    const iv = setInterval(() => { m++; if (msgs[m]) $('#msg').textContent = msgs[m]; }, 900);
     setTimeout(() => {
+      clearInterval(iv);
       track('test_complete', { test: test.id, result: key });
-      showResult(test, key, false);
-    }, 2500);
+      showResult(test, key, score, false);
+    }, 2800);
   }
 
-  function showResult(test, key, fromLink) {
+  function showResult(test, key, score, fromLink) {
     const R = test.results[key];
-    const good = test.results[R.good];
-    const bad = test.results[R.bad];
+    const good = test.results[R.good], bad = test.results[R.bad];
     const url = `${location.origin}${location.pathname}?t=${test.id}&r=${key}`;
     history.replaceState(null, '', `?t=${test.id}&r=${key}`);
     setMeta(`${R.title} - ${test.title}`, R.sub);
     window.scrollTo(0, 0);
+    document.body.style.setProperty('--rc', R.color);
 
-    const others = TESTS.filter((t) => t.id !== test.id).map(cardHTML).join('');
+    // 성향 분포: 직접 푼 경우 실제 점수, 공유 링크로 들어온 경우 분포 생략
+    let distHTML = '';
+    if (score) {
+      const total = Object.values(score).reduce((a, b) => a + b, 0) || 1;
+      const rows = Object.keys(score).map((k) => ({ k, p: Math.round((score[k] / total) * 100) })).sort((a, b) => b.p - a.p);
+      distHTML = `<div class="panel"><h2>나의 성향 분포</h2><div class="dist">${rows.map((r) => {
+        const T = test.results[r.k];
+        return `<div class="d${r.k === key ? ' me' : ''}">${mascotSVG(T.color, T.look)}<div><div class="nm">${esc(T.title)}</div><div class="track"><div class="fill" data-w="${r.p}" style="background:${T.color}"></div></div></div><div class="pc">${r.p}%</div></div>`;
+      }).join('')}</div></div>`;
+    }
+    const others = TESTS.filter((t) => t.id !== test.id);
 
     $('#app').innerHTML = `
-      <section class="result">
-        ${fromLink ? `<p class="shared-note">친구가 공유한 결과예요</p>` : `<p class="label">나의 결과는</p>`}
-        <div class="big-emoji">${R.emoji}</div>
+      <section class="r-hero">
+        ${fromLink ? '<span class="shared-note">친구가 공유한 결과예요</span>' : ''}
+        <p class="r-test">${esc(test.title)}</p>
+        ${mascotSVG(R.color, R.look)}
+        <p class="r-you">${fromLink ? '이 친구는' : '당신은'}</p>
         <h1>${esc(R.title)}</h1>
-        <p class="lead">${esc(R.sub)}</p>
-        <div class="box"><p>${esc(R.desc)}</p></div>
-        <ul class="traits">${R.traits.map((t) => `<li>#${esc(t)}</li>`).join('')}</ul>
-        ${R.place ? `<p class="place">${esc(R.place)}</p>` : ''}
-        <div class="match">
-          <div><span>찰떡궁합</span><b>${good.emoji}</b><small>${esc(good.title)}</small></div>
-          <div><span>환장궁합</span><b>${bad.emoji}</b><small>${esc(bad.title)}</small></div>
-        </div>
+        <p class="r-sub">${esc(R.sub)}</p>
+        <ul class="tags">${R.tags.map((t) => `<li>#${esc(t)}</li>`).join('')}</ul>
       </section>
+      ${fromLink ? `<div style="margin-top:14px"><a class="btn brand" href="test.html?t=${test.id}">나도 테스트 하기 ${ICON.arrow}</a></div>` : ''}
+      ${distHTML}
+      <div class="panel"><h2>${fromLink ? '이 유형은' : '나는 이런 사람'}</h2><p class="desc">${esc(R.desc)}</p></div>
+      <div class="two">
+        <div class="panel"><h2>강점</h2><ul class="list">${R.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+        <div class="panel"><h2>약점</h2><ul class="list minus">${R.weaknesses.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
+      </div>
+      ${R.place ? `<div class="panel"><h2>추천 여행지</h2><p class="desc">${esc(R.place)}</p></div>` : ''}
+      <div class="panel"><h2>한 줄 조언</h2><p class="advice">${esc(R.advice)}</p></div>
       <div class="ad" id="ad-result"></div>
-      <section class="share">
-        <h3>결과 공유하기</h3>
-        <div class="share-btns">
-          ${C.kakaoKey ? '<button class="btn kakao" id="s-kakao">카카오톡</button>' : ''}
-          <button class="btn" id="s-copy">링크 복사</button>
-          <button class="btn" id="s-native">공유하기</button>
-          <button class="btn" id="s-x">X</button>
+      <div class="panel"><h2>궁합</h2>
+        <div class="match">
+          <a class="good" href="test.html?t=${test.id}&r=${R.good}"><span>찰떡궁합</span>${mascotSVG(good.color, good.look)}<b>${esc(good.title)}</b></a>
+          <a class="bad" href="test.html?t=${test.id}&r=${R.bad}"><span>환장궁합</span>${mascotSVG(bad.color, bad.look)}<b>${esc(bad.title)}</b></a>
         </div>
-        <a class="btn primary" href="test.html?t=${test.id}">${fromLink ? '나도 테스트 하기' : '다시 하기'}</a>
+      </div>
+      <section class="share">
+        <h2 class="sec-title" style="margin-top:0">결과 공유하기</h2>
+        <div class="share-grid">
+          <button class="btn primary wide" id="s-img">${ICON.down} 결과 이미지 저장</button>
+          ${C.kakaoKey ? '<button class="btn kakao wide" id="s-kakao">카카오톡으로 공유</button>' : ''}
+          <button class="btn" id="s-copy">${ICON.link} 링크 복사</button>
+          <button class="btn" id="s-native">${ICON.share} 공유하기</button>
+        </div>
+        <a class="btn" href="test.html?t=${test.id}">${ICON.retry} ${fromLink ? '나도 테스트 하기' : '테스트 다시 하기'}</a>
       </section>
-      ${others ? `<section class="more"><h3>다른 테스트도 해보세요</h3><div class="test-list">${others}</div></section>` : ''}`;
+      ${others.length ? `<h2 class="sec-title">이 테스트도 해보세요</h2><div class="grid">${others.slice(0, 4).map(cardHTML).join('')}</div>` : ''}
+      <div class="ad" id="ad-result2"></div>`;
     renderAd($('#ad-result'), 'result');
+    renderAd($('#ad-result2'), 'result');
+    requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.fill').forEach((f) => f.style.width = f.dataset.w + '%'), 60));
 
-    const shareText = `나는 "${R.title}"! ${test.title}`;
+    const shareText = `나는 "${R.title}"! 너는 어떤 유형이야? - ${test.title}`;
     $('#s-copy').onclick = async () => {
       try { await navigator.clipboard.writeText(url); toast('링크가 복사되었어요'); }
-      catch { prompt('링크를 복사하세요', url); }
+      catch (e) { toast('복사에 실패했어요. 주소창의 링크를 복사해 주세요'); }
       track('share', { method: 'copy', test: test.id });
     };
     $('#s-native').onclick = async () => {
-      if (navigator.share) { try { await navigator.share({ title: test.title, text: shareText, url }); } catch {} }
-      else $('#s-copy').click();
       track('share', { method: 'native', test: test.id });
+      if (navigator.share) { try { await navigator.share({ title: test.title, text: shareText, url }); } catch (e) {} }
+      else $('#s-copy').click();
     };
-    $('#s-x').onclick = () => {
-      window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
-      track('share', { method: 'x', test: test.id });
-    };
+    $('#s-img').onclick = () => { saveImage(test, R); track('share', { method: 'image', test: test.id }); };
     if (C.kakaoKey) $('#s-kakao').onclick = () => shareKakao(test, R, url);
+  }
+
+  // =============== 결과 이미지 (1080x1350) ===============
+  async function saveImage(test, R) {
+    const W = 1080, H = 1350;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d');
+    try { await document.fonts.ready; } catch (e) {}
+    const F = "'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', sans-serif";
+    x.fillStyle = shade(R.color, 0.75); x.fillRect(0, 0, W, H);
+    x.fillStyle = R.color; x.globalAlpha = .18; x.beginPath(); x.arc(W - 60, 120, 340, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.arc(80, H - 80, 240, 0, Math.PI * 2); x.fill(); x.globalAlpha = 1;
+    // 카드
+    x.fillStyle = '#fff'; roundRect(x, 70, 70, W - 140, H - 140, 56); x.fill();
+    x.textAlign = 'center'; x.fillStyle = '#6b6b76'; x.font = `700 36px ${F}`;
+    x.fillText(test.title, W / 2, 170);
+    // 캐릭터
+    const img = new Image();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mascotSVG(R.color, R.look).replace('<svg ', '<svg width="400" height="400" '));
+    await new Promise((ok) => { img.onload = ok; img.onerror = ok; });
+    x.drawImage(img, W / 2 - 220, 200, 440, 440);
+    x.fillStyle = '#17171c'; x.font = `700 40px ${F}`; x.fillText('나의 결과는', W / 2, 700);
+    x.font = `800 84px ${F}`; const extra = (wrap(x, R.title, W / 2, 800, W - 220, 96) - 1) * 96;
+    x.fillStyle = '#55555f'; x.font = `500 40px ${F}`; x.fillText(R.sub, W / 2, 890 + extra);
+    // 태그
+    x.font = `700 32px ${F}`;
+    const tags = R.tags.map((t) => '#' + t);
+    const tw = tags.map((t) => x.measureText(t).width + 44);
+    let tx = W / 2 - (tw.reduce((a, b) => a + b, 0) + (tags.length - 1) * 14) / 2;
+    const ty = 950 + extra;
+    tags.forEach((t, i) => {
+      x.fillStyle = shade(R.color, 0.8); roundRect(x, tx, ty, tw[i], 60, 30); x.fill();
+      x.fillStyle = shade(R.color, -0.45); x.fillText(t, tx + tw[i] / 2, ty + 41); tx += tw[i] + 14;
+    });
+    x.fillStyle = '#ff5c39'; x.font = `800 38px ${F}`; x.fillText('마음테스트', W / 2, H - 150);
+    x.fillStyle = '#9d9da8'; x.font = `500 28px ${F}`; x.fillText(C.siteUrl.replace(/^https?:\/\//, ''), W / 2, H - 108);
+
+    cv.toBlob((blob) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `마음테스트_${R.title}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('결과 이미지를 저장했어요');
+    }, 'image/png');
+  }
+  function roundRect(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
+  function wrap(x, text, cx, y, max, lh) {
+    if (x.measureText(text).width <= max) { x.fillText(text, cx, y); return 1; }
+    const words = text.split(' '); let line = '', lines = [];
+    words.forEach((w) => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t; });
+    lines.push(line); lines.forEach((l, i) => x.fillText(l, cx, y + i * lh));
+    return lines.length;
   }
 
   function shareKakao(test, R, url) {
@@ -188,11 +318,7 @@
       if (!Kakao.isInitialized()) Kakao.init(C.kakaoKey);
       Kakao.Share.sendDefault({
         objectType: 'feed',
-        content: {
-          title: `나는 ${R.title}`, description: test.title,
-          imageUrl: C.siteUrl + '/og.png',
-          link: { mobileWebUrl: url, webUrl: url },
-        },
+        content: { title: `나는 ${R.title}`, description: test.title, imageUrl: C.siteUrl + '/og.png', link: { mobileWebUrl: url, webUrl: url } },
         buttons: [{ title: '나도 해보기', link: { mobileWebUrl: url, webUrl: url } }],
       });
       track('share', { method: 'kakao', test: test.id });
@@ -205,10 +331,11 @@
   }
 
   function toast(msg) {
+    document.querySelectorAll('.toast').forEach((t) => t.remove());
     const t = document.createElement('div');
-    t.className = 'toast'; t.textContent = msg;
+    t.className = 'toast'; t.textContent = msg; t.setAttribute('role', 'status');
     document.body.appendChild(t);
-    setTimeout(() => t.remove(), 1800);
+    setTimeout(() => t.remove(), 2000);
   }
 
   document.addEventListener('DOMContentLoaded', () => {

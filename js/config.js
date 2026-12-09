@@ -3,7 +3,7 @@
 // ==============================
 window.SITE_CONFIG = {
   siteName: '마음테스트',
-  siteUrl: 'https://example.com', // 배포 후 실제 도메인으로 변경
+  siteUrl: 'https://geniuschoi118.github.io/mind-test', // 도메인 연결 후 변경
 
   // Google AdSense — 승인 후 입력 (비어 있으면 "광고 영역" 자리표시만 보임)
   adsenseClient: '', // 예: 'ca-pub-1234567890123456'
@@ -32,7 +32,11 @@ window.SITE_CONFIG = {
     if (!btn) return;
     const paint = () => {
       const dark = document.documentElement.dataset.theme === 'dark';
-      btn.textContent = dark ? '☀️' : '🌙';
+      btn.innerHTML = dark
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>';
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', dark ? '#111114' : '#ffffff');
       btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
     };
     paint();

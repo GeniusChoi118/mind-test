@@ -10,6 +10,7 @@ about.html      사이트 소개 (애드센스 심사용)
 privacy.html    개인정보처리방침 (애드센스 필수)
 js/config.js    ★ 설정: 도메인, 애드센스, GA, 카카오 키
 js/tests.js     ★ 테스트 데이터 (여기에 추가하면 자동으로 목록에 뜸)
+js/mascot.js    캐릭터 일러스트(SVG) — 결과마다 look 으로 모양 지정
 js/app.js       동작 로직
 ads.txt         애드센스 승인 후 pub ID로 교체
 ```
@@ -38,7 +39,8 @@ cd simtest && python3 -m http.server 8000
 ## 테스트 추가 방법
 `js/tests.js` 배열에 객체 하나 추가:
 - `questions[].a` = `[보기 문구, { 결과키: 점수 }]`
-- `results` 에 결과키별 내용 작성, `good`/`bad`는 궁합 결과키
+- `results` 에 결과키별 내용 작성 (title, sub, color, look, tags, desc, strengths, weaknesses, advice, good, bad)
+- `featured: true` 면 메인 배너, `isNew: true` 면 NEW 표시
 
 ## 주의
 - 광고를 클릭 유도하거나 버튼 바로 옆에 붙이면 애드센스 정책 위반 → 계정 정지될 수 있음
