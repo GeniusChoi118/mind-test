@@ -6,7 +6,7 @@
 //  prop: heart | star | sparkle | note | crown | glasses | bulb | leaf | plane | cloud | moon | flame | bowl | flag | drop
 // ==============================
 (function () {
-  const INK = '#2a2a33';
+  let INK = '#2a2a33';
 
   function shade(hex, amt) {
     const n = parseInt(hex.slice(1), 16);
@@ -66,6 +66,9 @@
     moon: (x, y) => `<path transform="translate(${x} ${y})" d="M16 0 A12 12 0 1 0 24 20 A10 10 0 1 1 16 0Z" fill="#ffd84d"/>`,
     flame: (x, y) => `<g transform="translate(${x} ${y})"><path d="M12 0 Q24 12 20 20 Q18 28 12 28 Q4 28 3 20 Q2 12 8 8 Q8 14 12 14 Q10 6 12 0Z" fill="#ff6a3d"/><path d="M12 14 Q17 20 15 24 Q12 27 9 24 Q8 20 12 14Z" fill="#ffc83d"/></g>`,
     bowl: (x, y) => `<g transform="translate(${x} ${y})"><path d="M4 6 Q6 -2 10 4 M14 4 Q16 -4 20 4" stroke="#b8b8c2" stroke-width="2" fill="none"/><path d="M0 10 H28 Q28 26 14 26 Q0 26 0 10Z" fill="#fff" stroke="${INK}" stroke-width="2"/></g>`,
+    bow: () => `<g transform="translate(100 34)"><path d="M0 0 L-24 -14 Q-30 0 -24 14Z M0 0 L24 -14 Q30 0 24 14Z" fill="#ff4f8b"/><circle r="7" fill="#ff7aa8"/></g>`,
+    headphones: () => `<g><path d="M34 104 Q34 30 100 30 Q166 30 166 104" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="20" y="92" width="24" height="40" rx="10" fill="#ff5c39"/><rect x="156" y="92" width="24" height="40" rx="10" fill="#ff5c39"/></g>`,
+    mic: (x, y) => `<g transform="translate(${x} ${y + 70})"><rect x="8" y="14" width="6" height="26" rx="3" fill="${INK}"/><circle cx="11" cy="10" r="11" fill="#8a8a96"/><circle cx="11" cy="10" r="11" fill="none" stroke="${INK}" stroke-width="2"/></g>`,
     flag: (x, y) => `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="3" height="30" fill="${INK}"/><path d="M3 1 L26 7 L3 14Z" fill="#ff5a4e"/></g>`,
     drop: (x, y) => `<path transform="translate(${x} ${y})" d="M10 0 Q22 16 20 22 Q18 30 10 30 Q2 30 0 22 Q-2 16 10 0Z" fill="#6cb6ff"/>`,
   };
@@ -73,24 +76,30 @@
   // 캐릭터 그룹(<g>) — viewBox 0 0 200 200 기준
   function mascotG(color, look) {
     look = look || {};
-    const c = color;
+    const sk = !!look.sketch;
+    INK = sk ? '#ffffff' : '#2a2a33';
+    const c = sk ? '#101014' : color;
     const e = look.eyes || 'dot';
     const p = look.prop;
-    const front = p === 'crown' || p === 'glasses';
+    const front = p === 'crown' || p === 'glasses' || p === 'bow' || p === 'headphones';
     const propSvg = p && props[p] ? (front ? props[p]() : props[p](150, 32)) : '';
     return `
       <ellipse cx="100" cy="184" rx="62" ry="9" fill="rgba(0,0,0,.12)"/>
+      <g${sk ? ' stroke="#fff" stroke-width="4" stroke-linejoin="round"' : ''}>
       ${(ears[look.ears] || ears.none)(c)}
       <path d="M100 38 C152 38 174 78 174 120 C174 164 142 180 100 180 C58 180 26 164 26 120 C26 78 48 38 100 38Z" fill="${c}"/>
-      <path d="M100 180 C142 180 174 164 174 120 C174 150 146 166 100 166 C54 166 26 150 26 120 C26 164 58 180 100 180Z" fill="${shade(c, -0.12)}"/>
-      <ellipse cx="66" cy="70" rx="18" ry="10" fill="#fff" opacity=".35" transform="rotate(-30 66 70)"/>
+      </g>
+      ${sk ? '' : `<path d="M100 180 C142 180 174 164 174 120 C174 150 146 166 100 166 C54 166 26 150 26 120 C26 164 58 180 100 180Z" fill="${shade(c, -0.12)}"/>
+      <ellipse cx="66" cy="70" rx="18" ry="10" fill="#fff" opacity=".35" transform="rotate(-30 66 70)"/>`}
       ${look.ears === 'fox' || look.ears === 'dog' ? `<ellipse cx="100" cy="134" rx="30" ry="20" fill="#fff" opacity=".85"/>` : ''}
       <ellipse cx="60" cy="128" rx="11" ry="7" fill="#ff8fa3" opacity=".55"/>
       <ellipse cx="140" cy="128" rx="11" ry="7" fill="#ff8fa3" opacity=".55"/>
       ${(eyes[e] || eyes.dot)()}
       ${mouths[e] || mouths.def}
       ${propSvg}`;
+    // INK 는 다음 호출에서 다시 정해짐
   }
+  window.mascotG = mascotG;
 
   window.mascotSVG = function (color, look, cls) {
     return `<svg class="${cls || 'mascot'}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${mascotG(color, look)}</svg>`;

@@ -8,7 +8,7 @@ const AGREE = ['전혀 아니다', '아닌 편이다', '보통이다', '그런 �
 
 TESTS.unshift(
   {
-    id: 'bigfive', cat: '성격심리', kind: 'likert', featured: true, isNew: true,
+    id: 'bigfive', style: 'sticker', cat: '성격심리', kind: 'likert', featured: true, isNew: true,
     title: 'Big 5 성격 검사',
     desc: '심리학에서 가장 널리 쓰이는 성격 5요인 모델로 보는 나',
     color: '#ff6b4a',
@@ -96,7 +96,7 @@ TESTS.unshift(
   },
 
   {
-    id: 'attach', cat: '연애', kind: 'likert', featured: true, isNew: true,
+    id: 'attach', style: 'paper', coverKey: 'anxious', cat: '연애', kind: 'likert', featured: true, isNew: true,
     title: '연애 애착 유형 검사',
     desc: '애착 이론으로 보는 나의 연애 패턴: 안정형·불안형·회피형·혼란형',
     color: '#ff6f91',
@@ -168,7 +168,7 @@ TESTS.unshift(
   },
 
   {
-    id: 'riasec', cat: '취미', kind: 'likert', isNew: true, code: true,
+    id: 'riasec', style: 'retro', coverKey: 'A', cat: '취미', kind: 'likert', isNew: true, code: true,
     title: '흥미 유형으로 찾는 나의 취미·적성',
     desc: '홀랜드 RIASEC 직업흥미 이론으로 보는 나에게 맞는 취미와 일',
     color: '#ff9f43',

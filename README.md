@@ -12,6 +12,8 @@ js/config.js    ★ 설정: 도메인, 애드센스, GA, 카카오 키
 js/tests.js     ★ 재미 테스트 데이터 + 카테고리 목록
 js/tests-sci.js ★ 연구 기반 테스트 (Big5, 애착, RIASEC — 5점 척도)
 js/tests-more.js★ 추가 재미 테스트 (가족·덕질·엔터·우정·일상·취미·연애)
+js/tests-psy.js ★ 연구 기반 검사 2차 (사랑의 삼각형, 가트맨, 사티어, HSP, 크로노타입, 번아웃 등 12종)
+js/cover.js     세로형 포스터 썸네일 10가지 스타일 (test.style 로 지정)
 js/mascot.js    캐릭터 일러스트(SVG) — 결과마다 look 으로 모양 지정
 js/app.js       동작 로직
 ads.txt         애드센스 승인 후 pub ID로 교체
@@ -47,7 +49,9 @@ cd simtest && python3 -m http.server 8000
 ## 연구 기반 테스트 추가 방법
 `kind: 'likert'`, `scale`(5개 보기), `dims`(차원별 이름과 hi/mid/lo 해석), `items`({ q, d, r }) 를 넣으면 돼요.
 - `r: true` 는 역채점 문항
-- `mode: 'top'` 은 가장 높은 차원이 결과, `mode: 'quad'` 는 두 차원으로 4유형
+- `mode`: top(가장 높은 차원, low 옵션으로 전부 낮을 때 별도 결과) · quad(2차원 4유형) · combo(차원별 높/낮 조합) · total(평균 점수 구간) · ladder(단계 판정)
+- `kind: 'choice'` 는 보기마다 점수가 다른 객관식 (크로노타입 참고)
+- 썸네일: `style`(bubble·neon·gradient·comic·paper·retro·night·gauge·split·sticker), `ct`(표지 제목 줄), `cs`(표지 부제), `sym`(gradient 기호)
 - `source` 에 근거 문헌과 한계를 꼭 적어 주세요 (결과 화면에 표시됨)
 
 ## 주의

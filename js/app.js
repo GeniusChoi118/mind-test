@@ -4,7 +4,10 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const qs = (t) => t.items || t.questions;
   const isL = (t) => t.kind === 'likert';
+  const isC = (t) => t.kind === 'choice';
+  const isSci = (t) => !!t.source;
   const mins = (t) => Math.max(1, Math.round(qs(t).length * (isL(t) ? 7 : 10) / 60));
+  const ordered = () => TESTS.filter(isSci).concat(TESTS.filter((t) => !isSci(t)));
   const level = (p) => p >= 60 ? 'hi' : p > 40 ? 'mid' : 'lo';
   const LV = { hi: '높음', mid: '보통', lo: '낮음' };
   const ICON = {
@@ -18,7 +21,7 @@
 
   function cardHTML(t) {
     return `<a class="card" href="test.html?t=${t.id}">
-      <div class="pic">${thumbSVG(t)}${t.isNew ? '<span class="badge-new">NEW</span>' : ''}${isL(t) ? '<span class="badge-sci">연구 기반</span>' : ''}</div>
+      <div class="pic">${coverSVG(t)}${t.isNew ? '<span class="badge-new">NEW</span>' : ''}${isSci(t) ? '<span class="badge-sci">연구 기반</span>' : ''}</div>
       <h3>${esc(t.title)}</h3>
       <p class="meta">${esc(t.cat)} · ${qs(t).length}문항 · 약 ${mins(t)}분</p>
     </a>`;
@@ -33,7 +36,7 @@
       <a class="slide" href="test.html?t=${t.id}" style="--tc:${t.color}">
         ${thumbSVG(t)}
         <div class="txt">
-          <span class="chip">${isL(t) ? '연구 기반 · ' : ''}${esc(t.cat)}</span>
+          <span class="chip">${isSci(t) ? '연구 기반 · ' : ''}${esc(t.cat)}</span>
           <h2>${esc(t.title)}</h2>
           <p>${esc(t.desc)}</p>
           <span class="go">테스트 하러 가기 ${ICON.arrow}</span>
@@ -54,16 +57,16 @@
     setInterval(() => { if (!paused && !document.hidden && slides.length > 1) go(cur + 1); }, 4500);
 
     // 연구 기반 + 새로 나온 테스트
-    const sci = TESTS.filter(isL);
-    const fresh = TESTS.filter((t) => t.isNew && !isL(t));
+    const sci = TESTS.filter(isSci);
+    const fresh = TESTS.filter((t) => t.isNew && !isSci(t));
     $('#new-sec').innerHTML =
-      (sci.length ? `<h2 class="sec-title">연구 기반 심리검사 <small>심리학 이론·공개 문항 활용</small></h2><div class="row">${sci.map(cardHTML).join('')}</div>` : '') +
+      (sci.length ? `<h2 class="sec-title">연구 기반 심리검사 <small>${sci.length}개 · 근거 문헌 표시</small></h2><div class="row">${sci.map(cardHTML).join('')}</div>` : '') +
       (fresh.length ? `<h2 class="sec-title">새로 나온 테스트 <small>NEW</small></h2><div class="row">${fresh.map(cardHTML).join('')}</div>` : '');
 
     // 카테고리 + 그리드
     const cats = $('#cats');
     const draw = (c) => {
-      const list = c === '전체' ? TESTS : TESTS.filter((t) => t.cat === c);
+      const list = c === '전체' ? ordered() : ordered().filter((t) => t.cat === c);
       $('#grid-title').innerHTML = `${c === '전체' ? '전체 테스트' : esc(c) + ' 테스트'} <small>${list.length}개</small>`;
       $('#grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">곧 새로운 테스트가 올라와요!</p>';
       [...cats.children].forEach((b) => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -87,6 +90,7 @@
       const v = p.get('s').split('.').map(Number), dk = Object.keys(test.dims);
       if (v.length === dk.length && v.every((n) => n >= 0 && n <= 100)) { sc = {}; dk.forEach((k, i) => sc[k] = Math.round(v[i])); }
     }
+    if (isC(test) && p.get('s') && /^\d{1,3}$/.test(p.get('s'))) sc = { total: Math.min(100, +p.get('s')) };
     if (r && test.results[r]) showResult(test, r, sc, true);
     else showIntro(test);
   }
@@ -103,10 +107,10 @@
     const keys = Object.keys(test.results);
     $('#app').innerHTML = `
       <section class="intro fade-in">
-        <div class="cover">${thumbSVG(test)}</div>
+        <div class="cover">${coverSVG(test)}</div>
         <h1>${esc(test.title)}</h1>
         <p class="lead">${esc(test.desc)}</p>
-        <div class="facts">${isL(test) ? '<span class="chip sci">연구 기반</span>' : ''}<span class="chip">${esc(test.cat)}</span><span class="chip">${qs(test).length}문항</span><span class="chip">약 ${mins(test)}분</span><span class="chip">결과 ${keys.length}가지</span></div>
+        <div class="facts">${isSci(test) ? '<span class="chip sci">연구 기반</span>' : '<span class="chip">재미 테스트</span>'}<span class="chip">${esc(test.cat)}</span><span class="chip">${qs(test).length}문항</span><span class="chip">약 ${mins(test)}분</span><span class="chip">결과 ${keys.length}가지</span></div>
         <div class="panel"><h2>이런 걸 알 수 있어요</h2><ul class="checks">${test.about.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
         ${test.source ? `<div class="panel"><h2>어떤 근거로 만들었나요?</h2><p class="small">${esc(test.source)}</p></div>` : ''}
         <div class="panel"><h2>${keys.length}가지 유형 중 나는 누구일까?</h2>
@@ -140,6 +144,7 @@
     function draw() {
       const Q = Qs[i];
       const opts = L ? test.scale.map((t) => [t]) : Q.a;
+      const keyLbl = (j) => L ? j + 1 : 'ABCDE'[j];
       $('#bar').style.width = (i / N) * 100 + '%';
       $('.progress').setAttribute('aria-valuenow', i);
       $('#count').textContent = `${i + 1} / ${N}`;
@@ -147,7 +152,7 @@
       $('#qwrap').innerHTML = `
         <div class="fade-in">
           <div class="q-box"><div class="q-no">Q${i + 1}.</div><h2 class="q-text">${esc(Q.q)}</h2>${L && test.id === 'riasec' ? '<p class="q-hint">이 활동을 한다면 얼마나 즐거울까요?</p>' : ''}</div>
-          <div class="answers${L ? ' likert' : ''}">${opts.map((a, j) => `<button class="answer${picks[i] === j ? ' picked' : ''}" data-j="${j}"><span class="k">${L ? j + 1 : 'ABCD'[j]}</span><span>${esc(a[0])}</span></button>`).join('')}</div>
+          <div class="answers${L ? ' likert' : ''}">${opts.map((a, j) => `<button class="answer${picks[i] === j ? ' picked' : ''}" data-j="${j}"><span class="k">${keyLbl(j)}</span><span>${esc(a[0])}</span></button>`).join('')}</div>
         </div>`;
       busy = false;
     }
@@ -164,6 +169,7 @@
 
     function finish() {
       if (L) return finishLikert();
+      if (isC(test)) return finishChoice();
       const score = {};
       Object.keys(test.results).forEach((k) => score[k] = 0);
       picks.forEach((j, qi) => { const pts = test.questions[qi].a[j][1]; for (const k in pts) score[k] += pts[k]; });
@@ -171,6 +177,12 @@
       let best = keys[0];
       keys.forEach((k) => { if (score[k] > score[best]) best = k; });
       showLoading(test, best, score);
+    }
+    function finishChoice() {
+      let sum = 0, mn = 0, mx = 0;
+      Qs.forEach((q, qi) => { const v = q.a.map((a) => a[1]); sum += q.a[picks[qi]][1]; mn += Math.min(...v); mx += Math.max(...v); });
+      const pct = Math.round((sum - mn) / (mx - mn) * 100);
+      showLoading(test, rangeKey(test.ranges, pct), { total: pct });
     }
     function finishLikert() {
       const sum = {}, cnt = {};
@@ -208,8 +220,9 @@
   function showResult(test, key, score, fromLink) {
     const R = test.results[key];
     const good = R.good && test.results[R.good], bad = R.bad && test.results[R.bad];
+    const overall = score && (test.mode === 'total' ? avg(score) : isC(test) ? score.total : null);
     const L = isL(test);
-    const qsx = `?t=${test.id}&r=${key}` + (L && score ? '&s=' + Object.keys(test.dims).map((d) => score[d]).join('.') : '');
+    const qsx = `?t=${test.id}&r=${key}` + (L && score ? '&s=' + Object.keys(test.dims).map((d) => score[d]).join('.') : '') + (isC(test) && score ? '&s=' + score.total : '');
     const url = `${location.origin}${location.pathname}${qsx}`;
     history.replaceState(null, '', qsx);
     setMeta(`${R.title} - ${test.title}`, R.sub);
@@ -219,6 +232,7 @@
     // 성향 분포: 직접 푼 경우 실제 점수, 공유 링크로 들어온 경우 분포 생략
     let distHTML = '';
     if (L && score) distHTML = profileHTML(test, score, key, fromLink);
+    else if (isC(test) && score) distHTML = meterHTML(test, score.total, key, fromLink);
     else if (score) {
       const total = Object.values(score).reduce((a, b) => a + b, 0) || 1;
       const rows = Object.keys(score).map((k) => ({ k, p: Math.round((score[k] / total) * 100) })).sort((a, b) => b.p - a.p);
@@ -238,6 +252,7 @@
         <p class="r-you">${fromLink ? '이 친구는' : '당신은'}</p>
         <h1>${esc(R.title)}</h1>
         <p class="r-sub">${esc(R.sub)}</p>
+        ${overall != null ? `<p class="r-score">${test.id === 'chrono' ? '아침형 지수' : '종합 점수'} <b>${overall}</b><small>/100</small></p>` : ''}
         <ul class="tags">${R.tags.map((t) => `<li>#${esc(t)}</li>`).join('')}</ul>
       </section>
       ${fromLink ? `<div style="margin-top:14px"><a class="btn brand" href="test.html?t=${test.id}">나도 테스트 하기 ${ICON.arrow}</a></div>` : ''}
@@ -290,13 +305,29 @@
   }
 
   // =============== 리커트 채점 ===============
+  function avg(pct) { const v = Object.values(pct); return Math.round(v.reduce((a, b) => a + b, 0) / v.length); }
+  function rangeKey(ranges, v) { let k = ranges[0][1]; ranges.forEach(([m, key]) => { if (v >= m) k = key; }); return k; }
   function likertKey(test, pct) {
+    if (test.mode === 'total') return rangeKey(test.ranges, avg(pct));
+    if (test.mode === 'combo') return test.map[test.combo.map((d) => pct[d] >= (test.cut || 50) ? 'h' : 'l').join('')];
+    if (test.mode === 'ladder') { for (const [d, th, k] of test.ladder) if (pct[d] >= th) return k; return test.base; }
     if (test.mode === 'quad') {
       const q = test.quad;
       return q.map[(pct[q.x] >= 50 ? 'h' : 'l') + (pct[q.y] >= 50 ? 'h' : 'l')];
     }
     const ks = Object.keys(test.dims);
-    return ks.reduce((b, k) => pct[k] > pct[b] ? k : b, ks[0]);
+    const top = ks.reduce((b, k) => pct[k] > pct[b] ? k : b, ks[0]);
+    if (test.low && pct[top] < test.low.max) return test.low.key;
+    return top;
+  }
+
+  function meterHTML(test, v, key, fromLink) {
+    const R = test.results[key];
+    const marks = test.ranges.map(([m, k], i) => { const nx = test.ranges[i + 1] ? test.ranges[i + 1][0] - 1 : 100; return `<span class="${k === key ? 'on' : ''}"><i style="background:${test.results[k].color}"></i>${esc(test.results[k].title.replace(/\s*\(.*\)/, ''))} <em>${m}~${nx}</em></span>`; }).join('');
+    return `<div class="panel"><h2>${fromLink ? '이 친구의' : '나의'} 위치</h2>
+      <div class="meter"><div class="meter-bar">${test.ranges.map(([m], i) => { const nx = test.ranges[i + 1] ? test.ranges[i + 1][0] : 100; return `<i style="left:${m}%;width:${nx - m}%;background:${test.results[test.ranges[i][1]].color}"></i>`; }).join('')}<b style="left:${v}%"></b></div>
+      <div class="meter-lb">${marks}</div></div>
+      <p class="small">${test.id === 'chrono' ? '왼쪽일수록 저녁형, 오른쪽일수록 아침형이에요.' : ''} 점수 ${v}/100</p></div>`;
   }
 
   function profileHTML(test, pct, key, fromLink) {
@@ -321,7 +352,8 @@
       const top = dk.slice().sort((a, b) => pct[b] - pct[a]).slice(0, 3);
       code = `<p class="code">${fromLink ? '흥미 코드' : '나의 흥미 코드'} <b>${top.join('')}</b> <span>${top.map((d) => esc(test.dims[d].name)).join(' · ')}</span></p>`;
     }
-    return `<div class="panel"><h2>${fromLink ? '이 친구의' : '나의'} ${test.mode === 'quad' ? '애착 프로필' : '성향 프로필'}</h2>${code}${extra}
+    if (test.mode === 'total' && test.ranges) extra = meterHTML(test, avg(pct), key, fromLink).replace(/^<div class="panel"><h2>.*?<\/h2>/, '').replace(/<\/div>$/, '');
+    return `<div class="panel"><h2>${fromLink ? '이 친구의' : '나의'} ${test.mode === 'quad' ? '애착 프로필' : '세부 프로필'}</h2>${code}${extra}
       <div class="prof">${dk.map((d) => {
         const D = test.dims[d], lv = level(pct[d]);
         return `<div class="pr"><div class="pr-top"><b>${esc(D.name)}</b><span class="lv ${lv}">${LV[lv]}</span><span class="pc">${pct[d]}</span></div>

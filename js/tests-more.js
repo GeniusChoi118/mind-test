@@ -3,7 +3,7 @@
 // ==============================
 TESTS.push(
   {
-    id: 'family', cat: '가족', isNew: true,
+    id: 'family', style: 'paper', cat: '가족', isNew: true,
     title: '우리 집에서 나의 역할은?',
     desc: '가족 단톡방부터 명절까지, 우리 집 속 나의 포지션',
     color: '#ffa94d',
@@ -115,7 +115,7 @@ TESTS.push(
   },
 
   {
-    id: 'fandom', cat: '덕질', isNew: true, featured: true,
+    id: 'fandom', style: 'neon', cat: '덕질', isNew: true, featured: true,
     title: '나의 덕질 유형은?',
     desc: '최애를 사랑하는 방식으로 알아보는 덕후 유형',
     color: '#c77dff',
@@ -227,7 +227,7 @@ TESTS.push(
   },
 
   {
-    id: 'idol', cat: '엔터', isNew: true,
+    id: 'idol', style: 'neon', cat: '엔터', isNew: true,
     title: '내가 아이돌 그룹 멤버라면?',
     desc: '데뷔한다면 나는 어떤 포지션일까?',
     color: '#ff5fa2',
@@ -339,7 +339,7 @@ TESTS.push(
   },
 
   {
-    id: 'drama', cat: '엔터',
+    id: 'drama', style: 'night', cat: '엔터',
     title: '드라마 속 나는 어떤 캐릭터?',
     desc: '내 인생이 드라마라면 나의 배역은?',
     color: '#5b7cfa',
@@ -451,7 +451,7 @@ TESTS.push(
   },
 
   {
-    id: 'stress', cat: '일상',
+    id: 'stress', style: 'gradient', sym: 'bolt', cat: '일상',
     title: '나의 스트레스 대처 유형',
     desc: '힘든 순간, 나는 어떻게 버티고 회복할까?',
     color: '#26b5a0',
@@ -563,7 +563,7 @@ TESTS.push(
   },
 
   {
-    id: 'money', cat: '일상',
+    id: 'money', style: 'comic', cat: '일상',
     title: '나의 소비 성향 테스트',
     desc: '월급날 나는 어떤 사람이 될까?',
     color: '#20c997',
@@ -675,7 +675,7 @@ TESTS.push(
   },
 
   {
-    id: 'lovelang', cat: '연애',
+    id: 'lovelang', style: 'bubble', cat: '연애',
     title: '내가 원하는 사랑 표현 방식은?',
     desc: '말, 시간, 선물, 행동, 스킨십 중 나를 가장 채워주는 사랑',
     color: '#ff7aa2',
@@ -797,7 +797,7 @@ TESTS.push(
   },
 
   {
-    id: 'hobby', cat: '취미',
+    id: 'hobby', style: 'sticker', cat: '취미',
     title: '나에게 딱 맞는 힐링 취미',
     desc: '주말을 꽉 채워줄 나만의 취미 찾기',
     color: '#51cf66',
@@ -913,7 +913,7 @@ TESTS.push(
   },
 
   {
-    id: 'chat', cat: '우정',
+    id: 'chat', style: 'split', cat: '우정',
     title: '나의 연락 스타일 테스트',
     desc: '칼답? 읽씹? 친구들이 말하는 나의 연락 습관',
     color: '#4dabf7',
