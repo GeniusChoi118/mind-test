@@ -54,6 +54,9 @@ cd simtest && python3 -m http.server 8000
 - 썸네일: `style`(bubble·neon·gradient·comic·paper·retro·night·gauge·split·sticker), `ct`(표지 제목 줄), `cs`(표지 부제), `sym`(gradient 기호)
 - `source` 에 근거 문헌과 한계를 꼭 적어 주세요 (결과 화면에 표시됨)
 
+## 배포할 때
+수정 후 `./bump-version.sh` 를 실행하고 push 하세요. 브라우저가 예전 파일을 쓰지 않게 됩니다.
+
 ## 주의
 - 광고를 클릭 유도하거나 버튼 바로 옆에 붙이면 애드센스 정책 위반 → 계정 정지될 수 있음
 - 기존 사이트(푸망 등)의 테스트 문구·이미지를 복사하지 말 것 (저작권)
