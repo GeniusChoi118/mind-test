@@ -21,6 +21,30 @@ window.SITE_CONFIG = {
   kakaoKey: '',
 };
 
+// ---------- 다크/라이트 모드 ----------
+(function () {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  const sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = saved || sys;
+  document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('theme-btn');
+    if (!btn) return;
+    const paint = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      btn.textContent = dark ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    };
+    paint();
+    btn.onclick = function () {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paint();
+    };
+  });
+})();
+
 (function () {
   const c = window.SITE_CONFIG;
   if (c.adsenseClient) {
