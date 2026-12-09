@@ -152,6 +152,11 @@
     gray: `<filter id="f${id}"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.35" intercept="-.12"/><feFuncG type="linear" slope="1.35" intercept="-.12"/><feFuncB type="linear" slope="1.35" intercept="-.12"/></feComponentTransfer></filter>`,
     water: `<filter id="f${id}"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/><feColorMatrix type="saturate" values=".72"/></filter>`,
     sepia: `<filter id="f${id}"><feColorMatrix type="matrix" values=".55 .4 .15 0 .04  .35 .55 .12 0 .02  .2 .3 .4 0 0  0 0 0 1 0"/></filter>`,
+    glitch: `<filter id="f${id}" x="-10%" width="120%"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/><feOffset in="r" dx="-6" result="r2"/><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb"/><feOffset in="gb" dx="6" result="g2"/><feBlend in="r2" in2="g2" mode="screen"/></filter>`,
+    paper: `<filter id="f${id}" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-opacity=".35"/></filter>`,
+    riso: `<filter id="f${id}"><feColorMatrix type="saturate" values="0" result="g"/><feComponentTransfer in="g" result="p"><feFuncR type="table" tableValues=".75 1"/><feFuncG type="table" tableValues=".1 .97"/><feFuncB type="table" tableValues=".45 .97"/></feComponentTransfer><feComponentTransfer in="g" result="b"><feFuncR type="table" tableValues="0 1"/><feFuncG type="table" tableValues=".4 1"/><feFuncB type="table" tableValues=".7 1"/></feComponentTransfer><feOffset in="b" dx="4" dy="3" result="b2"/><feBlend in="p" in2="b2" mode="multiply"/></filter>`,
+    pencil: `<filter id="f${id}"><feColorMatrix type="saturate" values=".12"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0"/><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="3"/><feColorMatrix type="saturate" values=".15"/></filter>`,
+    chalk: `<filter id="f${id}"><feColorMatrix type="matrix" values="-.2 -.5 -.1 0 1  -.2 -.5 -.1 0 1  -.2 -.5 -.1 0 .95  -.15 -.4 -.1 1 0"/><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="1" result="n"/><feDisplacementMap in2="n" scale="0"/><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="2.5"/><feColorMatrix type="matrix" values="-.2 -.5 -.1 0 1  -.2 -.5 -.1 0 1  -.2 -.5 -.1 0 .95  -.15 -.4 -.1 1 0"/></filter>`,
     textglow: `<filter id="tg${id}" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`,
   }[k] || '');
   const fitFs = (L, max, wdt) => Math.min(max, Math.floor(wdt / Math.max(...L.map((l) => l.length))));
@@ -228,7 +233,12 @@
       <path d="M100 64 q-3 6 1 8" stroke="${shade(sk, -.35)}" stroke-width="2" fill="none"/><path d="M96 77 q4 3 8 0" stroke="${dk}" stroke-width="2" fill="none" stroke-linecap="round"/>
       ${o.mous ? `<path d="M92 74 q8 -4 16 0 q-8 3 -16 0Z" fill="${o.hair || '#5a3b2e'}"/>` : ''}${prop}`;
   }
-  const charOf = (o, style) => { const s = o.style || style; return s === 'us' ? toonG(o) : s === 'uk' ? britG(o) : charG(o); };
+  function pixelG(o) {
+    const P = ['....KKKKKKKK....', '..KKHHHHHHHHKK..', '.KHHHHHHHHHHHHK.', '.KHHSSHHHHSSHHK.', 'KHHSSSSSSSSSSHHK', 'KHSSKWSSSSKWSSHK', 'KHSSKKSSSSKKSSHK', 'KSSSSSSSSSSSSSSK', '.KSRSSSSSSSSRSK.', '.KSSSSKKKKSSSSK.', '..KKSSSSSSSSKK..', '...KKKKKKKKKK...', '..KCCCCYYCCCCK..', '.KCCCCCYYCCCCCK.', '.KCCKCCCCCCKCCK.', '.KKKKKKKKKKKKKK.'];
+    const col = { K: '#000', H: o.hc || '#ff7a1a', S: '#ffd7b5', W: '#fff', R: '#ff6f91', C: o.cloth || '#2f6bff', Y: '#ffd400' };
+    return P.map((row, y) => [...row].map((ch, x) => ch === '.' ? '' : `<rect x="${4 + x * 12}" y="${8 + y * 12}" width="12.5" height="12.5" fill="${col[ch]}"/>`).join('')).join('');
+  }
+  const charOf = (o, style) => { if ((o.style || style) === 'pixel') return pixelG(o); const s = o.style || style; return s === 'us' ? toonG(o) : s === 'uk' ? britG(o) : charG(o); };
 
   // ---- 영국식 배경: 50년대 포스터 풍경 ----
   const BRIT_PAL = {
@@ -239,6 +249,133 @@
     city: ['#ece4d4', '#c0392b', '#9aa6ad', '#56656e', '#2b3238'],
   };
   const THEMES = {
+    polaroid: {
+      ink: '#3a2a3a', cbox: { x: 46, y: 132, w: 208, h: 196 },
+      bg: (W, H, c, id) => `<defs><pattern id="gp${id}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#c9b8a6"/></pattern></defs>
+        <rect width="${W}" height="${H}" fill="#f4ead8"/><rect width="${W}" height="${H}" fill="url(#gp${id})"/>
+        <g transform="rotate(-4 ${W / 2} ${H * .6})"><rect x="${W * .12}" y="${H * .3}" width="${W * .76}" height="${H * .64}" fill="#fff" filter="url(#ds${id})"/><rect x="${W * .15}" y="${H * .33}" width="${W * .7}" height="${H * .49}" fill="${shade(c, .55)}"/></g>
+        <rect x="${W * .4}" y="${H * .27}" width="${W * .2}" height="${H * .06}" fill="#ffe08a" opacity=".85" transform="rotate(6 ${W / 2} ${H * .3})"/>
+        <g stroke="#ff4f8b" stroke-width="3" fill="none" stroke-linecap="round"><path d="M${W * .88} ${H * .22} c-10 -14 -28 0 0 18 c28 -18 10 -32 0 -18"/><path d="M${W * .08} ${H * .9} l10 -10 l10 10 l10 -10"/></g>`,
+      title: (L, c) => { const fs = fitFs(L, 34, 250); return L.map((l, i) => { const y = 28 + fs + i * fs * 1.15; return `<rect x="${150 - l.length * fs * .48}" y="${y - fs * .45}" width="${l.length * fs * .96}" height="${fs * .55}" fill="#ffe14d" opacity=".8" transform="rotate(-2 150 ${y})"/>` + tt(150, y, l, `text-anchor="middle" font-family="'Jua'" font-size="${fs}" fill="#3a2a3a"`); }).join(''); },
+      frame: () => '', sfx: (s, x, y) => `<text x="230" y="120" transform="rotate(10 230 120)" text-anchor="middle" font-family="'Gaegu'" font-weight="700" font-size="24" fill="#ff4f8b">${esc(s)}</text>`,
+    },
+    tarot: {
+      ink: '#2a2140', cbox: { x: 30, y: 140, w: 240, h: 200 },
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#1b1d3a"/>${rays(W / 2, H * .55, 48, 'none', '#d4af37').replace('<rect', '<rect opacity="0"').replace(/fill="#d4af37"/g, 'fill="#d4af37" opacity=".12"')}
+        <circle cx="${W / 2}" cy="${H * .55}" r="${H * .22}" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="${W / 2}" cy="${H * .55}" r="${H * .25}" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="3 5"/>
+        ${[...Array(24)].map((_, i) => { const r = R0(i * 5 + 2); return `<circle cx="${r() * W}" cy="${r() * H}" r="${r() * 1.5 + .4}" fill="#f5e6b3"/>`; }).join('')}
+        <path d="M${W * .14} ${H * .3} a14 14 0 1 0 12 22 a11 11 0 1 1 -12 -22Z" fill="#f5e6b3"/>`,
+      title: (L, c) => { const fs = fitFs(L, 26, 220); return `<text x="150" y="44" text-anchor="middle" font-family="'Nanum Myeongjo', serif" font-weight="800" font-size="20" fill="#d4af37">— Ⅵ —</text>` + L.map((l, i) => tt(150, 60 + fs + i * fs * 1.2, l, `text-anchor="middle" font-family="'Nanum Myeongjo', serif" font-weight="800" font-size="${fs}" fill="#f5e6b3" letter-spacing="2"`)).join(''); },
+      frame: (W, H) => `<rect x="10" y="10" width="${W - 20}" height="${H - 20}" rx="10" fill="none" stroke="#d4af37" stroke-width="3"/><rect x="17" y="17" width="${W - 34}" height="${H - 34}" rx="6" fill="none" stroke="#d4af37" stroke-width="1"/>${[[17, 17], [W - 17, 17], [17, H - 17], [W - 17, H - 17]].map(([x, y]) => `<path transform="translate(${x} ${y})" d="M0 -8 L3 -3 L8 0 L3 3 L0 8 L-3 3 L-8 0 L-3 -3Z" fill="#d4af37"/>`).join('')}`,
+      sfx: () => '',
+    },
+    glitch: {
+      ink: '#111', filter: 'glitch',
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#0a0a0f"/><g opacity=".9">${[...Array(14)].map((_, i) => { const r = R0(i * 17 + 4); return `<rect x="${r() * W - 30}" y="${r() * H}" width="${40 + r() * 140}" height="${2 + r() * 10}" fill="${['#ff0055', '#00f0ff', '#f5ff00', '#fff'][i % 4]}" opacity="${.3 + r() * .5}"/>`; }).join('')}</g>
+        <g transform="translate(${W * .52} ${H * .34})"><rect width="${W * .42}" height="${H * .14}" fill="#c0c0c0" stroke="#fff" stroke-width="2"/><rect width="${W * .42}" height="${H * .035}" fill="#000080"/><text x="6" y="${H * .1}" font-family="monospace" font-weight="700" font-size="${H * .032}" fill="#000">ERROR: 과부하</text></g>
+        <rect width="${W}" height="${H}" fill="url(#scan${id})"/>`,
+      title: (L, c) => { const fs = fitFs(L, 38, 250); return `<g font-family="'Black Han Sans'" font-size="${fs}" text-anchor="middle">` + L.map((l, i) => { const y = 32 + fs + i * fs * 1.1; return tt(146, y, l, `fill="#ff0055"`) + tt(154, y + 2, l, `fill="#00f0ff"`) + tt(150, y, l, `fill="#fff"`); }).join('') + '</g>'; },
+      frame: () => '', sfx: (s, x, y) => `<text x="${x}" y="${y + 6}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="24" fill="#f5ff00">${esc(s)}</text>`,
+    },
+    holo: {
+      ink: '#2b2350', inset: 1,
+      bg: (W, H, c, id) => `<defs><filter id="bl${id}"><feGaussianBlur stdDeviation="28"/></filter></defs><rect width="${W}" height="${H}" fill="#f6f1ff"/>
+        <g filter="url(#bl${id})"><circle cx="${W * .2}" cy="${H * .3}" r="${H * .25}" fill="#ff7ad9"/><circle cx="${W * .85}" cy="${H * .45}" r="${H * .26}" fill="#5ee7ff"/><circle cx="${W * .45}" cy="${H * .9}" r="${H * .25}" fill="#fff36b"/><circle cx="${W * .7}" cy="${H * .1}" r="${H * .16}" fill="#9b8cff"/></g>
+        <rect x="${W * .06}" y="${H * .04}" width="${W * .88}" height="${H * .92}" rx="26" fill="#fff" opacity=".28" stroke="#fff" stroke-width="2"/>`,
+      title: (L, c) => { const fs = fitFs(L, 34, 240); return L.map((l, i) => tt(36, 40 + fs + i * fs * 1.12, l, `font-family="'Pretendard',sans-serif" font-weight="900" font-size="${fs}" fill="#2b2350" letter-spacing="-1"`)).join('') + `<text x="36" y="36" font-family="'Pretendard',sans-serif" font-size="11" font-weight="700" fill="#6b5bd2">✦ 컬러 심리</text>`; },
+      frame: () => '',
+      sfx: (s, x, y) => `<g transform="translate(${x + 120} ${y - 26})"><rect x="-34" y="-16" width="68" height="30" rx="15" fill="#2b2350"/><text y="5" text-anchor="middle" font-family="'Pretendard'" font-weight="800" font-size="14" fill="#fff">${esc(s)}</text></g>`,
+    },
+    arcade: {
+      ink: '#000', style: 'pixel',
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#120c2c"/>${[...Array(30)].map((_, i) => { const r = R0(i * 23 + 7); return `<rect x="${Math.floor(r() * W / 6) * 6}" y="${Math.floor(r() * H * .7 / 6) * 6}" width="${r() > .8 ? 6 : 3}" height="${r() > .8 ? 6 : 3}" fill="#fff"/>`; }).join('')}
+        ${grid(W, H, H * .78, '#ff2bd6', .9)}
+        ${[[.14, .55], [.82, .5], [.88, .68], [.1, .74]].map(([x, y]) => `<g transform="translate(${W * x} ${H * y})"><rect x="-9" y="-12" width="18" height="24" fill="#ffd400"/><rect x="-12" y="-9" width="24" height="18" fill="#ffd400"/><rect x="-3" y="-6" width="6" height="12" fill="#c98a00"/></g>`).join('')}
+        <text x="${W * .05}" y="${H * .96}" font-family="monospace" font-weight="700" font-size="${H * .035}" fill="#00f0ff">1UP  SCORE 004500</text>`,
+      title: (L, c) => { const fs = fitFs(L, 30, 250); return `<text x="150" y="30" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#ff2bd6">▶ INSERT COIN ◀</text><g font-family="'Black Han Sans'" font-size="${fs}" text-anchor="middle">` + L.map((l, i) => { const y = 44 + fs + i * fs * 1.15; return tt(153, y + 3, l, `fill="#ff2bd6"`) + tt(150, y, l, `fill="#ffd400"`); }).join('') + '</g>'; },
+      frame: (W, H) => `<rect x="4" y="4" width="${W - 8}" height="${H - 8}" fill="none" stroke="#00f0ff" stroke-width="6" stroke-dasharray="12 6"/>`,
+      sfx: (s, x, y) => `<text x="${x + 150}" y="${y}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="18" fill="#fff">+${esc(s)}</text>`,
+    },
+    papercut: {
+      ink: '#3d2b22', filter: 'paper',
+      bg: (W, H, c, id) => `<defs><filter id="ps${id}"><feDropShadow dx="0" dy="-4" stdDeviation="4" flood-opacity=".3"/></filter></defs><rect width="${W}" height="${H}" fill="#ffe3c4"/><circle cx="${W * .5}" cy="${H * .45}" r="${H * .17}" fill="#ffb15e" filter="url(#ps${id})"/>
+        ${['#ff9f6b', '#f2784b', '#d9583b', '#a8402e'].map((f, i) => `<path d="M0 ${H * (.52 + i * .1)} Q${W * (.2 + i * .1)} ${H * (.42 + i * .1)} ${W * .5} ${H * (.54 + i * .1)} T${W} ${H * (.5 + i * .1)} V${H} H0Z" fill="${f}" filter="url(#ps${id})"/>`).join('')}`,
+      title: (L, c) => { const fs = fitFs(L, 32, 230), h = L.length * fs * 1.15 + 26; return `<rect x="34" y="22" width="232" height="${h}" rx="6" fill="#fffaf2" filter="url(#ps0)" style="filter:drop-shadow(0 5px 6px rgba(0,0,0,.25))"/>` + L.map((l, i) => tt(150, 22 + 13 + fs * .9 + i * fs * 1.15, l, `text-anchor="middle" font-family="'Do Hyeon'" font-size="${fs}" fill="#a8402e"`)).join(''); },
+      frame: () => '', sfx: () => '',
+    },
+    riso: {
+      ink: '#222', filter: 'riso',
+      bg: (W, H, c, id) => `<defs><filter id="gr${id}"><feTurbulence baseFrequency=".9" numOctaves="1"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 -.05"/></filter></defs>
+        <rect width="${W}" height="${H}" fill="#f7f1e6"/><g style="mix-blend-mode:multiply"><circle cx="${W * .36}" cy="${H * .58}" r="${H * .26}" fill="#ff48b0" opacity=".85"/><circle cx="${W * .66}" cy="${H * .62}" r="${H * .24}" fill="#0078bf" opacity=".7"/></g>
+        <rect width="${W}" height="${H}" filter="url(#gr${id})"/>`,
+      title: (L, c) => { const fs = fitFs(L, 38, 250); return `<g font-family="'Black Han Sans'" font-size="${fs}" style="mix-blend-mode:multiply">` + L.map((l, i) => { const y = 34 + fs + i * fs * 1.08; return tt(24, y, l, `fill="#ff48b0"`) + tt(27, y + 3, l, `fill="#0078bf" opacity=".75"`); }).join('') + '</g>'; },
+      frame: () => '', sfx: (s, x, y) => `<text x="${x + 150}" y="${y - 10}" text-anchor="middle" font-family="'Jua'" font-size="22" fill="#0078bf">${esc(s)}</text>`,
+    },
+    sketch: {
+      ink: '#333', filter: 'pencil',
+      bg: (W, H, c, id) => `<defs><pattern id="gp${id}" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0 H0 V14" fill="none" stroke="#b9d3ea" stroke-width="1"/></pattern></defs><rect width="${W}" height="${H}" fill="#fdfcf7"/><rect width="${W}" height="${H}" fill="url(#gp${id})"/>
+        <g stroke="#555" stroke-width="1.2" opacity=".45">${[...Array(18)].map((_, i) => `<line x1="${W * .55 + i * 7}" y1="${H * .42}" x2="${W * .55 + i * 7 - 30}" y2="${H * .58}"/>`).join('')}</g>
+        <g transform="translate(${W * .86} ${H * .25}) rotate(35)"><rect x="-6" y="-46" width="12" height="80" fill="#ffc531"/><path d="M-6 34 L0 50 L6 34Z" fill="#f2d2b6"/><path d="M-2 44 L0 50 L2 44Z" fill="#333"/><rect x="-6" y="-54" width="12" height="9" fill="#ff8fa3"/></g>
+        <rect x="${W * .06}" y="${H * .04}" width="${W * .22}" height="${H * .05}" fill="#a8e6cf" opacity=".8" transform="rotate(-8 ${W * .17} ${H * .06})"/>`,
+      title: (L, c) => { const fs = fitFs(L, 36, 240); return L.map((l, i) => tt(26, 40 + fs + i * fs * 1.1, l, `font-family="'Gaegu'" font-weight="700" font-size="${fs}" fill="#333"`)).join('') + `<path d="M26 ${50 + L.length * fs * 1.1} q60 -8 120 0 t100 -2" stroke="#ff5a4e" stroke-width="3" fill="none"/>`; },
+      frame: () => '', sfx: () => '',
+    },
+    bauhaus: {
+      ink: '#111',
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#f1e9d8"/><path d="M0 ${H} V${H * .45} A${W * .55} ${W * .55} 0 0 1 ${W * 1.1} ${H}Z" fill="#1d4e9e"/>
+        <circle cx="${W * .8}" cy="${H * .34}" r="${H * .1}" fill="#e63b2e"/><path d="M${W * .05} ${H * .62} L${W * .25} ${H * .3} L${W * .45} ${H * .62}Z" fill="#f2b705"/>
+        <rect x="0" y="${H * .86}" width="${W}" height="${H * .14}" fill="#111"/><rect x="${W * .62}" y="${H * .52}" width="${W * .06}" height="${H * .34}" fill="#111"/>`,
+      title: (L, c) => { const fs = fitFs(L, 32, 250); return L.map((l, i) => tt(20, 26 + fs + i * fs * 1.05, l, `font-family="'Black Han Sans'" font-size="${fs}" fill="#111"`)).join('') + `<rect x="20" y="${36 + L.length * fs * 1.05}" width="40" height="8" fill="#e63b2e"/><rect x="64" y="${36 + L.length * fs * 1.05}" width="20" height="8" fill="#1d4e9e"/>`; },
+      frame: () => '', sfx: () => '',
+    },
+    news: {
+      ink: '#222', filter: 'gray', cbox: { x: 22, y: 168, w: 160, h: 190 },
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#ece6d6"/>
+        <text x="${W / 2}" y="${H * .085}" text-anchor="middle" font-family="'Nanum Myeongjo', serif" font-weight="800" font-size="${H * .055}" fill="#222">마음 일보</text>
+        <line x1="${W * .06}" y1="${H * .11}" x2="${W * .94}" y2="${H * .11}" stroke="#222" stroke-width="2"/><line x1="${W * .06}" y1="${H * .12}" x2="${W * .94}" y2="${H * .12}" stroke="#222" stroke-width="1"/>
+        <text x="${W * .06}" y="${H * .15}" font-family="'Nanum Myeongjo', serif" font-size="${H * .022}" fill="#555">2026년 · 경제면 · 특집</text>
+        <rect x="${W * .07}" y="${H * .42}" width="${W * .54}" height="${H * .48}" fill="#d8d2c2" stroke="#222"/>
+        ${[...Array(14)].map((_, i) => `<rect x="${W * .65}" y="${H * .43 + i * H * .033}" width="${W * (.22 + (i % 3) * .03)}" height="${H * .01}" fill="#9a9488"/>`).join('')}`,
+      title: (L, c) => { const fs = fitFs(L, 30, 250); return L.map((l, i) => tt(22, 74 + fs + i * fs * 1.12, l, `font-family="'Nanum Myeongjo', serif" font-weight="800" font-size="${fs}" fill="#111"`)).join(''); },
+      frame: () => '', sfx: (s, x, y) => `<text x="250" y="380" text-anchor="middle" font-family="'Nanum Myeongjo'" font-weight="800" font-size="14" fill="#b02a1e">${esc(s)}</text>`,
+    },
+    chalk: {
+      ink: '#222', filter: 'chalk',
+      bg: (W, H, c, id) => `<defs><filter id="sm${id}"><feTurbulence type="fractalNoise" baseFrequency=".015" numOctaves="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .12 0"/></filter></defs>
+        <rect width="${W}" height="${H}" fill="#2f4a3a"/><rect width="${W}" height="${H}" filter="url(#sm${id})"/>
+        <g stroke="#f5f5e8" stroke-width="2.5" fill="none" opacity=".8" stroke-linecap="round"><path d="M${W * .78} ${H * .3} l14 10 l-14 10 M${W * .7} ${H * .4} h22"/><path d="M${W * .12} ${H * .36} l8 -14 l8 14 l-16 -8 h16z"/><circle cx="${W * .84}" cy="${H * .55}" r="12"/></g>
+        <rect x="0" y="${H - 16}" width="${W}" height="16" fill="#8b5a2b"/><rect x="${W * .2}" y="${H - 24}" width="26" height="8" rx="3" fill="#fff"/><rect x="${W * .3}" y="${H - 24}" width="20" height="8" rx="3" fill="#ffd1dc"/>`,
+      title: (L, c) => { const fs = fitFs(L, 36, 250); return L.map((l, i) => tt(150, 36 + fs + i * fs * 1.1, l, `text-anchor="middle" font-family="'Gaegu'" font-weight="700" font-size="${fs}" fill="#f5f5e8"`)).join(''); },
+      frame: (W, H) => `<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#8b5a2b" stroke-width="14"/>`,
+      sfx: (s, x, y) => `<text x="${x + 140}" y="${y}" text-anchor="middle" font-family="'Gaegu'" font-weight="700" font-size="24" fill="#ffe08a">${esc(s)}</text>`,
+    },
+    battery: {
+      ink: '#111', notChar: 1,
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#151517"/>
+        <g transform="translate(${W * .14} ${H * .44})"><rect width="${W * .62}" height="${H * .28}" rx="18" fill="none" stroke="#f1f1f1" stroke-width="10"/><rect x="${W * .62 + 6}" y="${H * .09}" width="${W * .06}" height="${H * .1}" rx="5" fill="#f1f1f1"/><rect x="14" y="14" width="${W * .08}" height="${H * .28 - 28}" rx="6" fill="#ff3b30"/></g>
+        <text x="${W * .9}" y="${H * .9}" text-anchor="end" font-family="'Black Han Sans'" font-size="${H * .16}" fill="#ff3b30">3%</text>`,
+      title: (L, c) => { const fs = fitFs(L, 40, 250); return L.map((l, i) => tt(24, 40 + fs + i * fs * 1.08, l, `font-family="'Black Han Sans'" font-size="${fs}" fill="#f1f1f1"`)).join('') + `<text x="24" y="34" font-family="'Pretendard'" font-size="11" font-weight="800" letter-spacing="2" fill="#ff3b30">LOW BATTERY</text>`; },
+      frame: () => '', sfx: () => '',
+    },
+    ransom: {
+      ink: '#111', notChar: 1,
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#f9d5e0"/><defs><pattern id="ln${id}" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#fff" opacity=".35"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#ln${id})"/>
+        <g transform="translate(${W / 2} ${H * .7}) rotate(-8)"><path transform="scale(${H / 140})" d="M0 -6 C-4 -16 -20 -14 -20 -2 C-20 8 -8 14 0 22 C8 14 20 8 20 -2 C20 -14 4 -16 0 -6Z" fill="#e0245e" stroke="#fff" stroke-width="2" style="filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25))"/></g>`,
+      title: (L, c) => { const fs = fitFs(L, 34, 240), F = ["'Black Han Sans'", "'Nanum Myeongjo'", "'Jua'", "'Do Hyeon'", "'Gaegu'"], P = [['#111', '#fff'], ['#fff', '#111'], ['#ffe14d', '#111'], ['#2f6bff', '#fff'], ['#fff', '#e0245e'], ['#e8e0cf', '#111']];
+        let k = 0; return L.map((l, i) => { const chs = [...l], w = fs * 1.02, x0 = 150 - (chs.length * w) / 2, y = 40 + i * fs * 1.45;
+          return chs.map((ch, j) => { if (ch === ' ') return ''; k++; const r = R0(k * 31 + 7), p = P[k % P.length], rot = (r() - .5) * 16; const x = x0 + j * w;
+            return `<g transform="rotate(${rot} ${x + w / 2} ${y + fs / 2})"><rect x="${x + 1}" y="${y - 2}" width="${w - 2}" height="${fs * 1.2}" fill="${p[0]}" style="filter:drop-shadow(1px 2px 0 rgba(0,0,0,.25))"/><text x="${x + w / 2}" y="${y + fs * .92}" text-anchor="middle" font-family="${F[k % F.length]}" font-weight="800" font-size="${fs * .9}" fill="${p[1]}">${esc(ch)}</text></g>`; }).join(''); }).join(''); },
+      frame: () => '', sfx: () => '',
+    },
+    lp: {
+      ink: '#111', notChar: 1,
+      bg: (W, H, c, id) => `<rect width="${W}" height="${H}" fill="#ff7a45"/>
+        <g transform="translate(${W * .62} ${H * .66})"><circle r="${H * .3}" fill="#111"/>${[.27, .23, .19, .15].map((k) => `<circle r="${H * k}" fill="none" stroke="#333" stroke-width="1.5"/>`).join('')}<circle r="${H * .1}" fill="${c}"/><circle r="4" fill="#111"/><path d="M${-H * .2} ${-H * .18} A${H * .27} ${H * .27} 0 0 1 ${H * .05} ${-H * .26}" stroke="#fff" stroke-width="3" opacity=".25" fill="none"/></g>
+        <rect x="${W * .06}" y="${H * .4}" width="${W * .5}" height="${W * .5}" fill="#fff3e0" style="filter:drop-shadow(4px 4px 0 rgba(0,0,0,.25))"/>
+        <text x="${W * .1}" y="${H * .47}" font-family="monospace" font-weight="700" font-size="${H * .028}" fill="#111">SIDE A</text>${[0, 1, 2, 3, 4].map((i) => `<rect x="${W * .1}" y="${H * .5 + i * H * .035}" width="${W * (.3 - (i % 2) * .08)}" height="${H * .012}" fill="#111" opacity=".6"/>`).join('')}`,
+      title: (L, c) => { const fs = fitFs(L, 36, 250); return L.map((l, i) => tt(22, 34 + fs + i * fs * 1.08, l, `font-family="'Black Han Sans'" font-size="${fs}" fill="#111"`)).join('') + `<text x="22" y="30" font-family="monospace" font-size="11" font-weight="700" fill="#111">♪ TRACK 01</text>`; },
+      frame: () => '', sfx: () => '',
+    },
     toon: {
       ink: '#111', inset: 1,
       bg: (W, H, c, id) => `<defs><linearGradient id="bg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc3ff"/><stop offset="1" stop-color="#b8ecff"/></linearGradient></defs>
@@ -316,7 +453,7 @@
         <g opacity=".85">${['#ffe66d', '#ff9e5e', '#ff3c8e', '#36c5f0'].map((col, i) => `<rect x="${W - 60 + i * 12}" y="0" width="12" height="${H}" fill="${col}"/>`).join('')}</g>`,
       title: (L, c) => { const fs = fitFs(L, 40, 220); return `<g font-family="'Black Han Sans'" font-size="${fs}" transform="skewX(-10)">` + L.map((l, i) => { const y = 30 + fs + i * fs * 1.08; return tt(34 + 3, y + 4, l, `fill="#ff3c8e"`) + tt(34, y, l, `fill="#fff3c4" stroke="#2b1630" stroke-width="2"`); }).join('') + '</g>'; },
       frame: (W, H) => `<rect x="5" y="5" width="${W - 10}" height="${H - 10}" fill="none" stroke="#fff3c4" stroke-width="10"/>`,
-      sfx: (s, x, y) => `<text x="${x}" y="${y}" transform="rotate(-6 ${x} ${y}) skewX(-10)" text-anchor="middle" font-family="'Do Hyeon'" font-size="28" fill="#36c5f0" stroke="#2b1630" stroke-width="6" paint-order="stroke">${esc(s)}</text>`,
+      sfx: (s, x, y) => `<text x="${x + 40}" y="${y}" transform="rotate(-6 ${x} ${y}) skewX(-10)" text-anchor="middle" font-family="'Do Hyeon'" font-size="28" fill="#36c5f0" stroke="#2b1630" stroke-width="6" paint-order="stroke">${esc(s)}</text>`,
     },
     pop: {
       ink: '#000', inset: 1,
@@ -395,13 +532,17 @@
     const M = MANGA[test.id], Th = THEMES[M.th] || THEMES.manga, c = test.color, id = test.id.replace(/\W/g, '') + (wide ? 'w' : 'c') + (++seq);
     setInk(Th.ink);
     const glowCol = Th.glow || '#00e5ff';
-    const defs = `<defs><pattern id="tone${id}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="${Th.ink}"/></pattern>${Th.filter ? FILTERS(id, Th.filter, glowCol) : ''}${FILTERS(id, 'textglow')}<clipPath id="cl${id}"><rect width="${W}" height="${H}"/></clipPath></defs>`;
+    const defs = `<defs><pattern id="tone${id}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="${Th.ink}"/></pattern>${Th.filter ? FILTERS(id, Th.filter, glowCol) : ''}${FILTERS(id, 'textglow')}<pattern id="scan${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000" opacity=".35"/></pattern><filter id="ds${id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".25"/></filter><clipPath id="cl${id}"><rect width="${W}" height="${H}"/></clipPath></defs>`;
     const s = wide ? 1.12 : 1.3, lift = wide ? 0 : (Th.lift || 0), dx = (wide ? 0 : (Th.dx || 0));
     const sx = wide ? W / 2 - 40 : 82, sy = wide ? 60 : 168;
     let out = defs + `<g clip-path="url(#cl${id})">` + Th.bg(W, H, c, id, test.id.length * 97 + 13, M, test, wide);
     if (Th.fx && M.fx && M.fx !== 'gloom') out += `<g transform="translate(${(W - 300) / 2} ${wide ? -30 : 100})">${FX[M.fx](c)}</g>`;
     if (M.fx === 'gloom' && M.th === 'manga') out += FX.gloom();
-    if (!Th.notChar) out += place(M, W, H, M.style === 'uk' ? s * 1.05 : s, lift, dx, Th.filter ? 'f' + id : '');
+    if (!Th.notChar) {
+      const fid = Th.filter ? 'f' + id : '';
+      if (Th.cbox && !wide) { const b = Th.cbox; out += `<clipPath id="cb${id}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/></clipPath><g clip-path="url(#cb${id})"><g transform="translate(${b.x} 0)">${place(M, b.w, b.y + b.h, b.w / 200 * (M.style === 'uk' ? 1.45 : M.two ? 1.05 : .95), 0, 0, fid)}</g></g>`; }
+      else out += place(M, W, H, M.style === 'uk' ? s * 1.05 : s, lift, dx, fid);
+    }
     out += '</g>';
     if (!wide) out += Th.title(titleLines(test), c, id, M);
     if (Th.inset && !M.two && M.style !== 'text') out += wide ? inset(test, W - 120, 24, 96, 96, id) : inset(test, 198, 280, 84, 84, id);
@@ -451,29 +592,33 @@
 
   // ---- 그림체 배정 ----
   const SET = {
-    // 타이포 포스터
+    // 일본 애니 (배경 모두 다름)
+    attach: { th: 'shoujo' }, fandom: { th: 'neon' }, drama: { th: 'noir' }, chat: { th: 'manga' }, fanlevel: { th: 'vapor' },
+    idol: { th: 'polaroid' }, empathy: { th: 'water' }, triangle: { th: 'tarot' }, stress: { th: 'glitch' }, animal: { th: 'ukiyo' },
+    // 미국 카툰
+    office: { style: 'us', th: 'toon', kind: 'kid', c: '#ffd7b5', cap: '#4f7cff', ex: 'shock', shirt: '#fff' },
+    gottman: { style: 'us', th: 'shonen', kind: 'kid', c: '#ffd7b5', cap: '#e03131', ex: 'angry', shirt: '#fff', two: { style: 'us', kind: 'blob', c: '#a5e36b', ex: 'angry', shirt: '#ffd43b' } },
+    humor: { style: 'us', th: 'pop', kind: 'blob', c: '#ffb020', ex: 'happy', shirt: '#4dc6ff', two: null },
+    friend: { style: 'us', th: 'sticker', kind: 'cat', c: '#ff8a4c', ex: 'happy', shirt: '#fff', two: { style: 'us', kind: 'blob', c: '#7ad3ff', ex: 'happy', shirt: '#ffe14d' } },
+    mindset: { style: 'us', th: 'retro', kind: 'cat', c: '#9b6cf0', ex: 'fire', shirt: '#ffe14d' },
+    color: { style: 'us', th: 'holo', kind: 'blob', c: '#ff6fae', ex: 'happy', shirt: '#ffe14d', two: null },
+    // 픽셀 게임
+    money: { style: 'pixel', th: 'arcade', hc: '#ff7a1a', cloth: '#2fb344', two: null },
+    // 영국 플랫 일러스트
+    travel: { style: 'uk', th: 'brit', pal: 'sea', hat: 'beret', hatc: '#e2725b', coat: '#f2c14e', prop: 'case', hair: '#3b2a20', no: 3, two: null },
+    family: { style: 'uk', th: 'papercut', hat: 'bun', coat: '#c8553d', prop: 'tea', hair: '#6d4c3d', two: { style: 'uk', hat: 'cap', hatc: '#5d6d7e', coat: '#3f6e86', prop: 'book', mous: 1, hair: '#8a8a8a' } },
+    lovelang: { style: 'uk', th: 'riso', hat: 'bob', coat: '#d99b6c', prop: 'flower', hair: '#7d3c2a', two: { style: 'uk', hat: 'bowler', coat: '#3d2b28', prop: 'none', hair: '#3d2b28' } },
+    hobby: { style: 'uk', th: 'sketch', hat: 'cap', hatc: '#a8c686', coat: '#e8b04a', prop: 'book', hair: '#5a3b2e', two: null },
+    chrono: { style: 'uk', th: 'bauhaus', hat: 'bowler', coat: '#56656e', prop: 'clock', mous: 1, two: null },
+    money2: { style: 'uk', th: 'news', hat: 'bowler', coat: '#3e5c47', prop: 'umbrella', two: null },
+    satir: { style: 'uk', th: 'chalk', hat: 'bun', coat: '#9aa6ad', prop: 'tea', hair: '#2b3238', two: { style: 'uk', hat: 'cap', coat: '#56656e', prop: 'book', mous: 1 } },
+    // 글자 포스터
     bigfive: { style: 'text', th: 'text', v: 'swiss', word: 'OCEAN', kick: 'BIG FIVE · 성격 5요인' },
     riasec: { style: 'text', th: 'text', v: 'word', word: 'RIASEC' },
     hsp: { style: 'text', th: 'text', v: 'quote', quote: '남들은 못 느끼는 작은 소리와 표정 변화가 하루 종일 마음에 남아요.', kick: 'HIGHLY SENSITIVE' },
-    burnout: { style: 'text', th: 'text', v: 'word', word: '방전' },
-    love: { style: 'text', th: 'text', v: 'swiss', word: 'LOVE?', kick: 'LOVE STYLE' },
-    music: { style: 'text', th: 'text', v: 'quote', quote: '플레이리스트를 보면 그 사람이 보인다.', kick: 'MUSIC & ME' },
-    // 미국 카툰
-    humor: { style: 'us', th: 'pop', kind: 'blob', c: '#ffb020', ex: 'happy', shirt: '#4dc6ff', two: null },
-    money: { style: 'us', th: 'toon', kind: 'dog', c: '#f0b27a', ex: 'happy', shirt: '#2fb344', two: null },
-    friend: { style: 'us', th: 'toon', kind: 'cat', c: '#ff8a4c', ex: 'happy', shirt: '#fff', two: { style: 'us', kind: 'blob', c: '#7ad3ff', ex: 'happy', shirt: '#ffe14d' } },
-    office: { style: 'us', th: 'toon', kind: 'kid', c: '#ffd7b5', cap: '#4f7cff', ex: 'shock', shirt: '#fff' },
-    mindset: { style: 'us', th: 'shonen', kind: 'cat', c: '#9b6cf0', ex: 'fire', shirt: '#ffe14d' },
-    gottman: { style: 'us', th: 'shonen', kind: 'kid', c: '#ffd7b5', cap: '#e03131', ex: 'angry', shirt: '#fff', two: { style: 'us', kind: 'blob', c: '#a5e36b', ex: 'angry', shirt: '#ffd43b' } },
-    color: { style: 'us', th: 'pop', kind: 'blob', c: '#ff6fae', ex: 'happy', shirt: '#ffe14d', two: null },
-    // 영국 플랫 일러스트
-    travel: { style: 'uk', th: 'brit', pal: 'sea', hat: 'beret', hatc: '#e2725b', coat: '#f2c14e', prop: 'case', hair: '#3b2a20', no: 3, two: null },
-    family: { style: 'uk', th: 'brit', pal: 'garden', hat: 'bun', coat: '#c8553d', prop: 'tea', hair: '#6d4c3d', no: 7, two: { style: 'uk', hat: 'cap', hatc: '#5d6d7e', coat: '#3f6e86', prop: 'book', mous: 1, hair: '#8a8a8a' } },
-    lovelang: { style: 'uk', th: 'brit', pal: 'dusk', hat: 'bob', coat: '#d99b6c', prop: 'flower', hair: '#7d3c2a', no: 12, two: { style: 'uk', hat: 'bowler', coat: '#3d2b28', prop: 'none', hair: '#3d2b28' } },
-    hobby: { style: 'uk', th: 'brit', pal: 'garden', hat: 'cap', hatc: '#a8c686', coat: '#e8b04a', prop: 'book', hair: '#5a3b2e', no: 9, two: null },
-    chrono: { style: 'uk', th: 'brit', pal: 'city', hat: 'bowler', coat: '#56656e', prop: 'clock', mous: 1, no: 21, two: null },
-    money2: { style: 'uk', th: 'brit', pal: 'moor', hat: 'bowler', coat: '#3e5c47', prop: 'umbrella', no: 18, two: null },
-    satir: { style: 'uk', th: 'brit', pal: 'city', hat: 'bun', coat: '#9aa6ad', prop: 'tea', hair: '#2b3238', no: 15, two: null },
+    burnout: { style: 'text', th: 'battery' },
+    love: { style: 'text', th: 'ransom' },
+    music: { style: 'text', th: 'lp' },
   };
   Object.entries(SET).forEach(([k, v]) => { if (MANGA[k]) { if (v.two === null) delete MANGA[k].two; Object.assign(MANGA[k], v); if (v.two === null) delete MANGA[k].two; } });
 })();
