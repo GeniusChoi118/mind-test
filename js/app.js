@@ -73,6 +73,7 @@
       '취미': '나에게 맞는 취미와 적성을 찾는 검사',
       '덕질': '최애를 사랑하는 나만의 방식과 건강한 덕질 체크',
       '엔터': '음악, 드라마, 아이돌로 보는 나의 취향과 성격',
+      '어린이': '초등학생 친구들이 쉽고 재미있게 할 수 있는 테스트',
     };
     const cats = $('#cats'), list = $('#list'), newSec = $('#new-sec');
     const count = (c) => c === '전체' ? TESTS.length : TESTS.filter((t) => t.cat === c).length;

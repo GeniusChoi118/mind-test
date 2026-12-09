@@ -249,6 +249,109 @@
     city: ['#ece4d4', '#c0392b', '#9aa6ad', '#56656e', '#2b3238'],
   };
   const THEMES = {
+    grid16: {
+      ink: '#111', notChar: 1,
+      bg: (W, H, c, id, seed, M, test, wide) => { const L = ['ENFP', 'INTJ', 'ESTP', 'ISFJ', 'ENTJ', 'INFP', 'ESFJ', 'ISTP', 'ENFJ', 'INTP', 'ESTJ', 'ISFP', 'ENTP', 'INFJ', 'ESFP', 'ISTJ'], C = ['#ff8a3d', '#364fc7', '#fd7e14', '#66a80f', '#e03131', '#9775fa', '#f783ac', '#868e96', '#ff6f91', '#4dabf7', '#495057', '#20c997', '#ffb020', '#5c7cfa', '#ff5fa2', '#2f3557'];
+        const top = wide ? 0 : H * .3, gw = W / 4, gh = (H - top) / 4;
+        return `<rect width="${W}" height="${H}" fill="#111"/>` + L.map((t, i) => { const x = (i % 4) * gw, y = top + Math.floor(i / 4) * gh; return `<rect x="${x + 2}" y="${y + 2}" width="${gw - 4}" height="${gh - 4}" rx="6" fill="${C[i]}"/><text x="${x + gw / 2}" y="${y + gh / 2 + gw * .09}" text-anchor="middle" font-family="'Black Han Sans'" font-size="${gw * .26}" fill="#fff">${t}</text>`; }).join('') +
+          `<rect x="${gw + 2}" y="${top + gh + 2}" width="${gw - 4}" height="${gh - 4}" rx="6" fill="#fff"/><text x="${gw * 1.5}" y="${top + gh * 1.5 + gw * .14}" text-anchor="middle" font-family="'Black Han Sans'" font-size="${gw * .45}" fill="#111">?</text>`; },
+      title: (L, c) => { const fs = fitFs(L, 34, 260); return L.map((l, i) => tt(16, 18 + fs + i * fs * 1.1, l, `font-family="'Black Han Sans'" font-size="${fs}" fill="#fff"`)).join('') + `<text x="284" y="34" text-anchor="end" font-family="'Pretendard'" font-weight="800" font-size="11" fill="#ffd43b">16 TYPES</text>`; },
+      frame: () => '', sfx: () => '',
+    },
+    crayon: {
+      ink: '#222', filter: 'water', inset: 0, lift: 10,
+      bg: (W, H, c, id) => `<defs><filter id="cr${id}"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>
+        <rect width="${W}" height="${H}" fill="#fffdf6"/><g filter="url(#cr${id})" stroke-linecap="round" fill="none">
+        <circle cx="${W * .82}" cy="${H * .16}" r="${H * .07}" fill="#ffd43b" stroke="#ff922b" stroke-width="5"/>${[...Array(8)].map((_, i) => { const a = i * Math.PI / 4; return `<line x1="${W * .82 + Math.cos(a) * H * .1}" y1="${H * .16 + Math.sin(a) * H * .1}" x2="${W * .82 + Math.cos(a) * H * .14}" y2="${H * .16 + Math.sin(a) * H * .14}" stroke="#ff922b" stroke-width="5"/>`; }).join('')}
+        <path d="M0 ${H * .78} Q${W * .3} ${H * .72} ${W * .6} ${H * .78} T${W} ${H * .76}" stroke="#51cf66" stroke-width="10"/>${[...Array(12)].map((_, i) => `<path d="M${i * W / 11} ${H * .8} l4 -14 l4 14" stroke="#40c057" stroke-width="4"/>`).join('')}
+        <path d="M${W * .08} ${H * .62} q10 -20 20 0 q10 -20 20 0" stroke="#ff6b6b" stroke-width="5"/><g transform="translate(${W * .12} ${H * .55})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="-9" rx="6" ry="10" fill="#ff8fab" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="#ffd43b"/></g>
+        <path d="M${W * .9} ${H * .62} v26 M${W * .9} ${H * .62} m-10 -4 a10 10 0 1 1 20 0 a10 10 0 1 1 -20 0" stroke="#4dabf7" stroke-width="5"/></g>`,
+      title: (L, c) => { const fs = fitFs(L, 38, 230), cols = ['#ff6b6b', '#ffa94d', '#51cf66', '#4dabf7', '#9775fa']; let k = 0;
+        return L.map((l, i) => { const y = 30 + fs + i * fs * 1.15, chs = [...l], w = fs * .98, x0 = 24; return chs.map((ch, j) => ch === ' ' ? '' : tt(x0 + j * w, y + ((j % 2) ? 3 : -3), ch, `font-family="'Gaegu'" font-weight="700" font-size="${fs}" fill="${cols[(k++) % cols.length]}"`)).join(''); }).join(''); },
+      frame: (W, H) => `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" rx="6" fill="none" stroke="#ffa94d" stroke-width="4" stroke-dasharray="14 6 3 6"/>`,
+      sfx: (s, x, y) => `<text x="${x + 150}" y="${y + 40}" text-anchor="middle" font-family="'Gaegu'" font-weight="700" font-size="28" fill="#ff6b6b">${esc(s)}</text>`,
+    },
+    storybook: {
+      ink: '#3b2a55', cbox: { x: 40, y: 150, w: 220, h: 190 },
+      bg: (W, H, c, id) => `<defs><radialGradient id="sb${id}" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#5f3dc4"/><stop offset="1" stop-color="#1c1240"/></radialGradient></defs>
+        <rect width="${W}" height="${H}" fill="#f6ecd4"/><rect x="${W * .1}" y="${H * .34}" width="${W * .8}" height="${H * .54}" rx="${W * .4}" ry="${W * .4}" fill="url(#sb${id})"/>
+        ${[...Array(18)].map((_, i) => { const r = R0(i * 19 + 3); return `<path transform="translate(${W * (.16 + r() * .68)} ${H * (.38 + r() * .3)}) scale(${.3 + r() * .4})" d="M0 -12 L3.5 -4 L12 -3.5 L5.5 2 L7.5 10.5 L0 6 L-7.5 10.5 L-5.5 2 L-12 -3.5 L-3.5 -4Z" fill="#ffe066"/>`; }).join('')}
+        <circle cx="${W / 2}" cy="${H * .86}" r="${W * .32}" fill="none" stroke="#ffe066" stroke-width="2" stroke-dasharray="4 6" opacity=".8"/>
+        <g fill="none" stroke="#b08d57" stroke-width="2"><path d="M${W * .06} ${H * .32} q${W * .44} -${H * .06} ${W * .88} 0"/><path d="M${W * .06} ${H * .92} q${W * .44} ${H * .04} ${W * .88} 0"/></g>`,
+      title: (L, c) => { const fs = fitFs(L, 28, 200), cap = fs * 2.2, x = 30 + cap; const first = L[0][0], rest = [L[0].slice(1), ...L.slice(1)];
+        return `<rect x="22" y="22" width="${cap}" height="${cap}" fill="#7950f2"/><text x="${22 + cap / 2}" y="${22 + cap * .74}" text-anchor="middle" font-family="'Nanum Myeongjo', serif" font-weight="800" font-size="${cap * .78}" fill="#ffe066">${esc(first)}</text>` +
+          rest.map((l, i) => tt(x, 22 + fs * .95 + i * fs * 1.2, l, `font-family="'Nanum Myeongjo', serif" font-weight="800" font-size="${fs}" fill="#3b2a55"`)).join('') + `<text x="22" y="${22 + cap + 20}" font-family="'Nanum Myeongjo', serif" font-size="12" fill="#8a6d3b">옛날 옛적, 마법학교에…</text>`; },
+      frame: (W, H) => `<rect x="8" y="8" width="${W - 16}" height="${H - 16}" fill="none" stroke="#b08d57" stroke-width="3"/>`,
+      sfx: () => '',
+    },
+    candy: {
+      ink: '#5a2a3a', inset: 1,
+      bg: (W, H, c, id) => `<defs><pattern id="cs${id}" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="40" height="40" fill="#ffe3ec"/><rect width="20" height="40" fill="#fff"/></pattern></defs>
+        <rect width="${W}" height="${H}" fill="url(#cs${id})"/>${[...Array(30)].map((_, i) => { const r = R0(i * 13 + 11); return `<rect x="${r() * W}" y="${r() * H}" width="10" height="3.5" rx="1.75" fill="${['#ff6b6b', '#4dabf7', '#ffd43b', '#51cf66', '#cc5de8'][i % 5]}" transform="rotate(${r() * 180} ${r() * W} ${r() * H})"/>`; }).join('')}
+        <g transform="translate(${W * .14} ${H * .5})"><circle r="${H * .06}" fill="#ff8fab" stroke="#5a2a3a" stroke-width="3"/><path d="M${-H * .06} 0 l-14 -10 v20Z M${H * .06} 0 l14 -10 v20Z" fill="#ff8fab" stroke="#5a2a3a" stroke-width="3"/></g>
+        <g transform="translate(${W * .86} ${H * .36})"><circle r="${H * .05}" fill="#fff" stroke="#5a2a3a" stroke-width="3"/><path d="M${-H * .05} 0 A${H * .05} ${H * .05} 0 0 1 ${H * .05} 0" fill="none" stroke="#ff6b6b" stroke-width="6"/><rect x="-2" y="${H * .05}" width="4" height="${H * .1}" fill="#fff" stroke="#5a2a3a" stroke-width="2"/></g>`,
+      title: (L, c) => { const fs = fitFs(L, 40, 240); return L.map((l, i) => tt(150, 34 + fs + i * fs * 1.1, l, `text-anchor="middle" font-family="'Jua'" font-size="${fs}" fill="#ff5c8a" stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke"`)).join('') + L.map((l, i) => tt(150, 34 + fs + i * fs * 1.1, l, `text-anchor="middle" font-family="'Jua'" font-size="${fs}" fill="none" stroke="#5a2a3a" stroke-width="1.5"`)).join(''); },
+      frame: (W, H) => `<rect x="5" y="5" width="${W - 10}" height="${H - 10}" rx="24" fill="none" stroke="#ff8fab" stroke-width="8"/>`,
+      sfx: (s, x, y) => `<g transform="translate(${x - 20} ${y + 10}) rotate(-12)"><rect x="-40" y="-18" width="80" height="32" rx="16" fill="#ffd43b" stroke="#5a2a3a" stroke-width="3"/><text y="5" text-anchor="middle" font-family="'Jua'" font-size="16" fill="#5a2a3a">${esc(s)}</text></g>`,
+    },
+    horror: {
+      ink: '#0b0f0a',
+      bg: (W, H, c, id) => `<defs><radialGradient id="mn${id}"><stop offset="0" stop-color="#e9fac8"/><stop offset=".5" stop-color="#c0eb75" stop-opacity=".6"/><stop offset="1" stop-color="#c0eb75" stop-opacity="0"/></radialGradient><filter id="fg${id}"><feTurbulence type="fractalNoise" baseFrequency=".012 .04" numOctaves="3"/><feColorMatrix values="0 0 0 0 .6  0 0 0 0 .9  0 0 0 0 .5  0 0 0 .5 -.1"/></filter></defs>
+        <rect width="${W}" height="${H}" fill="#0d1a0d"/><circle cx="${W * .75}" cy="${H * .32}" r="${H * .2}" fill="url(#mn${id})"/><circle cx="${W * .75}" cy="${H * .32}" r="${H * .08}" fill="#e9fac8"/>
+        ${[[.1, .7], [.28, .74], [.84, .72]].map(([x, y]) => `<path d="M${W * x - 14} ${H} V${H * y} q14 -20 28 0 V${H}Z" fill="#2b3a2b" stroke="#000" stroke-width="2"/><path d="M${W * x} ${H * y + 8} v14 M${W * x - 6} ${H * y + 14} h12" stroke="#000" stroke-width="3"/>`).join('')}
+        ${[[.05, .5], [.92, .56]].map(([x, y]) => `<g transform="translate(${W * x} ${H * y})"><path d="M0 0 q-8 30 -4 60 M0 0 q10 28 4 60" stroke="#5c940d" stroke-width="10" stroke-linecap="round" fill="none"/><circle r="8" fill="#5c940d"/></g>`).join('')}
+        <rect width="${W}" height="${H}" filter="url(#fg${id})"/>`,
+      title: (L, c) => { const fs = fitFs(L, 36, 250); return L.map((l, i) => { const y = 30 + fs + i * fs * 1.25; return tt(150, y, l, `text-anchor="middle" font-family="'Black Han Sans'" font-size="${fs}" fill="#94d82d"`) + [...Array(Math.min(6, l.length))].map((_, j) => { const r = R0(i * 7 + j * 13 + 1); return `<path d="M${150 - l.length * fs * .45 + r() * l.length * fs * .9} ${y + 2} q-3 ${8 + r() * 16} 0 ${12 + r() * 18} q3 -4 3 -${12 + r() * 18}Z" fill="#94d82d"/>`; }).join(''); }).join(''); },
+      frame: () => '', sfx: (s, x, y) => `<text x="${x + 130}" y="${y + 70}" text-anchor="middle" font-family="'Black Han Sans'" font-size="22" fill="#ff6b6b" transform="rotate(8 ${x + 130} ${y + 70})">${esc(s)}</text>`,
+    },
+    phone: {
+      ink: '#1b1b1f', cbox: { x: 66, y: 196, w: 168, h: 176 },
+      bg: (W, H, c, id, seed, M, test, wide) => `<rect width="${W}" height="${H}" fill="${shade(c, .55)}"/><g transform="translate(0 ${wide ? 0 : H * .05})">
+        <rect x="${W * .2}" y="${H * .12}" width="${W * .6}" height="${H * .86}" rx="28" fill="#1b1b1f"/><rect x="${W * .22}" y="${H * .145}" width="${W * .56}" height="${H * .82}" rx="20" fill="#fff"/>
+        <rect x="${W * .42}" y="${H * .125}" width="${W * .16}" height="${H * .015}" rx="4" fill="#1b1b1f"/>
+        <rect x="${W * .25}" y="${H * .18}" width="${W * .5}" height="${H * .25}" rx="4" fill="#e9fff7" stroke="#1b1b1f" stroke-width="2"/>
+        <g transform="translate(${W * .3} ${H * .24})"><rect width="${W * .3}" height="${H * .06}" rx="${H * .03}" fill="#fff" stroke="#1b1b1f" stroke-width="2"/><text x="${W * .15}" y="${H * .04}" text-anchor="middle" font-family="'Jua'" font-size="${H * .028}" fill="#1b1b1f">EP.1</text></g>
+        <g fill="#c3fae8" stroke="#1b1b1f" stroke-width="1.5">${[0, 1, 2].map((i) => `<rect x="${W * (.28 + i * .15)}" y="${H * .33}" width="${W * .12}" height="${H * .07}" rx="3"/>`).join('')}</g>
+        <rect x="${W * .22}" y="${H * .445}" width="${W * .56}" height="${H * .01}" fill="${c}"/>
+        <g transform="translate(${W * .84} ${H * .5})"><circle r="16" fill="#fff" stroke="#1b1b1f" stroke-width="3"/><path d="M0 -6 c-3 -7 -12 -6 -12 1 c0 6 7 9 12 14 c5 -5 12 -8 12 -14 c0 -7 -9 -8 -12 -1Z" transform="scale(.7)" fill="#ff4f6d"/></g>
+        <text x="${W * .84}" y="${H * .6}" text-anchor="middle" font-family="'Pretendard'" font-weight="800" font-size="11" fill="#1b1b1f">9.98</text></g>`,
+      title: (L, c) => { const fs = fitFs(L, 24, 260); return L.map((l, i) => tt(150, 10 + fs + i * fs * 1.08, l, `text-anchor="middle" font-family="'Black Han Sans'" font-size="${fs}" fill="#1b1b1f"`)).join(''); },
+      frame: () => '', sfx: (s, x, y) => `<g transform="translate(64 300) rotate(-12)"><rect x="-38" y="-16" width="76" height="30" rx="8" fill="#ffd43b" stroke="#1b1b1f" stroke-width="3"/><text y="5" text-anchor="middle" font-family="'Black Han Sans'" font-size="15" fill="#1b1b1f">${esc(s)}</text></g>`,
+    },
+    bounce: {
+      ink: '#111', notChar: 1,
+      bg: (W, H, c, id) => { const pts = [[.08, .5], [.22, .9], [.38, .62], [.52, .9], [.64, .74], [.76, .9], [.86, .83], [.95, .9]];
+        let d = `M${W * pts[0][0]} ${H * pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` Q${W * (x0 + x1) / 2} ${H * Math.min(y0, y1) - H * (i % 2 ? .02 : .12)} ${W * x1} ${H * y1}`; }
+        return `<rect width="${W}" height="${H}" fill="#e6fcf5"/><rect y="${H * .93}" width="${W}" height="${H * .07}" fill="#0b7285"/>
+          <path d="${d}" stroke="#0b7285" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+          ${pts.filter((_, i) => i % 2 === 0).map(([x, y], i) => `<circle cx="${W * x}" cy="${H * y - 14}" r="${14 - i * 2}" fill="${c}" opacity="${1 - i * .18}"/>`).join('')}
+          <text x="${W * .06}" y="${H * .82}" font-family="'Black Han Sans'" font-size="${H * .2}" fill="#0b7285" transform="rotate(-6 ${W * .06} ${H * .82})">다시!</text>`; },
+      title: (L, c) => { const fs = fitFs(L, 36, 250); return L.map((l, i) => tt(20, 28 + fs + i * fs * 1.1, l, `font-family="'Black Han Sans'" font-size="${fs}" fill="#0b7285"`)).join('') + `<text x="20" y="24" font-family="'Pretendard'" font-weight="800" font-size="11" letter-spacing="2" fill="${c}">RESILIENCE</text>`; },
+      frame: () => '', sfx: () => '',
+    },
+    mirror: {
+      ink: '#5a3a2a', cbox: { x: 70, y: 150, w: 160, h: 176 },
+      bg: (W, H, c, id) => `<defs><linearGradient id="mr${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7f5ff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d0ebff"/></linearGradient></defs>
+        <rect width="${W}" height="${H}" fill="#fff0e6"/>${[...Array(5)].map((_, i) => `<rect x="${i * W / 5}" width="${W / 10}" height="${H}" fill="#ffe3d3"/>`).join('')}
+        <ellipse cx="${W / 2}" cy="${H * .6}" rx="${W * .34}" ry="${H * .3}" fill="#d4a373" stroke="#5a3a2a" stroke-width="4"/>${[...Array(16)].map((_, i) => { const a = i / 16 * Math.PI * 2; return `<circle cx="${W / 2 + Math.cos(a) * W * .34}" cy="${H * .6 + Math.sin(a) * H * .3}" r="7" fill="#e9c46a" stroke="#5a3a2a" stroke-width="2"/>`; }).join('')}
+        <ellipse cx="${W / 2}" cy="${H * .6}" rx="${W * .27}" ry="${H * .24}" fill="url(#mr${id})" stroke="#5a3a2a" stroke-width="3"/>
+        <path d="M${W * .36} ${H * .45} l${W * .06} -${H * .05} M${W * .37} ${H * .5} l${W * .1} -${H * .08}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <g transform="translate(${W * .86} ${H * .9})"><rect x="-22" y="-30" width="44" height="40" rx="4" fill="#ff6b6b" stroke="#5a3a2a" stroke-width="3"/><rect x="-6" y="-44" width="12" height="16" fill="#fff" stroke="#5a3a2a" stroke-width="3"/><text y="-2" text-anchor="middle" font-family="'Black Han Sans'" font-size="14" fill="#fff">°C</text></g>`,
+      title: (L, c) => { const fs = fitFs(L, 28, 240); return L.map((l, i) => tt(150, 22 + fs + i * fs * 1.1, l, `text-anchor="middle" font-family="'Jua'" font-size="${fs}" fill="#5a3a2a"`)).join('') + `<text x="150" y="${36 + L.length * fs * 1.1}" text-anchor="middle" font-family="'Nanum Myeongjo'" font-weight="800" font-size="14" fill="#ff6b6b">거울아 거울아, 나는 몇 도니?</text>`; },
+      frame: () => '', sfx: () => '',
+    },
+    forecast: {
+      ink: '#2a2a2a', lift: 0,
+      bg: (W, H, c, id) => `<defs><linearGradient id="fc${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#a5d8ff"/></linearGradient></defs>
+        <rect width="${W}" height="${H}" fill="url(#fc${id})"/>
+        <rect x="${W * .06}" y="${H * .32}" width="${W * .88}" height="${H * .16}" rx="16" fill="#fff" opacity=".3"/>
+        ${['☀️', '🌧️', '❄️', '🍃', '🌈'].map((e, i) => `<text x="${W * (.14 + i * .18)}" y="${H * .41}" text-anchor="middle" font-size="${H * .05}">${e}</text><text x="${W * (.14 + i * .18)}" y="${H * .46}" text-anchor="middle" font-family="'Pretendard'" font-weight="700" font-size="${H * .025}" fill="#fff">${['맑음', '소나기', '눈', '바람', '무지개'][i]}</text>`).join('')}
+        <g fill="#fff" opacity=".9"><ellipse cx="${W * .2}" cy="${H * .62}" rx="${W * .14}" ry="${H * .04}"/><ellipse cx="${W * .26}" cy="${H * .59}" rx="${W * .08}" ry="${H * .045}"/><ellipse cx="${W * .82}" cy="${H * .7}" rx="${W * .12}" ry="${H * .035}"/></g>
+        <path d="M${W * .1} ${H * .95} Q${W * .5} ${H * .6} ${W * .9} ${H * .95}" fill="none" stroke="url(#rb${id})" stroke-width="0"/>
+        ${['#ff6b6b', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa'].map((col, i) => `<path d="M${W * .02 + i * 6} ${H} A${W * .48 - i * 6} ${H * .3 - i * 6} 0 0 1 ${W * .98 - i * 6} ${H}" fill="none" stroke="${col}" stroke-width="6" opacity=".7"/>`).join('')}`,
+      title: (L, c) => { const fs = fitFs(L, 30, 250); return `<text x="22" y="30" font-family="'Pretendard'" font-weight="600" font-size="12" fill="#fff">📍 내 마음 · 오늘의 날씨</text>` + L.map((l, i) => tt(22, 40 + fs + i * fs * 1.12, l, `font-family="'Pretendard'" font-weight="900" font-size="${fs}" fill="#fff"`)).join(''); },
+      frame: () => '', sfx: () => '',
+    },
     polaroid: {
       ink: '#3a2a3a', cbox: { x: 46, y: 132, w: 208, h: 196 },
       bg: (W, H, c, id) => `<defs><pattern id="gp${id}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#c9b8a6"/></pattern></defs>
@@ -620,5 +723,16 @@
     love: { style: 'text', th: 'ransom' },
     music: { style: 'text', th: 'lp' },
   };
+  Object.assign(MANGA, {
+    mbti: { style: 'text', th: 'grid16' },
+    kidanimal: { style: 'us', th: 'crayon', kind: 'dog', c: '#f4c27a', ex: 'happy', shirt: '#ff6b6b', sfx: '멍멍!', two: { style: 'us', kind: 'cat', c: '#ffd8a8', ex: 'happy', shirt: '#4dabf7' } },
+    kidmagic: { th: 'storybook', hair: 'twin', hc: '#9775fa', ec: '#5f3dc4', ex: 'happy', cloth: '#3b2a55', accent: '#ffe066' },
+    kidsnack: { style: 'us', th: 'candy', kind: 'blob', c: '#ffc9de', ex: 'happy', shirt: '#ffd43b', sfx: '냠냠!' },
+    zombie: { th: 'horror', hair: 'spiky', boy: 1, hc: '#495057', ec: '#2b8a3e', ex: 'shock', cloth: '#5c940d', sfx: '끄아악…' },
+    webtoon: { th: 'phone', hair: 'pony', hc: '#12b886', ec: '#087f5b', ex: 'blush', cloth: '#343a40', sfx: '다음 화?!' },
+    resilience: { style: 'text', th: 'bounce' },
+    selfesteem: { th: 'mirror', hair: 'bob', hc: '#e8590c', ec: '#a61e4d', ex: 'smile', cloth: '#ff8787' },
+    weather: { style: 'uk', th: 'forecast', hat: 'bowler', coat: '#f2c14e', prop: 'umbrella', hair: '#3b2a20' },
+  });
   Object.entries(SET).forEach(([k, v]) => { if (MANGA[k]) { if (v.two === null) delete MANGA[k].two; Object.assign(MANGA[k], v); if (v.two === null) delete MANGA[k].two; } });
 })();
