@@ -78,10 +78,16 @@ footer { border-top: 1px solid var(--line); background: var(--surface); color: v
 .dots button.on { width: 22px; background: var(--ink); }
 
 /* ---------- 메인: 카테고리 & 카드 ---------- */
-.cats { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 26px -20px 0; padding: 0 20px; }
+.cats { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px -20px 0; padding: 10px 20px; position: sticky; top: 65px; z-index: 15; background: var(--bg); }
 .cats::-webkit-scrollbar { display: none; }
 .cats button { flex: none; height: 42px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); font-size: 15px; font-weight: 700; cursor: pointer; color: var(--muted); }
 .cats button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cats button span { margin-left: 6px; font-size: 12px; font-weight: 800; opacity: .55; }
+.cat-head { margin-top: 18px; padding: 22px; border-radius: 22px; background: var(--surface); }
+.cat-head h2 { font-size: 26px; letter-spacing: -.03em; line-height: 1.2; }
+.cat-head p { color: var(--muted); margin-top: 4px; }
+.cat-head span { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; }
+a.chip:hover { color: var(--ink); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .card { display: block; }

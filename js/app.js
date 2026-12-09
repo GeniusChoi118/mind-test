@@ -63,17 +63,45 @@
       (sci.length ? `<h2 class="sec-title">연구 기반 심리검사 <small>${sci.length}개 · 근거 문헌 표시</small></h2><div class="row">${sci.map(cardHTML).join('')}</div>` : '') +
       (fresh.length ? `<h2 class="sec-title">새로 나온 테스트 <small>NEW</small></h2><div class="row">${fresh.map(cardHTML).join('')}</div>` : '');
 
-    // 카테고리 + 그리드
-    const cats = $('#cats');
-    const draw = (c) => {
-      const list = c === '전체' ? ordered() : ordered().filter((t) => t.cat === c);
-      $('#grid-title').innerHTML = `${c === '전체' ? '전체 테스트' : esc(c) + ' 테스트'} <small>${list.length}개</small>`;
-      $('#grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<p class="empty">곧 새로운 테스트가 올라와요!</p>';
-      [...cats.children].forEach((b) => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    // 카테고리 + 목록
+    const CAT_INFO = {
+      '성격심리': '나는 어떤 사람일까? 성격과 기질을 들여다보는 검사',
+      '연애': '사랑의 모양, 애착, 갈등 습관까지 연애 속 나를 알아보는 검사',
+      '우정': '친구 사이에서 드러나는 나의 공감·유머·관계 스타일',
+      '가족': '가족 안에서의 나의 역할과 대화 습관',
+      '일상': '수면 리듬, 번아웃, 돈 습관처럼 매일의 나를 점검하는 검사',
+      '취미': '나에게 맞는 취미와 적성을 찾는 검사',
+      '덕질': '최애를 사랑하는 나만의 방식과 건강한 덕질 체크',
+      '엔터': '음악, 드라마, 아이돌로 보는 나의 취향과 성격',
     };
-    cats.innerHTML = CATEGORIES.map((c) => `<button role="tab" data-c="${esc(c)}">${esc(c)}</button>`).join('');
-    cats.onclick = (e) => { const b = e.target.closest('button'); if (b) { draw(b.dataset.c); track('category', { name: b.dataset.c }); } };
-    draw('전체');
+    const cats = $('#cats'), list = $('#list'), newSec = $('#new-sec');
+    const count = (c) => c === '전체' ? TESTS.length : TESTS.filter((t) => t.cat === c).length;
+    const block = (title, arr, note) => arr.length ? `<h2 class="sec-title">${title} <small>${note || arr.length + '개'}</small></h2><div class="grid">${arr.map(cardHTML).join('')}</div>` : '';
+    const draw = (c, scroll) => {
+      if (!CATEGORIES.includes(c)) c = '전체';
+      [...cats.children].forEach((b) => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      if (c === '전체') {
+        newSec.hidden = false;
+        list.innerHTML = block('전체 테스트', ordered());
+      } else {
+        newSec.hidden = true;
+        const arr = TESTS.filter((t) => t.cat === c);
+        const sci = arr.filter(isSci), fun = arr.filter((t) => !isSci(t));
+        list.innerHTML = `<div class="cat-head"><h2>${esc(c)}</h2><p>${esc(CAT_INFO[c] || '')}</p><span>총 ${arr.length}개 · 연구 기반 ${sci.length}개</span></div>` +
+          (arr.length ? block('연구 기반 심리검사', sci) + block('재미 테스트', fun) : '<p class="empty">곧 새로운 검사가 올라와요!</p>');
+      }
+      history.replaceState(null, '', c === '전체' ? location.pathname : '?cat=' + encodeURIComponent(c));
+      if (scroll) window.scrollTo({ top: cats.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+    };
+    cats.innerHTML = CATEGORIES.map((c) => `<button role="tab" data-c="${esc(c)}">${esc(c)}<span>${count(c)}</span></button>`).join('');
+    cats.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      draw(b.dataset.c, true);
+      b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      track('category', { name: b.dataset.c });
+    };
+    const initCat = new URLSearchParams(location.search).get('cat');
+    draw(initCat || '전체', !!initCat);
 
     document.querySelectorAll('[data-ad]').forEach((el) => renderAd(el, el.dataset.ad));
   }
@@ -110,7 +138,7 @@
         <div class="cover">${coverSVG(test)}</div>
         <h1>${esc(test.title)}</h1>
         <p class="lead">${esc(test.desc)}</p>
-        <div class="facts">${isSci(test) ? '<span class="chip sci">연구 기반</span>' : '<span class="chip">재미 테스트</span>'}<span class="chip">${esc(test.cat)}</span><span class="chip">${qs(test).length}문항</span><span class="chip">약 ${mins(test)}분</span><span class="chip">결과 ${keys.length}가지</span></div>
+        <div class="facts">${isSci(test) ? '<span class="chip sci">연구 기반</span>' : '<span class="chip">재미 테스트</span>'}<a class="chip" href="index.html?cat=${encodeURIComponent(test.cat)}">${esc(test.cat)} 검사 더보기</a><span class="chip">${qs(test).length}문항</span><span class="chip">약 ${mins(test)}분</span><span class="chip">결과 ${keys.length}가지</span></div>
         <div class="panel"><h2>이런 걸 알 수 있어요</h2><ul class="checks">${test.about.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
         ${test.source ? `<div class="panel"><h2>어떤 근거로 만들었나요?</h2><p class="small">${esc(test.source)}</p></div>` : ''}
         <div class="panel"><h2>${keys.length}가지 유형 중 나는 누구일까?</h2>

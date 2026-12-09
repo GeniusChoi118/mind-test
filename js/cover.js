@@ -160,9 +160,10 @@
     },
   };
 
+  let seq = 0;
   window.coverSVG = function (test) {
     const st = test.style || STYLES[hash(test.id) % STYLES.length];
-    const id = test.id.replace(/[^a-z0-9]/gi, '');
+    const id = test.id.replace(/[^a-z0-9]/gi, '') + (++seq); // 같은 표지가 여러 번 그려져도 id 가 겹치지 않게
     return `<svg class="cover-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(test.title)}">${(S[st] || S.bubble)(test, id)}</svg>`;
   };
 })();
