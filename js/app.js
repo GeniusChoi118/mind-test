@@ -47,6 +47,9 @@
     let cur = 0, paused = false;
     const go = (i) => { cur = (i + slides.length) % slides.length; hero.scrollTo({ left: slides[cur].offsetLeft - hero.offsetLeft - 20, behavior: 'smooth' }); };
     [...dots.children].forEach((d, i) => d.onclick = () => go(i));
+    $('#hero-prev').onclick = () => { paused = true; go(cur - 1); };
+    $('#hero-next').onclick = () => { paused = true; go(cur + 1); };
+    if (slides.length < 2) document.querySelectorAll('.hero-arrow').forEach((b) => b.hidden = true);
     hero.addEventListener('scroll', () => {
       const i = Math.round(hero.scrollLeft / (slides[0].offsetWidth + 12));
       if (i !== cur) cur = i;

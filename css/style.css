@@ -73,6 +73,12 @@ footer { border-top: 1px solid var(--line); background: var(--surface); color: v
   .slide .txt { order: -1; padding: 28px 8px 28px 32px; }
   .slide .thumb-svg { aspect-ratio: 400/300; }
 }
+.hero-arrow { position: absolute; top: calc(50% - 16px); transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.15); transition: transform .15s, opacity .2s; opacity: .92; }
+.hero-arrow:hover { opacity: 1; transform: translateY(-50%) scale(1.08); }
+.hero-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.hero-arrow.prev { left: 6px; }
+.hero-arrow.next { right: 6px; }
+@media (min-width: 760px) { .hero-arrow.prev { left: -8px; } .hero-arrow.next { right: -8px; } }
 .dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
 .dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; background: var(--line); cursor: pointer; transition: width .25s, background .25s; padding: 0; }
 .dots button.on { width: 22px; background: var(--ink); }
