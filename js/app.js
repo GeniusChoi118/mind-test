@@ -34,7 +34,7 @@
     const hero = $('#hero'), dots = $('#dots');
     hero.innerHTML = feat.map((t) => `
       <a class="slide" href="test.html?t=${t.id}" style="--tc:${t.color}">
-        ${thumbSVG(t)}
+        ${window.mangaWide && window.MANGA && MANGA[t.id] ? mangaWide(t) : thumbSVG(t)}
         <div class="txt">
           <span class="chip">${isSci(t) ? '연구 기반 · ' : ''}${esc(t.cat)}</span>
           <h2>${esc(t.title)}</h2>
