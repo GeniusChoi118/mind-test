@@ -1,13 +1,13 @@
 // ==============================
 //  테스트 데이터 — 새 테스트는 이 배열에 객체 하나 추가하면 끝
-//  cat: 카테고리(성격|연애|관계|라이프)   a: [보기 문구, { 결과키: 점수 }]
+//  cat: 카테고리(CATEGORIES 중 하나)   a: [보기 문구, { 결과키: 점수 }]
 //  결과 look: 캐릭터 모양 (js/mascot.js 참고)
 // ==============================
-window.CATEGORIES = ['전체', '성격', '연애', '관계', '라이프'];
+window.CATEGORIES = ['전체', '성격심리', '연애', '우정', '가족', '일상', '취미', '덕질', '엔터'];
 
 window.TESTS = [
   {
-    id: 'animal', cat: '성격', featured: true,
+    id: 'animal', cat: '성격심리', featured: true,
     title: '나는 어떤 동물형 인간일까?',
     desc: '12개의 질문으로 찾는 나와 꼭 닮은 동물 캐릭터',
     color: '#ff9f5a',
@@ -131,7 +131,7 @@ window.TESTS = [
   },
 
   {
-    id: 'love', cat: '연애', featured: true,
+    id: 'love', cat: '연애',
     title: '연애할 때 나는 어떤 스타일?',
     desc: '썸부터 연애까지, 숨겨진 나의 연애 유형 찾기',
     color: '#ff6f91',
@@ -255,7 +255,7 @@ window.TESTS = [
   },
 
   {
-    id: 'color', cat: '성격', featured: true, isNew: true,
+    id: 'color', cat: '성격심리',
     title: '내 안에 숨겨진 성격 컬러는?',
     desc: '다섯 가지 컬러 중 나를 가장 닮은 색 찾기',
     color: '#8f6bf0',
@@ -389,7 +389,7 @@ window.TESTS = [
   },
 
   {
-    id: 'office', cat: '라이프', isNew: true,
+    id: 'office', cat: '일상',
     title: '회사에서 나는 어떤 캐릭터?',
     desc: '오피스 속 나의 숨은 캐릭터와 생존 스타일',
     color: '#4f8ef7',
@@ -523,7 +523,7 @@ window.TESTS = [
   },
 
   {
-    id: 'friend', cat: '관계', isNew: true,
+    id: 'friend', cat: '우정',
     title: '친구들 사이에서 나의 포지션은?',
     desc: '단톡방부터 여행까지, 우리 무리 속 나의 역할',
     color: '#2fc4b2',
@@ -647,7 +647,7 @@ window.TESTS = [
   },
 
   {
-    id: 'travel', cat: '라이프',
+    id: 'travel', cat: '취미',
     title: '나에게 딱 맞는 여행 스타일',
     desc: '나는 어떤 여행을 할 때 가장 행복할까?',
     color: '#4fc3f7',

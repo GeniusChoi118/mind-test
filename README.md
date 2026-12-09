@@ -9,7 +9,9 @@ test.html       테스트 진행 + 결과 (?t=테스트ID&r=결과키 로 결과
 about.html      사이트 소개 (애드센스 심사용)
 privacy.html    개인정보처리방침 (애드센스 필수)
 js/config.js    ★ 설정: 도메인, 애드센스, GA, 카카오 키
-js/tests.js     ★ 테스트 데이터 (여기에 추가하면 자동으로 목록에 뜸)
+js/tests.js     ★ 재미 테스트 데이터 + 카테고리 목록
+js/tests-sci.js ★ 연구 기반 테스트 (Big5, 애착, RIASEC — 5점 척도)
+js/tests-more.js★ 추가 재미 테스트 (가족·덕질·엔터·우정·일상·취미·연애)
 js/mascot.js    캐릭터 일러스트(SVG) — 결과마다 look 으로 모양 지정
 js/app.js       동작 로직
 ads.txt         애드센스 승인 후 pub ID로 교체
@@ -41,6 +43,12 @@ cd simtest && python3 -m http.server 8000
 - `questions[].a` = `[보기 문구, { 결과키: 점수 }]`
 - `results` 에 결과키별 내용 작성 (title, sub, color, look, tags, desc, strengths, weaknesses, advice, good, bad)
 - `featured: true` 면 메인 배너, `isNew: true` 면 NEW 표시
+
+## 연구 기반 테스트 추가 방법
+`kind: 'likert'`, `scale`(5개 보기), `dims`(차원별 이름과 hi/mid/lo 해석), `items`({ q, d, r }) 를 넣으면 돼요.
+- `r: true` 는 역채점 문항
+- `mode: 'top'` 은 가장 높은 차원이 결과, `mode: 'quad'` 는 두 차원으로 4유형
+- `source` 에 근거 문헌과 한계를 꼭 적어 주세요 (결과 화면에 표시됨)
 
 ## 주의
 - 광고를 클릭 유도하거나 버튼 바로 옆에 붙이면 애드센스 정책 위반 → 계정 정지될 수 있음
