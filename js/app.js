@@ -135,7 +135,7 @@
   }
 
   function setMeta(title, desc) {
-    document.title = title + ' | ' + C.siteName;
+    document.title = title + ' | ' + (C.titleSuffix || C.siteName);
     const d = $('meta[name="description"]');
     if (d) d.setAttribute('content', desc);
   }
@@ -432,13 +432,13 @@
       x.fillStyle = shade(R.color, 0.8); roundRect(x, tx, ty, tw[i], 60, 30); x.fill();
       x.fillStyle = shade(R.color, -0.45); x.fillText(t, tx + tw[i] / 2, ty + 41); tx += tw[i] + 14;
     });
-    x.fillStyle = '#ff5c39'; x.font = `800 38px ${F}`; x.fillText('마음테스트', W / 2, H - 150);
+    x.fillStyle = '#ff5c39'; x.font = `800 38px ${F}`; x.fillText(C.siteName, W / 2, H - 150);
     x.fillStyle = '#9d9da8'; x.font = `500 28px ${F}`; x.fillText(C.siteUrl.replace(/^https?:\/\//, ''), W / 2, H - 108);
 
     cv.toBlob((blob) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `마음테스트_${R.title}.png`;
+      a.download = `테스트할래말래_${R.title}.png`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       toast('결과 이미지를 저장했어요');

@@ -32,7 +32,7 @@ const OUT = path.join(__dirname, '..', 'og');
             <span style="background:${t.color};color:#fff;font-weight:800;font-size:28px;padding:14px 28px;border-radius:16px">테스트 하러 가기 →</span>
             <span style="font-size:24px;font-weight:700;color:#55555f">${qn}문항</span>
           </div>
-          <div style="margin-top:30px;font-size:24px;font-weight:800;color:#55555f">마음<span style="color:#ff5c39">테스트</span></div>
+          <div style="margin-top:30px;font-size:24px;font-weight:800;color:#55555f">테스트 <span style="color:#ff5c39">할래</span><span style="color:#7b61ff">말래</span>?</div>
         </div></div>`;
       document.body.style.margin = '0';
     }, id);

@@ -2,7 +2,8 @@
 //  사이트 설정 — 배포 전에 여기만 수정하면 됩니다
 // ==============================
 window.SITE_CONFIG = {
-  siteName: '마음테스트',
+  siteName: '테스트 할래말래',               // 사이트 안에 보이는 이름
+  titleSuffix: '테스트 할래말래 - 심리테스트', // 구글 검색 제목 뒤에 붙는 이름
   siteUrl: 'https://geniuschoi118.github.io/mind-test', // 도메인 연결 후 변경
 
   // Google AdSense — 승인 후 입력 (비어 있으면 "광고 영역" 자리표시만 보임)

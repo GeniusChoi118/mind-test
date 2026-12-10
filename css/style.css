@@ -35,6 +35,13 @@ header { position: sticky; top: 0; z-index: 20; background: var(--header); backd
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
 .logo svg { width: 34px; height: 34px; }
 .logo b { color: var(--brand); }
+.logo .wm { font-family: 'Jua', 'Pretendard Variable', sans-serif; font-weight: 400; font-size: 23px; letter-spacing: -.01em; display: inline-flex; align-items: baseline; white-space: nowrap; }
+.logo .wm b { font-weight: 400; margin-left: 5px; color: var(--brand); display: inline-block; transform: rotate(-4deg); }
+.logo .wm i { font-style: normal; color: #7b61ff; display: inline-block; transform: rotate(4deg) translateY(2px); }
+.logo .wm em { font-style: normal; color: var(--brand); font-size: .8em; margin-left: 1px; display: inline-block; animation: wm-q 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes wm-q { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-16deg); } 86% { transform: rotate(12deg); } }
+[data-theme="dark"] .logo .wm i { color: #a08cff; }
+@media (prefers-reduced-motion: reduce) { .logo .wm em { animation: none; } }
 .theme-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: grid; place-items: center; transition: transform .2s; }
 .theme-btn:hover { transform: rotate(-12deg); }
 .theme-btn svg { width: 20px; height: 20px; }

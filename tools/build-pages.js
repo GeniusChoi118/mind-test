@@ -25,7 +25,7 @@ const TOKEN = '<!--TEST-->';
 let made = 0;
 for (const t of TESTS) {
   const qs = t.items || t.questions || [];
-  const title = `${t.title} | ${C.siteName}`;
+  const title = `${t.title} | ${C.titleSuffix || C.siteName}`;
   const url = `${C.siteUrl}/${t.id}/`;
   const desc = `${t.desc} · ${qs.length}문항 무료 심리테스트`;
   const results = Object.values(t.results);
