@@ -42,6 +42,7 @@ for (const t of TESTS) {
     <ol>${qs.slice(0, 5).map((q) => `<li>${esc(q.q)}</li>`).join('')}</ol>
     <p><a href="/${t.id}/">테스트 시작하기</a> · <a href="/">다른 테스트 보기</a></p>
     ${(() => { const r = ctx.RELATED_ARTICLES[t.id] || ctx.DEFAULT_ARTICLE; return `<p>함께 읽으면 좋은 심리 칼럼: <a href="/articles/${r[0]}">${esc(r[1])}</a></p>`; })()}
+    <h2>자주 묻는 질문</h2>${ctx.testFAQ(t).map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}
   </section>`;
   let html = tpl
     .replace('<head>', `<head>\n<base href="../">`)
@@ -56,7 +57,7 @@ for (const t of TESTS) {
     .replace(/<meta name="twitter:image" content=".*?">/, `<meta name="twitter:image" content="${C.siteUrl}/og/${t.id}.png">\n<link rel="alternate" type="application/rss+xml" title="${esc(C.siteName)} 심리 칼럼" href="${C.siteUrl}/rss.xml">`)
     .replace('<main class="narrow" id="app"></main>', `<main class="narrow" id="app">${body}</main>\n<script>window.TEST_ID = ${JSON.stringify(t.id)};</script>`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
-  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Quiz', name: t.title, description: t.desc, url, inLanguage: 'ko', about: t.cat, numberOfQuestions: qs.length, isAccessibleForFree: true, publisher: { '@type': 'Organization', name: C.siteName, url: C.siteUrl + '/' } })}</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: C.siteUrl + '/' }, { '@type': 'ListItem', position: 2, name: t.title, item: url }] })}</script>\n</head>`);
+  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Quiz', name: t.title, description: t.desc, url, inLanguage: 'ko', about: t.cat, numberOfQuestions: qs.length, isAccessibleForFree: true, publisher: { '@type': 'Organization', name: C.siteName, url: C.siteUrl + '/' } })}</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ctx.testFAQ(t).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }).replace(/</g, '\\u003c')}</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: C.siteUrl + '/' }, { '@type': 'ListItem', position: 2, name: t.title, item: url }] })}</script>\n</head>`);
   fs.mkdirSync(path.join(ROOT, t.id), { recursive: true });
   fs.writeFileSync(path.join(ROOT, t.id, 'index.html'), html);
   made++;
@@ -93,4 +94,39 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="
 ${urls.map((u) => `  <url><loc>${C.siteUrl}/${u}</loc><lastmod>${lm[u].d}</lastmod></url>`).join('\n')}
 </urlset>
 `);
+
+// llms.txt — AI 검색·챗봇이 사이트 구성을 한눈에 이해하도록 정리한 안내 (llmstxt.org 형식)
+{
+  const artInfo = arts.filter((f) => f !== 'index.html').map((f) => {
+    const s = read('articles/' + f);
+    const h1 = (/<h1>(.*?)<\/h1>/.exec(s) || [])[1] || f;
+    const lead = (/<\/h1>\s*<p><b>(.*?)<\/b><\/p>/.exec(s) || [])[1] || '';
+    return `- [${h1}](${C.siteUrl}/articles/${f.replace(/\.html$/, '')}): ${lead.replace(/&quot;/g, '"')}`;
+  });
+  const cats = ctx.CATEGORIES.filter((c) => c !== '전체');
+  const testLines = cats.map((c) => {
+    const arr = TESTS.filter((t) => t.cat === c);
+    return arr.length ? `\n### ${c}\n` + arr.map((t) => `- [${t.title}](${C.siteUrl}/${t.id}/): ${t.desc} (${(t.items || t.questions).length}문항, 결과 ${Object.keys(t.results).length}가지${t.source ? ', 연구 기반' : ''})`).join('\n') : '';
+  }).join('\n');
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), `# ${C.siteName}
+
+> 한국어 무료 심리테스트 사이트예요. 성격·MBTI 궁합·연애·우정·가족·일상·취미 테스트 ${TESTS.length}개와 심리학 연구를 쉽게 풀어 쓴 칼럼을 제공해요. 회원가입 없이 1~3분이면 끝나고, 모든 문항과 결과 해설은 직접 만들었어요.
+
+- 연구 기반 검사: Big 5, 애착 이론, 홀랜드 RIASEC, 감각처리 민감성(HSP) 등 심리학 개념을 바탕으로 만들었고, 검사마다 근거 이론을 함께 밝혀요. 공식 표준화 검사는 아니에요.
+- 재미 테스트: 친구와 결과를 나누며 즐기는 용도예요. MBTI 관련 테스트는 공식 MBTI® 검사가 아니에요.
+- 모든 결과는 자기 이해를 돕는 참고 자료이며 의학적·심리학적 진단을 대신하지 않아요.
+
+## 테스트
+${testLines}
+
+## 심리 칼럼
+${artInfo.join('\n')}
+
+## 사이트 정보
+- [소개](${C.siteUrl}/about): 사이트를 만든 목적과 테스트 종류
+- [문의하기](${C.siteUrl}/contact): 제휴·오류 제보·테스트 제안
+- [개인정보처리방침](${C.siteUrl}/privacy)
+- [사이트맵](${C.siteUrl}/sitemap.xml), [칼럼 RSS](${C.siteUrl}/rss.xml)
+`);
+}
 console.log(`pages ${made}, sitemap ${urls.length} urls`);

@@ -165,6 +165,7 @@
         ${test.guide ? `<p class="guide">${esc(test.guide)}</p>` : ''}
         <div class="start-wrap"><button class="btn brand" id="start">테스트 시작하기 ${ICON.arrow}</button></div>
         ${relHTML(test)}
+        <div class="panel faq"><h2>자주 묻는 질문</h2>${testFAQ(test).map(([q, ans]) => `<h3>${esc(q)}</h3><p>${esc(ans)}</p>`).join('')}</div>
       </section>
       <div class="ad" id="ad-intro"></div>`;
     renderAd($('#ad-intro'), 'quiz');

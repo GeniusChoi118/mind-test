@@ -55,6 +55,22 @@ window.RELATED_ARTICLES = {
 // 위에 없는 테스트는 모두 바넘 효과 칼럼으로 연결
 window.DEFAULT_ARTICLE = ['barnum-effect', '심리테스트 결과가 딱 내 얘기 같은 이유: 바넘 효과'];
 
+// 테스트별 자주 묻는 질문 (테스트 화면·검색로봇용 본문·구조화 데이터에 똑같이 사용)
+window.testFAQ = function (t) {
+  const n = (t.items || t.questions).length;
+  const m = Math.max(1, Math.round(n * (t.kind === 'likert' ? 7 : 10) / 60));
+  const rs = Object.values(t.results).map((r) => r.title);
+  const f = [
+    [`'${t.title}'은 어떤 테스트인가요?`, `${t.desc}${/[.?!]$/.test(t.desc) ? '' : '.'} 이 테스트로 알 수 있는 것은 ${t.about.join(', ')}이에요.`],
+    ['몇 문항이고 시간은 얼마나 걸리나요?', `${n}문항이고 약 ${m}분이면 끝나요. 회원가입 없이 무료로 할 수 있어요.`],
+    ['결과는 몇 가지인가요?', `${rs.length}가지 결과가 있어요: ${rs.join(', ')}.`],
+    ['근거가 있는 검사인가요?', t.source ? `${t.source} 결과는 자기 이해를 돕는 참고 자료이며 의학적·심리학적 진단이 아니에요.`
+      : (t.guide || '재미로 즐기는 테스트예요. 문항과 결과 해설은 테스트 할래말래가 직접 만들었고, 전문적인 심리 진단을 대신하지 않아요.')],
+    ['결과를 친구와 공유할 수 있나요?', '결과 화면에서 결과 이미지 저장, 링크 복사, 공유하기 버튼으로 친구에게 보낼 수 있어요. 공유 링크를 받은 친구는 같은 결과를 보고 바로 테스트를 시작할 수 있어요.'],
+  ];
+  return f;
+};
+
 // ---------- 다크/라이트 모드 ----------
 (function () {
   let saved = null;

@@ -316,3 +316,6 @@ a.chip:hover { color: var(--ink); }
 .static-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
 .static-list a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
 .static-list small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.faq h3 { font-size: 15px; margin: 16px 0 4px; }
+.faq h3:first-of-type { margin-top: 8px; }
+.faq p { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0; }
