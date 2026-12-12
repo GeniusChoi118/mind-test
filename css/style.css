@@ -292,3 +292,8 @@ a.chip:hover { color: var(--ink); }
 .cform-msg:empty { display: none; }
 .cform-msg.ok { color: #1f9d55; }
 .cform-msg.err { color: #e5484d; }
+
+/* 다른 사람들의 결과 분포 */
+.crowd-sum { margin: -4px 0 14px; font-size: 15px; color: var(--muted); }
+.crowd-sum b { color: var(--ink); }
+.dist .d.them .nm::after { content: ' · 이 친구'; }

@@ -250,8 +250,36 @@
     setTimeout(() => {
       clearInterval(iv);
       track('test_complete', { test: test.id, result: key });
+      crowdPost = fetch('/api/stats', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ test: test.id, result: key }) }).catch(() => {});
       showResult(test, key, score, false);
     }, 2800);
+  }
+
+  // 다른 사람들의 결과 분포 (참여자가 CROWD_MIN 명 이상일 때만 표시)
+  let crowdPost = null;
+  const CROWD_MIN = 30;
+  async function loadCrowd(test, key, fromLink) {
+    const box = $('#crowd');
+    try {
+      const posted = !fromLink && crowdPost;
+      if (posted) await posted;
+      crowdPost = null;
+      const r = await fetch(`/api/stats?test=${encodeURIComponent(test.id)}${posted ? '&t=' + Date.now() : ''}`);
+      if (!r.ok) return;
+      const d = await r.json();
+      if (!box.isConnected || !d || !(d.total >= CROWD_MIN)) return;
+      const rows = Object.keys(test.results).map((k) => ({ k, n: d.counts[k] || 0 })).sort((a, b) => b.n - a.n);
+      const pct = (n) => { const p = (n / d.total) * 100; return p > 0 && p < 1 ? '<1' : String(Math.round(p)); };
+      const mine = rows.find((x) => x.k === key);
+      box.innerHTML = `<div class="panel crowd"><h2>다른 사람들은?</h2>
+        <p class="crowd-sum"><b>${d.total.toLocaleString()}명</b>이 참여했고, ${fromLink ? '이 유형' : '나와 같은 유형'}은 <b>${pct(mine ? mine.n : 0)}%</b>예요.</p>
+        <div class="dist">${rows.map((x) => {
+          const T = test.results[x.k];
+          return `<div class="d${x.k === key ? ' me' : ''}">${mascotSVG(T.color, T.look)}<div><div class="nm">${esc(T.title)}</div><div class="track"><div class="fill" data-w="${(x.n / d.total) * 100}" style="background:${T.color}"></div></div></div><div class="pc">${pct(x.n)}%</div></div>`;
+        }).join('')}</div></div>`;
+      if (fromLink) box.querySelectorAll('.d.me').forEach((el) => el.classList.add('them'));
+      requestAnimationFrame(() => setTimeout(() => box.querySelectorAll('.fill').forEach((f) => f.style.width = f.dataset.w + '%'), 60));
+    } catch (e) { /* 통계는 부가 기능: 실패하면 조용히 숨김 */ }
   }
 
   function showResult(test, key, score, fromLink) {
@@ -294,6 +322,7 @@
       </section>
       ${fromLink ? `<div style="margin-top:14px"><a class="btn brand" href="${test.id}/">나도 테스트 하기 ${ICON.arrow}</a></div>` : ''}
       ${distHTML}
+      <div id="crowd"></div>
       <div class="panel"><h2>${fromLink ? '이 유형은' : '나는 이런 사람'}</h2><p class="desc">${esc(R.desc)}</p></div>
       <div class="two">
         <div class="panel"><h2>강점</h2><ul class="list">${R.strengths.map((s) => `<li>${esc(s)}</li>`).join('')}</ul></div>
@@ -324,6 +353,7 @@
       <div class="ad" id="ad-result2"></div>`;
     renderAd($('#ad-result'), 'result');
     renderAd($('#ad-result2'), 'result');
+    loadCrowd(test, key, fromLink);
     requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.fill').forEach((f) => f.style.width = f.dataset.w + '%'), 60));
 
     const shareText = `나는 "${R.title}"! 너는 어떤 유형이야? - ${test.title}`;
