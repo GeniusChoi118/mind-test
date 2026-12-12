@@ -26,6 +26,10 @@ window.SITE_CONFIG = {
 
 // 테스트 ↔ 관련 심리 칼럼 (테스트 화면에 "더 알아보기"로 연결)
 window.RELATED_ARTICLES = {
+  mbtistudy: ['mbti-compatibility', 'MBTI 궁합, 얼마나 믿어도 될까?'],
+  mbticlash: ['mbti-compatibility', 'MBTI 궁합, 얼마나 믿어도 될까?'],
+  mbtilove: ['mbti-compatibility', 'MBTI 궁합, 얼마나 믿어도 될까?'],
+  mbtitrip: ['mbti-compatibility', 'MBTI 궁합, 얼마나 믿어도 될까?'],
   mbti: ['mbti-vs-big5', 'MBTI는 과학일까? 성격 5요인(Big 5)과 비교해 보기'],
   bigfive: ['mbti-vs-big5', 'MBTI는 과학일까? 성격 5요인(Big 5)과 비교해 보기'],
   attach: ['attachment', '연애 애착 유형 4가지, 나는 왜 이렇게 사랑할까'],

@@ -12,7 +12,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // 데이터 파일 불러오기
 const ctx = { window: {}, console };
 ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['js/config.js', 'js/tests.js', 'js/tests-sci.js', 'js/tests-more.js', 'js/tests-psy.js', 'js/tests-fun.js']) {
+for (const f of ['js/config.js', 'js/tests.js', 'js/tests-sci.js', 'js/tests-more.js', 'js/tests-psy.js', 'js/tests-fun.js', 'js/tests-mbti.js']) {
   let src = read(f);
   if (f === 'js/config.js') src = src.split('// ---------- 다크/라이트 모드')[0];
   vm.runInContext(src, ctx, { filename: f });
