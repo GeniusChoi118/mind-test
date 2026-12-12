@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://geniuschoi118.github.io/mind-test/sitemap.xml
+Sitemap: https://testhallae.com/sitemap.xml

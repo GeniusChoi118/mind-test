@@ -4,7 +4,7 @@
 window.SITE_CONFIG = {
   siteName: '테스트 할래말래',               // 사이트 안에 보이는 이름
   titleSuffix: '테스트 할래말래 - 심리테스트', // 구글 검색 제목 뒤에 붙는 이름
-  siteUrl: 'https://geniuschoi118.github.io/mind-test', // 도메인 연결 후 변경
+  siteUrl: 'https://testhallae.com', 
 
   // Google AdSense — 승인 후 입력 (비어 있으면 "광고 영역" 자리표시만 보임)
   adsenseClient: '', // 예: 'ca-pub-1234567890123456'
