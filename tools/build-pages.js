@@ -41,9 +41,11 @@ for (const t of TESTS) {
     <h2>문항 미리보기</h2>
     <ol>${qs.slice(0, 5).map((q) => `<li>${esc(q.q)}</li>`).join('')}</ol>
     <p><a href="${t.id}/">테스트 시작하기</a> · <a href="index.html">다른 테스트 보기</a></p>
+    ${(() => { const r = ctx.RELATED_ARTICLES[t.id] || ctx.DEFAULT_ARTICLE; return `<p>함께 읽으면 좋은 심리 칼럼: <a href="articles/${r[0]}.html">${esc(r[1])}</a></p>`; })()}
   </section>`;
   let html = tpl
     .replace('<head>', `<head>\n<base href="../">`)
+    .replace(/<meta name="robots" content="noindex">\n?/, '')
     .replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>\n<link rel="canonical" href="${url}">`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(t.title)}">\n<meta property="og:url" content="${url}">`)

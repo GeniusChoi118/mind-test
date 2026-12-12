@@ -140,6 +140,11 @@
     if (d) d.setAttribute('content', desc);
   }
 
+  function relHTML(test) {
+    const r = (window.RELATED_ARTICLES || {})[test.id] || window.DEFAULT_ARTICLE;
+    return r ? `<a class="rel-col" href="articles/${r[0]}.html"><small>함께 읽으면 좋은 심리 칼럼</small><b>${esc(r[1])}</b></a>` : '';
+  }
+
   function showIntro(test) {
     setMeta(test.title, test.desc);
     history.replaceState(null, '', location.pathname);
@@ -154,9 +159,11 @@
         ${test.source ? `<div class="panel"><h2>어떤 근거로 만들었나요?</h2><p class="small">${esc(test.source)}</p></div>` : ''}
         <div class="panel"><h2>${keys.length}가지 유형 중 나는 누구일까?</h2>
           <div class="cast">${keys.map((k) => `<div>${mascotSVG('#c9c7c1', { ears: test.results[k].look.ears, eyes: 'dot' })}?</div>`).join('')}</div>
+          <ul class="type-list">${keys.map((k) => `<li><b>${esc(test.results[k].title)}</b> — ${esc(test.results[k].sub)}</li>`).join('')}</ul>
         </div>
         ${test.guide ? `<p class="guide">${esc(test.guide)}</p>` : ''}
         <div class="start-wrap"><button class="btn brand" id="start">테스트 시작하기 ${ICON.arrow}</button></div>
+        ${relHTML(test)}
       </section>
       <div class="ad" id="ad-intro"></div>`;
     renderAd($('#ad-intro'), 'quiz');
@@ -347,6 +354,7 @@
         </div>
         <a class="btn" href="${test.id}/">${ICON.retry} ${fromLink ? '나도 테스트 하기' : '테스트 다시 하기'}</a>
       </section>
+      ${relHTML(test)}
       ${others.length ? `<h2 class="sec-title">이 테스트도 해보세요</h2><div class="grid">${others.slice(0, 4).map(cardHTML).join('')}</div>` : ''}
       <div class="ad" id="ad-result2"></div>`;
     renderAd($('#ad-result'), 'result');

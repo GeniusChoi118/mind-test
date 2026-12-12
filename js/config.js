@@ -24,6 +24,33 @@ window.SITE_CONFIG = {
   kakaoKey: '',
 };
 
+// 테스트 ↔ 관련 심리 칼럼 (테스트 화면에 "더 알아보기"로 연결)
+window.RELATED_ARTICLES = {
+  mbti: ['mbti-vs-big5', 'MBTI는 과학일까? 성격 5요인(Big 5)과 비교해 보기'],
+  bigfive: ['mbti-vs-big5', 'MBTI는 과학일까? 성격 5요인(Big 5)과 비교해 보기'],
+  attach: ['attachment', '연애 애착 유형 4가지, 나는 왜 이렇게 사랑할까'],
+  love: ['attachment', '연애 애착 유형 4가지, 나는 왜 이렇게 사랑할까'],
+  riasec: ['holland-riasec', '홀랜드 흥미 유형 6가지로 찾는 나의 적성'],
+  hobby: ['holland-riasec', '홀랜드 흥미 유형 6가지로 찾는 나의 적성'],
+  lovelang: ['love-languages', '사랑의 5가지 언어, 정말 맞을까?'],
+  triangle: ['love-triangle', '스턴버그 사랑의 삼각형: 친밀감·열정·헌신'],
+  gottman: ['gottman', '관계를 무너뜨리는 4가지 대화 습관'],
+  satir: ['satir-communication', '사티어의 5가지 대화 유형: 우리 가족은 어떻게 말할까'],
+  family: ['satir-communication', '사티어의 5가지 대화 유형: 우리 가족은 어떻게 말할까'],
+  hsp: ['hsp', '예민한 사람(HSP)은 약한 사람이 아니다'],
+  chrono: ['chronotype', '아침형 vs 저녁형, 크로노타입의 과학'],
+  burnout: ['burnout', '번아웃의 3가지 신호와 회복 방법'],
+  office: ['burnout', '번아웃의 3가지 신호와 회복 방법'],
+  mindset: ['growth-mindset', '성장 마인드셋, 정말 효과가 있을까?'],
+  empathy: ['empathy-types', '공감에도 종류가 있다: 생각하는 공감과 느끼는 공감'],
+  friend: ['empathy-types', '공감에도 종류가 있다: 생각하는 공감과 느끼는 공감'],
+  stress: ['stress-coping', '스트레스 대처법, 나에게 맞는 방식은?'],
+  resilience: ['resilience', '회복탄력성, 타고나는 걸까 기르는 걸까'],
+  selfesteem: ['self-esteem', '건강한 자존감이란? 높을수록 좋은 걸까'],
+};
+// 위에 없는 테스트는 모두 바넘 효과 칼럼으로 연결
+window.DEFAULT_ARTICLE = ['barnum-effect', '심리테스트 결과가 딱 내 얘기 같은 이유: 바넘 효과'];
+
 // ---------- 다크/라이트 모드 ----------
 (function () {
   let saved = null;
@@ -72,6 +99,15 @@ window.SITE_CONFIG = {
     gtag('config', c.gaId);
   }
 })();
+
+// ---------- 상단 메뉴: 지금 보고 있는 곳 표시 ----------
+document.addEventListener('DOMContentLoaded', function () {
+  const links = document.querySelectorAll('.top-nav a');
+  if (links.length < 2) return;
+  const p = document.body.dataset.page;
+  const i = /\/articles\//.test(location.pathname) ? 1 : (p === 'home' || p === 'test') ? 0 : -1;
+  if (i >= 0) links[i].classList.add('on');
+});
 
 // ---------- 예전 주소(github.io)로 들어오면 새 도메인으로 이동 (중복 사이트 방지) ----------
 (function () {

@@ -297,3 +297,18 @@ a.chip:hover { color: var(--ink); }
 .crowd-sum { margin: -4px 0 14px; font-size: 15px; color: var(--muted); }
 .crowd-sum b { color: var(--ink); }
 .dist .d.them .nm::after { content: ' · 이 친구'; }
+
+/* 상단 메뉴 */
+.bar-r { display: flex; align-items: center; gap: 4px; }
+.top-nav { display: flex; gap: 2px; }
+.top-nav a { padding: 7px 10px; border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.top-nav a:hover, .top-nav a.on { background: var(--surface2); color: var(--ink); }
+@media (max-width: 360px) { .top-nav a { padding: 6px 7px; font-size: 14px; } .logo .wm { font-size: 20px; } }
+/* 관련 칼럼 */
+.rel-col { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; margin-top: 14px; }
+.rel-col small { display: block; font-size: 12px; opacity: .7; margin-bottom: 3px; }
+.rel-col b { font-size: 15px; }
+.type-list { margin: 12px 0 0; padding-left: 18px; line-height: 1.7; font-size: 14px; }
+.site-intro { margin: 28px 0 8px; padding: 18px; border-radius: 16px; background: var(--surface); line-height: 1.7; font-size: 14.5px; }
+.site-intro h2 { font-size: 17px; margin: 0 0 6px; }
+.site-intro p { margin: 6px 0; }
