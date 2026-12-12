@@ -138,4 +138,6 @@ window.renderAd = function (el, slotName) {
 
 window.track = function (name, params) {
   if (window.gtag) gtag('event', name, params || {});
+  // 구글 태그 관리자(GTM)로도 전달: test_start, share, category 같은 이벤트
+  (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params || {}));
 };
