@@ -73,16 +73,22 @@ window.SITE_CONFIG = {
   }
 })();
 
+// ---------- 예전 주소(github.io)로 들어오면 새 도메인으로 이동 (중복 사이트 방지) ----------
+(function () {
+  if (/\.github\.io$/.test(location.hostname)) {
+    const path = location.pathname.replace(/^\/mind-test/, '') || '/';
+    location.replace(window.SITE_CONFIG.siteUrl + path + location.search + location.hash);
+  }
+})();
+
 // 광고 렌더링: 컨테이너 요소와 슬롯 이름을 넘기면 됨
 window.renderAd = function (el, slotName) {
   if (!el) return;
   const c = window.SITE_CONFIG;
   const slot = c.adSlots[slotName];
   el.innerHTML = '';
-  if (!c.adsenseClient || !slot) {
-    el.innerHTML = '<div class="ad-placeholder">광고 영역</div>';
-    return;
-  }
+  // 광고가 아직 설정되지 않았으면 빈 칸을 남기지 않음 (미완성 사이트처럼 보이지 않게)
+  if (!c.adsenseClient || !slot) { el.remove(); return; }
   const ins = document.createElement('ins');
   ins.className = 'adsbygoogle';
   ins.style.display = 'block';

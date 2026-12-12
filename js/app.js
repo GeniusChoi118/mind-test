@@ -175,9 +175,7 @@
           <span class="q-count" id="count"></span>
         </div>
         <div id="qwrap"></div>
-      </section>
-      <div class="ad" id="ad-quiz"></div>`;
-    renderAd($('#ad-quiz'), 'quiz');
+      </section>`;
     window.scrollTo(0, 0);
 
     function draw() {
