@@ -54,7 +54,7 @@ for (const p of pages) {
   const mod = (/"dateModified":\s*"([\d-]+)"/.exec(s) || [])[1] || pub;
   const url = SITE + p.u;
   const img = p.kind === 'article' && fs.existsSync(path.join(ROOT, 'og/articles', p.slug + '.png')) ? `${SITE}/og/articles/${p.slug}.png` : `${SITE}/og.png`;
-  const ogTitle = p.kind === 'home' ? NAME : short;
+  const ogTitle = p.kind === 'home' ? NAME : p.kind === 'article' ? short : `${short} - ${NAME}`; // 소개·문의 같은 짧은 제목엔 사이트 이름을 붙임
 
   const tags = [
     `<link rel="canonical" href="${url}">`,
