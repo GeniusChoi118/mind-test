@@ -15,7 +15,7 @@ window.SITE_CONFIG = {
   },
 
   // Google Analytics 4 (선택) 예: 'G-XXXXXXXXXX'
-  gaId: '',
+  gaId: 'G-3KQZ1R6VMQ',
 
   // 문의 메일 (문의하기 페이지에 표시) 예: 'hello@example.com'
   contactEmail: '',
