@@ -312,3 +312,7 @@ a.chip:hover { color: var(--ink); }
 .site-intro { margin: 28px 0 8px; padding: 18px; border-radius: 16px; background: var(--surface); line-height: 1.7; font-size: 14.5px; }
 .site-intro h2 { font-size: 17px; margin: 0 0 6px; }
 .site-intro p { margin: 6px 0; }
+.home-h1 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; margin: 26px 0 -6px; }
+.static-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.static-list a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.static-list small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }

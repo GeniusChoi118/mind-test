@@ -40,8 +40,8 @@ for (const t of TESTS) {
     <ul>${results.map((r) => `<li><b>${esc(r.title)}</b> — ${esc(r.sub)}</li>`).join('')}</ul>
     <h2>문항 미리보기</h2>
     <ol>${qs.slice(0, 5).map((q) => `<li>${esc(q.q)}</li>`).join('')}</ol>
-    <p><a href="${t.id}/">테스트 시작하기</a> · <a href="index.html">다른 테스트 보기</a></p>
-    ${(() => { const r = ctx.RELATED_ARTICLES[t.id] || ctx.DEFAULT_ARTICLE; return `<p>함께 읽으면 좋은 심리 칼럼: <a href="articles/${r[0]}.html">${esc(r[1])}</a></p>`; })()}
+    <p><a href="/${t.id}/">테스트 시작하기</a> · <a href="/">다른 테스트 보기</a></p>
+    ${(() => { const r = ctx.RELATED_ARTICLES[t.id] || ctx.DEFAULT_ARTICLE; return `<p>함께 읽으면 좋은 심리 칼럼: <a href="/articles/${r[0]}">${esc(r[1])}</a></p>`; })()}
   </section>`;
   let html = tpl
     .replace('<head>', `<head>\n<base href="../">`)
@@ -50,22 +50,47 @@ for (const t of TESTS) {
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(desc)}">`)
     .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(t.title)}">\n<meta property="og:url" content="${url}">`)
     .replace(/<meta property="og:description" content=".*?">/, `<meta property="og:description" content="${esc(t.desc)}">`)
-    .replace(/<meta property="og:image" content=".*?">/, `<meta property="og:image" content="${C.siteUrl}/og/${t.id}.png">`)
+    .replace(/<meta property="og:image" content=".*?">/, `<meta property="og:image" content="${C.siteUrl}/og/${t.id}.png">\n<meta property="og:image:alt" content="${esc(t.title)}">`)
+    .replace(/<meta name="twitter:title" content=".*?">/, `<meta name="twitter:title" content="${esc(t.title)}">`)
+    .replace(/<meta name="twitter:description" content=".*?">/, `<meta name="twitter:description" content="${esc(t.desc)}">`)
+    .replace(/<meta name="twitter:image" content=".*?">/, `<meta name="twitter:image" content="${C.siteUrl}/og/${t.id}.png">\n<link rel="alternate" type="application/rss+xml" title="${esc(C.siteName)} 심리 칼럼" href="${C.siteUrl}/rss.xml">`)
     .replace('<main class="narrow" id="app"></main>', `<main class="narrow" id="app">${body}</main>\n<script>window.TEST_ID = ${JSON.stringify(t.id)};</script>`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
-  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Quiz', name: t.title, description: t.desc, url, inLanguage: 'ko', about: t.cat, numberOfQuestions: qs.length })}</script>\n</head>`);
+  html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Quiz', name: t.title, description: t.desc, url, inLanguage: 'ko', about: t.cat, numberOfQuestions: qs.length, isAccessibleForFree: true, publisher: { '@type': 'Organization', name: C.siteName, url: C.siteUrl + '/' } })}</script>\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '홈', item: C.siteUrl + '/' }, { '@type': 'ListItem', position: 2, name: t.title, item: url }] })}</script>\n</head>`);
   fs.mkdirSync(path.join(ROOT, t.id), { recursive: true });
   fs.writeFileSync(path.join(ROOT, t.id, 'index.html'), html);
   made++;
+}
+
+// 메인 페이지: 자바스크립트 없이도 읽히는 전체 테스트 목록 (검색로봇용, 화면에서는 JS 목록으로 바뀜)
+{
+  const cats = ctx.CATEGORIES.filter((c) => c !== '전체');
+  const list = cats.map((c) => {
+    const arr = TESTS.filter((t) => t.cat === c);
+    return arr.length ? `<h2 class="sec-title">${esc(c)} 테스트 <small>${arr.length}개</small></h2><ul class="static-list">${arr.map((t) => `<li><a href="/${t.id}/"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></a></li>`).join('')}</ul>` : '';
+  }).join('');
+  const home = read('index.html').replace(/<!--STATIC-LIST-->[\s\S]*?<!--\/STATIC-LIST-->/, `<!--STATIC-LIST-->${list}<!--/STATIC-LIST-->`);
+  fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 }
 
 // 사이트맵
 const today = new Date().toISOString().slice(0, 10);
 const arts = fs.existsSync(path.join(ROOT, 'articles')) ? fs.readdirSync(path.join(ROOT, 'articles')).filter((f) => f.endsWith('.html')) : [];
 const urls = ['', 'about', 'contact', 'privacy', ...arts.map((f) => 'articles/' + (f === 'index.html' ? '' : f.replace(/\.html$/, ''))), ...TESTS.map((t) => t.id + '/')];
+// lastmod: 페이지 내용이 실제로 바뀐 날만 갱신 (버전 번호 ?v= 는 무시)
+const LM = path.join(__dirname, 'lastmod.json');
+const lm = fs.existsSync(LM) ? JSON.parse(fs.readFileSync(LM, 'utf8')) : {};
+const fileOf = (u) => u === '' ? 'index.html' : u.endsWith('/') ? u + 'index.html' : u + '.html';
+const hash = (s) => require('crypto').createHash('sha1').update(s.replace(/\?v=\d+/g, '')).digest('hex').slice(0, 12);
+for (const u of urls) {
+  const f = path.join(ROOT, fileOf(u));
+  const h = fs.existsSync(f) ? hash(fs.readFileSync(f, 'utf8')) : '';
+  if (!lm[u] || lm[u].h !== h) lm[u] = { h, d: today };
+}
+fs.writeFileSync(LM, JSON.stringify(lm, null, 1));
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${C.siteUrl}/${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${urls.map((u) => `  <url><loc>${C.siteUrl}/${u}</loc><lastmod>${lm[u].d}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 console.log(`pages ${made}, sitemap ${urls.length} urls`);

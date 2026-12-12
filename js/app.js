@@ -20,7 +20,7 @@
   };
 
   function cardHTML(t) {
-    return `<a class="card" href="${t.id}/">
+    return `<a class="card" href="/${t.id}/">
       <div class="pic">${coverSVG(t)}${t.isNew ? '<span class="badge-new">NEW</span>' : ''}${isSci(t) ? '<span class="badge-sci">연구 기반</span>' : ''}</div>
       <h3>${esc(t.title)}</h3>
       <p class="meta">${esc(t.cat)} · ${qs(t).length}문항 · 약 ${mins(t)}분</p>
@@ -33,7 +33,7 @@
     const feat = TESTS.filter((t) => t.featured);
     const hero = $('#hero'), dots = $('#dots');
     hero.innerHTML = feat.map((t) => `
-      <a class="slide" href="${t.id}/" style="--tc:${t.color}">
+      <a class="slide" href="/${t.id}/" style="--tc:${t.color}">
         ${window.mangaWide && window.MANGA && MANGA[t.id] ? mangaWide(t) : thumbSVG(t)}
         <div class="txt">
           <span class="chip">${isSci(t) ? '연구 기반 · ' : ''}${esc(t.cat)}</span>
@@ -118,11 +118,11 @@
     if (!window.TEST_ID) {
       const id = p.get('t');
       if (id && TESTS.some((t) => t.id === id)) { p.delete('t'); const q = p.toString(); location.replace(id + '/' + (q ? '?' + q : '')); }
-      else location.replace('index.html');
+      else location.replace('/');
       return;
     }
     const test = TESTS.find((t) => t.id === window.TEST_ID);
-    if (!test) { location.replace('index.html'); return; }
+    if (!test) { location.replace('/'); return; }
     document.body.style.setProperty('--tc', test.color);
     const r = p.get('r');
     let sc = null;
@@ -143,7 +143,7 @@
 
   function relHTML(test) {
     const r = (window.RELATED_ARTICLES || {})[test.id] || window.DEFAULT_ARTICLE;
-    return r ? `<a class="rel-col" href="articles/${r[0]}.html"><small>함께 읽으면 좋은 심리 칼럼</small><b>${esc(r[1])}</b></a>` : '';
+    return r ? `<a class="rel-col" href="/articles/${r[0]}"><small>함께 읽으면 좋은 심리 칼럼</small><b>${esc(r[1])}</b></a>` : '';
   }
 
   function showIntro(test) {
@@ -155,7 +155,7 @@
         <div class="cover">${coverSVG(test)}</div>
         <h1>${esc(test.title)}</h1>
         <p class="lead">${esc(test.desc)}</p>
-        <div class="facts">${isSci(test) ? '<span class="chip sci">연구 기반</span>' : '<span class="chip">재미 테스트</span>'}<a class="chip" href="index.html?cat=${encodeURIComponent(test.cat)}">${esc(test.cat)} 검사 더보기</a><span class="chip">${qs(test).length}문항</span><span class="chip">약 ${mins(test)}분</span><span class="chip">결과 ${keys.length}가지</span></div>
+        <div class="facts">${isSci(test) ? '<span class="chip sci">연구 기반</span>' : '<span class="chip">재미 테스트</span>'}<a class="chip" href="/?cat=${encodeURIComponent(test.cat)}">${esc(test.cat)} 검사 더보기</a><span class="chip">${qs(test).length}문항</span><span class="chip">약 ${mins(test)}분</span><span class="chip">결과 ${keys.length}가지</span></div>
         <div class="panel"><h2>이런 걸 알 수 있어요</h2><ul class="checks">${test.about.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div>
         ${test.source ? `<div class="panel"><h2>어떤 근거로 만들었나요?</h2><p class="small">${esc(test.source)}</p></div>` : ''}
         <div class="panel"><h2>${keys.length}가지 유형 중 나는 누구일까?</h2>

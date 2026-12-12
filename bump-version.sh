@@ -3,5 +3,6 @@
 cd "$(dirname "$0")"
 V=$(date +%Y%m%d%H%M)
 sed -i -E "s#((src|href)=\"/?(js|css)/[A-Za-z0-9._-]+\.(js|css))(\?v=[0-9]+)?\"#\1?v=$V\"#g" index.html test.html about.html privacy.html contact.html 404.html articles/*.html
+node tools/seo.js
 node tools/build-pages.js
 echo "version $V"
