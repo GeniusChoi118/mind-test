@@ -1,136 +1,125 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
-      <stop offset="0%" stop-color="#fff4ec"/>
-      <stop offset="100%" stop-color="#ffd8c0"/>
-    </radialGradient>
-    <radialGradient id="moon" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fffde0"/>
-      <stop offset="100%" stop-color="#ffe8a0" stop-opacity="0.5"/>
-    </radialGradient>
-  </defs>
-
   <!-- 배경 -->
-  <rect width="300" height="400" fill="url(#bg)"/>
+  <rect width="300" height="400" fill="#fff4ec"/>
+  <rect width="300" height="400" fill="#ffe8d4" opacity="0.5"/>
 
   <!-- 달 -->
-  <circle cx="220" cy="88" r="68" fill="url(#moon)" opacity="0.85"/>
-  <circle cx="220" cy="88" r="58" fill="#fffce8" opacity="0.4"/>
+  <circle cx="224" cy="90" r="66" fill="#fff9d8"/>
+  <circle cx="224" cy="90" r="54" fill="#fffce8" opacity="0.7"/>
 
   <!-- 매화 가지 -->
-  <path d="M300 0 Q260 60 220 130" stroke="#7a4020" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <path d="M270 30 Q255 70 240 100" stroke="#7a4020" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <path d="M240 100 Q230 120 215 135" stroke="#7a4020" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <line x1="300" y1="0" x2="210" y2="135" stroke="#7a3818" stroke-width="4" stroke-linecap="round"/>
+  <line x1="258" y1="52" x2="240" y2="100" stroke="#7a3818" stroke-width="2.5" stroke-linecap="round"/>
 
-  <!-- 매화꽃 1 -->
-  <g transform="translate(220,130)">
-    <circle cx="0" cy="-8" r="7" fill="#f9b8d0"/>
-    <circle cx="8" cy="-3" r="7" fill="#f9c8da"/>
-    <circle cx="5"  cy="6"  r="7" fill="#f9b8d0"/>
-    <circle cx="-5" cy="6"  r="7" fill="#f9c8da"/>
-    <circle cx="-8" cy="-3" r="7" fill="#f9b8d0"/>
-    <circle cx="0"  cy="0"  r="4" fill="#ffe8b0"/>
-  </g>
-  <!-- 매화꽃 2 -->
-  <g transform="translate(248,78)">
-    <circle cx="0" cy="-6" r="5.5" fill="#f9b0cc"/>
-    <circle cx="6" cy="-2" r="5.5" fill="#f9c0d8"/>
-    <circle cx="4"  cy="5"  r="5.5" fill="#f9b0cc"/>
-    <circle cx="-4" cy="5"  r="5.5" fill="#f9c0d8"/>
-    <circle cx="-6" cy="-2" r="5.5" fill="#f9b0cc"/>
-    <circle cx="0"  cy="0"  r="3" fill="#ffe8b0"/>
-  </g>
-  <!-- 매화꽃 3 (작은) -->
-  <g transform="translate(275,42)">
-    <circle cx="0" cy="-5" r="4.5" fill="#f9b8d0"/>
-    <circle cx="5" cy="-2" r="4.5" fill="#f9c8da"/>
-    <circle cx="3"  cy="4"  r="4.5" fill="#f9b8d0"/>
-    <circle cx="-3" cy="4"  r="4.5" fill="#f9c8da"/>
-    <circle cx="-5" cy="-2" r="4.5" fill="#f9b8d0"/>
-    <circle cx="0"  cy="0"  r="2.5" fill="#ffe8b0"/>
-  </g>
+  <!-- 매화꽃 A -->
+  <circle cx="209" cy="135" r="7" fill="#f9b8d2"/>
+  <circle cx="201" cy="128" r="7" fill="#f9c8da"/>
+  <circle cx="216" cy="126" r="7" fill="#f9b8d2"/>
+  <circle cx="220" cy="136" r="7" fill="#f9c8da"/>
+  <circle cx="202" cy="140" r="7" fill="#f9b8d2"/>
+  <circle cx="210" cy="133" r="4" fill="#ffe8b0"/>
+
+  <!-- 매화꽃 B -->
+  <circle cx="240" cy="100" r="5.5" fill="#f9b0cc"/>
+  <circle cx="233" cy="94"  r="5.5" fill="#f9c0d8"/>
+  <circle cx="247" cy="93"  r="5.5" fill="#f9b0cc"/>
+  <circle cx="250" cy="102" r="5.5" fill="#f9c0d8"/>
+  <circle cx="234" cy="106" r="5.5" fill="#f9b0cc"/>
+  <circle cx="241" cy="99"  r="3"   fill="#ffe8b0"/>
+
+  <!-- 매화꽃 C (작은) -->
+  <circle cx="272" cy="46" r="4.5" fill="#f9b8d0"/>
+  <circle cx="266" cy="41" r="4.5" fill="#f9c8da"/>
+  <circle cx="278" cy="40" r="4.5" fill="#f9b8d0"/>
+  <circle cx="280" cy="49" r="4.5" fill="#f9c8da"/>
+  <circle cx="265" cy="51" r="4.5" fill="#f9b8d0"/>
+  <circle cx="273" cy="45" r="2.5" fill="#ffe8b0"/>
+
+  <!-- ===== 캐릭터 (아래에서 위로) ===== -->
 
   <!-- 치마 (스커트) -->
-  <ellipse cx="150" cy="345" rx="82" ry="68" fill="#e85080"/>
-  <ellipse cx="150" cy="310" rx="72" ry="22" fill="#d03870"/>
-  <!-- 치마 주름 라인 -->
-  <path d="M80 330 Q90 290 110 280" stroke="#c02860" stroke-width="1.5" fill="none" opacity="0.5"/>
-  <path d="M220 330 Q210 290 190 280" stroke="#c02860" stroke-width="1.5" fill="none" opacity="0.5"/>
-  <path d="M120 370 Q130 320 140 295" stroke="#c02860" stroke-width="1.5" fill="none" opacity="0.5"/>
-  <path d="M180 370 Q170 320 160 295" stroke="#c02860" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <ellipse cx="150" cy="348" rx="80" ry="62" fill="#e84878"/>
+  <ellipse cx="150" cy="318" rx="68" ry="20" fill="#d03068"/>
+  <!-- 치마 주름 -->
+  <line x1="118" y1="295" x2="92"  y2="370" stroke="#c02060" stroke-width="1.2" opacity="0.4"/>
+  <line x1="135" y1="292" x2="118" y2="378" stroke="#c02060" stroke-width="1.2" opacity="0.4"/>
+  <line x1="165" y1="292" x2="182" y2="378" stroke="#c02060" stroke-width="1.2" opacity="0.4"/>
+  <line x1="182" y1="295" x2="208" y2="370" stroke="#c02060" stroke-width="1.2" opacity="0.4"/>
+
+  <!-- 팔 (저고리보다 먼저 — 옷 위에서 나옴) -->
+  <ellipse cx="104" cy="286" rx="13" ry="26" fill="#f9a0b8" transform="rotate(-14 104 286)"/>
+  <ellipse cx="196" cy="286" rx="13" ry="26" fill="#f9a0b8" transform="rotate(14 196 286)"/>
+  <!-- 손 -->
+  <circle cx="96"  cy="310" r="11" fill="#fdddb8"/>
+  <circle cx="204" cy="310" r="11" fill="#fdddb8"/>
 
   <!-- 저고리 (상의) -->
-  <rect x="118" y="248" width="64" height="50" rx="10" fill="#f9a0b8"/>
+  <rect x="116" y="250" width="68" height="52" rx="10" fill="#f9a0b8"/>
+  <!-- 깃 (흰 칼라) -->
+  <polygon points="150,254 132,276 150,269 168,276" fill="#fff5f8"/>
   <!-- 고름 (리본) -->
-  <ellipse cx="143" cy="264" rx="12" ry="7" fill="#e06090" transform="rotate(-25 143 264)"/>
-  <ellipse cx="158" cy="268" rx="12" ry="7" fill="#e06090" transform="rotate(25 158 268)"/>
-  <circle cx="150" cy="265" r="4" fill="#f9c0d0"/>
-  <!-- 깃 (칼라) -->
-  <polygon points="150,252 134,272 150,266 166,272" fill="#fff5f8"/>
+  <ellipse cx="141" cy="268" rx="13" ry="7" fill="#e06090" transform="rotate(-28 141 268)"/>
+  <ellipse cx="159" cy="272" rx="13" ry="7" fill="#e06090" transform="rotate(28 159 272)"/>
+  <circle  cx="150" cy="268" r="4.5" fill="#f9c0d0"/>
 
   <!-- 목 -->
-  <rect x="142" y="230" width="16" height="22" rx="8" fill="#fdddb8"/>
+  <rect x="143" y="232" width="14" height="22" rx="7" fill="#fdddb8"/>
 
-  <!-- 머리 -->
-  <ellipse cx="150" cy="202" rx="48" ry="46" fill="#fdddb8"/>
+  <!-- 머리 (얼굴 베이스) -->
+  <ellipse cx="150" cy="198" rx="50" ry="48" fill="#fdddb8"/>
 
-  <!-- 머리카락 아래 -->
-  <ellipse cx="150" cy="174" rx="46" ry="22" fill="#1c0e08"/>
-  <ellipse cx="104" cy="200" rx="10" ry="20" fill="#1c0e08"/>
-  <ellipse cx="196" cy="200" rx="10" ry="20" fill="#1c0e08"/>
+  <!-- 뒷 머리카락 -->
+  <ellipse cx="150" cy="168" rx="48" ry="20" fill="#1c0e08"/>
+  <ellipse cx="102" cy="196" rx="11" ry="22" fill="#1c0e08"/>
+  <ellipse cx="198" cy="196" rx="11" ry="22" fill="#1c0e08"/>
 
-  <!-- 머리 위 / 쪽진 머리 -->
-  <ellipse cx="150" cy="162" rx="34" ry="20" fill="#1c0e08"/>
-  <ellipse cx="150" cy="155" rx="18" ry="12" fill="#241208"/>
+  <!-- 쪽진 머리 (위 머리 묶음) -->
+  <ellipse cx="150" cy="158" rx="32" ry="18" fill="#1c0e08"/>
+  <ellipse cx="150" cy="150" rx="18" ry="13" fill="#241208"/>
 
-  <!-- 비녀 / 머리장식 꽃 -->
-  <circle cx="168" cy="150" r="5" fill="#f06090"/>
-  <circle cx="176" cy="148" r="5" fill="#f9a0b8"/>
-  <circle cx="171" cy="142" r="5" fill="#f06090"/>
-  <circle cx="162" cy="144" r="5" fill="#f9a0b8"/>
-  <circle cx="162" cy="156" r="5" fill="#f06090"/>
-  <circle cx="169" cy="149" r="4" fill="#ffe055"/>
   <!-- 비녀 핀 -->
-  <line x1="150" y1="155" x2="186" y2="143" stroke="#c89020" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="148" y1="152" x2="186" y2="140" stroke="#c89020" stroke-width="3" stroke-linecap="round"/>
 
-  <!-- 눈 -->
-  <ellipse cx="136" cy="205" rx="10" ry="11" fill="#1a0808"/>
-  <ellipse cx="164" cy="205" rx="10" ry="11" fill="#1a0808"/>
-  <circle cx="140" cy="201" r="4" fill="#fff"/>
-  <circle cx="168" cy="201" r="4" fill="#fff"/>
-  <circle cx="141" cy="202" r="2" fill="#fff" opacity="0.5"/>
-  <circle cx="169" cy="202" r="2" fill="#fff" opacity="0.5"/>
+  <!-- 머리 꽃 장식 -->
+  <circle cx="174" cy="145" r="6"   fill="#f9c0d0"/>
+  <circle cx="183" cy="143" r="6"   fill="#f06090"/>
+  <circle cx="179" cy="136" r="6"   fill="#f9c0d0"/>
+  <circle cx="169" cy="137" r="6"   fill="#f06090"/>
+  <circle cx="167" cy="147" r="6"   fill="#f9c0d0"/>
+  <circle cx="176" cy="142" r="4"   fill="#ffe055"/>
+
+  <!-- 눈썹 -->
+  <path d="M128 183 Q136 178 144 182" stroke="#3a1808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M156 182 Q164 178 172 183" stroke="#3a1808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+  <!-- 눈 (큰 치비 눈) -->
+  <ellipse cx="136" cy="200" rx="11" ry="12" fill="#1a0808"/>
+  <ellipse cx="164" cy="200" rx="11" ry="12" fill="#1a0808"/>
+  <!-- 눈 흰 부분 (하이라이트) -->
+  <circle cx="140" cy="196" r="4.5" fill="#fff"/>
+  <circle cx="168" cy="196" r="4.5" fill="#fff"/>
+  <circle cx="141" cy="197" r="2"   fill="#fff" opacity="0.6"/>
+  <circle cx="169" cy="197" r="2"   fill="#fff" opacity="0.6"/>
   <!-- 속눈썹 -->
-  <path d="M126 199 Q131 193 136 197" stroke="#1a0808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M164 197 Q169 193 174 199" stroke="#1a0808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <!-- 눈꺼풀 선 -->
-  <path d="M126 205 Q136 212 146 205" stroke="#1a0808" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-  <path d="M154 205 Q164 212 174 205" stroke="#1a0808" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M125 194 Q130 187 136 191" stroke="#1a0808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M164 191 Q170 187 175 194" stroke="#1a0808" stroke-width="2.2" fill="none" stroke-linecap="round"/>
 
   <!-- 볼터치 -->
-  <ellipse cx="122" cy="216" rx="10" ry="6" fill="#f9a090" opacity="0.45"/>
-  <ellipse cx="178" cy="216" rx="10" ry="6" fill="#f9a090" opacity="0.45"/>
+  <ellipse cx="120" cy="212" rx="11" ry="6" fill="#f9a090" opacity="0.5"/>
+  <ellipse cx="180" cy="212" rx="11" ry="6" fill="#f9a090" opacity="0.5"/>
 
   <!-- 코 -->
-  <ellipse cx="150" cy="219" rx="3" ry="2" fill="#e8b898" opacity="0.6"/>
+  <ellipse cx="150" cy="216" rx="3.5" ry="2.5" fill="#e8b898" opacity="0.7"/>
 
   <!-- 입 -->
-  <path d="M143 229 Q150 236 157 229" stroke="#d05870" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M145 229 Q150 231 155 229" stroke="#f9a0b0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M142 227 Q150 234 158 227" stroke="#d05870" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M144 227 Q150 229 156 227" stroke="#f9a0b0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
 
-  <!-- 팔 -->
-  <ellipse cx="108" cy="278" rx="13" ry="28" fill="#f9a0b8" transform="rotate(-12 108 278)"/>
-  <ellipse cx="192" cy="278" rx="13" ry="28" fill="#f9a0b8" transform="rotate(12 192 278)"/>
-
-  <!-- 손 -->
-  <circle cx="100" cy="306" r="11" fill="#fdddb8"/>
-  <circle cx="200" cy="306" r="11" fill="#fdddb8"/>
-
-  <!-- 작은 별/반짝이 -->
-  <path d="M55 120 L57 113 L59 120 L66 122 L59 124 L57 131 L55 124 L48 122Z" fill="#ffe055" opacity="0.8"/>
-  <path d="M38 230 L39.5 225 L41 230 L46 231.5 L41 233 L39.5 238 L38 233 L33 231.5Z" fill="#f9c0d0" opacity="0.7"/>
-  <path d="M260 260 L261.5 255 L263 260 L268 261.5 L263 263 L261.5 268 L260 263 L255 261.5Z" fill="#f9c0d0" opacity="0.6"/>
+  <!-- 반짝이 -->
+  <path d="M54 118 L56 110 L58 118 L66 120 L58 122 L56 130 L54 122 L46 120Z" fill="#ffe055" opacity="0.85"/>
+  <path d="M38 240 L39.5 234 L41 240 L47 241.5 L41 243 L39.5 249 L38 243 L32 241.5Z" fill="#f9c0d0" opacity="0.75"/>
+  <path d="M262 268 L263.5 262 L265 268 L271 269.5 L265 271 L263.5 277 L262 271 L256 269.5Z" fill="#f9c0d0" opacity="0.65"/>
 
   <!-- 하단 바 -->
-  <rect x="0" y="370" width="300" height="30" fill="#c02060" opacity="0.85"/>
+  <rect x="0" y="372" width="300" height="28" fill="#c02060" opacity="0.9"/>
 </svg>
