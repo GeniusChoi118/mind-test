@@ -3,3 +3,7 @@
 스크린샷*
 *.capture.png
 .wrangler/
+node_modules/
+package-lock.json
+package.json
+배포명령어.txt
