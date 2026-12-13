@@ -22,8 +22,9 @@
   };
 
   function cardHTML(t) {
+    const badges = (t.isNew ? '<span class="badge-new">NEW</span>' : '') + (isSci(t) ? '<span class="badge-sci">연구 기반</span>' : '');
     return `<a class="card" href="/${t.id}/">
-      <div class="pic">${coverSVG(t)}${t.isNew ? '<span class="badge-new">NEW</span>' : ''}${isSci(t) ? '<span class="badge-sci">연구 기반</span>' : ''}</div>
+      <div class="pic">${coverSVG(t)}${badges ? `<div class="badge-row">${badges}</div>` : ''}</div>
       <h3>${esc(t.title)}</h3>
       <p class="meta">${esc(t.cat)} · ${qs(t).length}문항 · 약 ${mins(t)}분</p>
     </a>`;
