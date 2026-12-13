@@ -268,7 +268,7 @@
   };
 
   window.coverSVG = function (test) {
-    if (ILLUST[test.id]) return `<img src="/covers/${test.id}.jpg" alt="${esc(test.title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="window._illustFallback(this,'${esc(test.id)}')">`;
+    if (ILLUST[test.id]) return `<img src="/covers/${test.id}.jpg?v=2" alt="${esc(test.title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="window._illustFallback(this,'${esc(test.id)}')">`;
     return genSVG(test);
   };
 })();
