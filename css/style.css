@@ -230,6 +230,7 @@ a.chip:hover { color: var(--ink); }
 .doc ul { padding-left: 20px; display: grid; gap: 6px; }
 .doc a { color: var(--brand); text-decoration: underline; }
 :root[data-theme="dark"] .thumb-svg, :root[data-theme="dark"] .r-hero .mascot { filter: brightness(.94); }
+:root[data-theme="dark"] .card .pic img { filter: brightness(.88); }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
 /* ---------- 연구 기반 테스트 ---------- */

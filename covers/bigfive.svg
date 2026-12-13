@@ -1,0 +1,66 @@
+<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1">
+    <stop offset="0%"   stop-color="#F5F2FF"/>
+    <stop offset="100%" stop-color="#EAE4FC"/>
+  </linearGradient>
+</defs>
+
+<rect width="300" height="400" fill="url(#bg)"/>
+
+<!-- Grid dots -->
+<g fill="#A898E0" opacity=".18">
+  <circle cx="30" cy="30" r="2"/> <circle cx="90" cy="30" r="2"/> <circle cx="150" cy="30" r="2"/> <circle cx="210" cy="30" r="2"/> <circle cx="270" cy="30" r="2"/>
+  <circle cx="30" cy="90" r="2"/> <circle cx="90" cy="90" r="2"/>                                   <circle cx="210" cy="90" r="2"/> <circle cx="270" cy="90" r="2"/>
+  <circle cx="30" cy="330" r="2"/> <circle cx="90" cy="330" r="2"/> <circle cx="150" cy="330" r="2"/> <circle cx="210" cy="330" r="2"/> <circle cx="270" cy="330" r="2"/>
+  <circle cx="30" cy="390" r="2"/> <circle cx="90" cy="390" r="2"/> <circle cx="150" cy="390" r="2"/> <circle cx="210" cy="390" r="2"/> <circle cx="270" cy="390" r="2"/>
+</g>
+
+<!-- Pentagon of 5 circles, centered at (150, 228), radius 82 -->
+<!-- O Openness — purple, top -->
+<circle cx="150" cy="146" r="56" fill="#A855F7" opacity=".8"/>
+<circle cx="150" cy="146" r="56" fill="#C084FC" opacity=".2"/>
+
+<!-- C Conscientiousness — teal, top-right -->
+<circle cx="228" cy="200" r="56" fill="#0D9488" opacity=".78"/>
+<circle cx="228" cy="200" r="56" fill="#2DD4BF" opacity=".2"/>
+
+<!-- E Extraversion — coral, bottom-right -->
+<circle cx="200" cy="286" r="56" fill="#FF5C39" opacity=".82"/>
+<circle cx="200" cy="286" r="56" fill="#FF8A70" opacity=".2"/>
+
+<!-- A Agreeableness — rose, bottom-left -->
+<circle cx="100" cy="286" r="56" fill="#EC4899" opacity=".78"/>
+<circle cx="100" cy="286" r="56" fill="#F472B6" opacity=".2"/>
+
+<!-- N Neuroticism — blue, top-left -->
+<circle cx="72"  cy="200" r="56" fill="#3B82F6" opacity=".78"/>
+<circle cx="72"  cy="200" r="56" fill="#60A5FA" opacity=".2"/>
+
+<!-- Center white glow -->
+<circle cx="150" cy="228" r="32" fill="#ffffff" opacity=".55"/>
+
+<!-- Center person -->
+<g fill="#2D1B6E">
+  <circle cx="150" cy="218" r="13"/>
+  <ellipse cx="150" cy="236" rx="17" ry="14"/>
+  <ellipse cx="150" cy="246" rx="21" ry="8"/>
+</g>
+
+<!-- Trait labels -->
+<g font-family="'Do Hyeon','Pretendard Variable',sans-serif" text-anchor="middle" fill="#fff" font-size="12">
+  <text x="150" y="143">개방성</text>
+  <text x="228" y="197">성실성</text>
+  <text x="200" y="283">외향성</text>
+  <text x="100" y="283">친화성</text>
+  <text x="72"  y="197">신경성</text>
+</g>
+
+<!-- Top badge -->
+<rect x="78" y="38" width="144" height="38" rx="19" fill="#A855F7" opacity=".14"/>
+<text x="150" y="62" text-anchor="middle" font-family="'Do Hyeon','Pretendard Variable',sans-serif" font-size="16" fill="#6B21A8" opacity=".85">Big 5 성격 검사</text>
+
+<!-- Bottom label -->
+<rect x="58" y="342" width="184" height="30" rx="8" fill="#A855F7" opacity=".12"/>
+<text x="150" y="362" text-anchor="middle" font-family="'Do Hyeon','Pretendard Variable',sans-serif" font-size="13" fill="#6B21A8" opacity=".75">나를 이루는 5가지 성격</text>
+</svg>

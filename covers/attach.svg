@@ -1,0 +1,111 @@
+<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="bg" x1="0.2" y1="0" x2="0.8" y2="1">
+    <stop offset="0%"   stop-color="#FFF0F6"/>
+    <stop offset="50%"  stop-color="#FFD6E8"/>
+    <stop offset="100%" stop-color="#FFBCD6"/>
+  </linearGradient>
+  <radialGradient id="cg" cx="50%" cy="55%" r="40%">
+    <stop offset="0%"   stop-color="#FF8BB0" stop-opacity=".28"/>
+    <stop offset="100%" stop-color="#FF8BB0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<rect width="300" height="400" fill="url(#bg)"/>
+<rect width="300" height="400" fill="url(#cg)"/>
+
+<!-- Background blobs -->
+<circle cx="28"  cy="48"  r="44" fill="#FFD6E8" opacity=".4"/>
+<circle cx="272" cy="80"  r="54" fill="#FFB7CC" opacity=".28"/>
+<circle cx="260" cy="354" r="58" fill="#FFC8DC" opacity=".32"/>
+<circle cx="20"  cy="372" r="50" fill="#FFD6E8" opacity=".28"/>
+
+<!-- Accent dots -->
+<g fill="#FF8BB0" opacity=".22">
+  <circle cx="232" cy="30"  r="4"/><circle cx="252" cy="52"  r="3"/>
+  <circle cx="212" cy="56"  r="2.5"/>
+  <circle cx="268" cy="132" r="3"/>
+  <circle cx="30"  cy="152" r="3.5"/><circle cx="50"  cy="132" r="2.5"/>
+  <circle cx="20"  cy="202" r="4"/>
+  <circle cx="270" cy="300" r="3"/>
+</g>
+
+<!-- Connecting thread -->
+<path d="M92 222 Q150 182 208 222" stroke="#FF8BB0" stroke-width="2" fill="none" stroke-dasharray="6 4" opacity=".7"/>
+
+<!-- Left figure (girl) -->
+<g transform="translate(80,232)">
+  <!-- Hair -->
+  <ellipse cx="0" cy="-60" rx="24" ry="10" fill="#8B4513"/>
+  <path d="M-24 -60 Q-26 -40 -24 -20" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M24 -60 Q26 -40 24 -20" stroke="#8B4513" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Head -->
+  <circle cx="0" cy="-52" r="22" fill="#FFD5B8"/>
+  <!-- Eyes -->
+  <ellipse cx="-7" cy="-54" rx="3.5" ry="4" fill="#3A1F10"/>
+  <ellipse cx="7"  cy="-54" rx="3.5" ry="4" fill="#3A1F10"/>
+  <circle cx="-5.5" cy="-55.5" r="1.5" fill="#fff"/>
+  <circle cx="8.5"  cy="-55.5" r="1.5" fill="#fff"/>
+  <!-- Blush -->
+  <circle cx="-13" cy="-47" r="5" fill="#FF8BB0" opacity=".5"/>
+  <circle cx="13"  cy="-47" r="5" fill="#FF8BB0" opacity=".5"/>
+  <!-- Smile -->
+  <path d="M-6 -43 Q0 -37 6 -43" stroke="#3A1F10" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Body -->
+  <path d="M-18 -32 Q0 -38 18 -32 L22 -4 Q0 2 -22 -4Z" fill="#FF6B9D"/>
+  <!-- Skirt -->
+  <path d="M-22 -4 Q-28 24 -26 44 L26 44 Q28 24 22 -4Z" fill="#FF4D7A"/>
+  <!-- Arms -->
+  <path d="M-18 -28 Q-32 -18 -36 -4" stroke="#FFD5B8" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M18 -28 Q32 -18 36 -4"  stroke="#FFD5B8" stroke-width="10" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- Right figure (boy) -->
+<g transform="translate(220,232)">
+  <!-- Hair -->
+  <ellipse cx="0" cy="-60" rx="23" ry="9" fill="#2D1B0E"/>
+  <!-- Head -->
+  <circle cx="0" cy="-52" r="22" fill="#FDDBB4"/>
+  <!-- Eyes -->
+  <ellipse cx="-7" cy="-54" rx="3.5" ry="4" fill="#1A0A05"/>
+  <ellipse cx="7"  cy="-54" rx="3.5" ry="4" fill="#1A0A05"/>
+  <circle cx="-5.5" cy="-55.5" r="1.5" fill="#fff"/>
+  <circle cx="8.5"  cy="-55.5" r="1.5" fill="#fff"/>
+  <!-- Blush -->
+  <circle cx="-13" cy="-47" r="5" fill="#FFB090" opacity=".5"/>
+  <circle cx="13"  cy="-47" r="5" fill="#FFB090" opacity=".5"/>
+  <!-- Smile -->
+  <path d="M-6 -43 Q0 -37 6 -43" stroke="#1A0A05" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Body -->
+  <path d="M-18 -32 Q0 -38 18 -32 L22 -4 Q0 2 -22 -4Z" fill="#8B63CC"/>
+  <!-- Pants -->
+  <path d="M-22 -4 Q-18 24 -16 44 L16 44 Q18 24 22 -4Z" fill="#6E4AAF"/>
+  <!-- Arms -->
+  <path d="M-18 -28 Q-32 -18 -36 -4" stroke="#FDDBB4" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M18 -28 Q32 -18 36 -4"  stroke="#FDDBB4" stroke-width="10" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- Center heart -->
+<g transform="translate(150,197)">
+  <path d="M0 14 C-28 -2 -24 -28 -7 -24 C-2 -22 0 -17 0 -15 C0 -17 2 -22 7 -24 C24 -28 28 -2 0 14Z" fill="#FF4D7A"/>
+</g>
+
+<!-- Small floating hearts -->
+<g fill="#FF8BB0" opacity=".75">
+  <path transform="translate(50,174) scale(.55)"  d="M0 14 C-28 -2 -24 -28 -7 -24 C-2 -22 0 -17 0 -15 C0 -17 2 -22 7 -24 C24 -28 28 -2 0 14Z"/>
+  <path transform="translate(242,168) scale(.48)" d="M0 14 C-28 -2 -24 -28 -7 -24 C-2 -22 0 -17 0 -15 C0 -17 2 -22 7 -24 C24 -28 28 -2 0 14Z"/>
+  <path transform="translate(118,152) scale(.38)" d="M0 14 C-28 -2 -24 -28 -7 -24 C-2 -22 0 -17 0 -15 C0 -17 2 -22 7 -24 C24 -28 28 -2 0 14Z"/>
+  <path transform="translate(188,158) scale(.33)" d="M0 14 C-28 -2 -24 -28 -7 -24 C-2 -22 0 -17 0 -15 C0 -17 2 -22 7 -24 C24 -28 28 -2 0 14Z"/>
+</g>
+
+<!-- Sparkles -->
+<g stroke="#FF4D7A" stroke-width="2" stroke-linecap="round" opacity=".6">
+  <line x1="58" y1="130" x2="58" y2="118"/><line x1="52" y1="124" x2="64" y2="124"/>
+  <line x1="242" y1="140" x2="242" y2="128"/><line x1="236" y1="134" x2="248" y2="134"/>
+  <line x1="138" y1="108" x2="138" y2="96"/><line x1="132" y1="102" x2="144" y2="102"/>
+</g>
+
+<!-- Bottom wave -->
+<path d="M0 352 Q75 338 150 352 Q225 366 300 352 L300 400 L0 400Z" fill="#FFB7CC" opacity=".4"/>
+<path d="M0 372 Q75 360 150 372 Q225 384 300 372 L300 400 L0 400Z" fill="#FF8BB0" opacity=".3"/>
+</svg>

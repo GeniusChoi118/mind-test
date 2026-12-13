@@ -247,9 +247,12 @@
     },
   };
 
+  const ILLUST = { pastlife: 1, attach: 1, bigfive: 1 };
+
   let seq = 0;
   window.SYMS = SYM;
   window.coverSVG = function (test) {
+    if (ILLUST[test.id]) return `<img src="/covers/${test.id}.svg" alt="${esc(test.title)}" style="width:100%;height:100%;object-fit:cover;display:block;">`;
     if (window.mangaCover && window.MANGA && MANGA[test.id]) return mangaCover(test);
     const st = test.style || STYLES[hash(test.id) % STYLES.length];
     const id = test.id.replace(/[^a-z0-9]/gi, '') + (++seq); // 같은 표지가 여러 번 그려져도 id 가 겹치지 않게

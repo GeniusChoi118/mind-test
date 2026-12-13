@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테스트 할래말래 - 심리테스트</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-coral': '#FF5C39',
+        'on-brand-coral': '#17171C',
+        'coral-tint': '#FFEDE9',
+        'coral-soft': '#FFDAD3',
+        'coral-deep': '#B52706',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#B52706',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDE9',
+        'light-on-primary-container': '#3D0600',
+        'light-secondary': '#17171C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F6F5F2',
+        'light-on-secondary-container': '#17171C',
+        'light-tertiary': '#006876',
+        'light-on-tertiary': '#FFFFFF',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#17171C',
+        'light-surface': '#F6F5F2',
+        'light-on-surface': '#17171C',
+        'light-surface-variant': '#EFEDE8',
+        'light-on-surface-variant': '#6B6B75',
+        'light-outline': '#EBE9E4',
+        'light-outline-variant': '#D8D5CE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#FF8A70',
+        'dark-on-primary': '#3D0600',
+        'dark-primary-container': '#8C1800',
+        'dark-on-primary-container': '#FFDAD3',
+        'dark-secondary': '#E4E1E8',
+        'dark-on-secondary': '#17171C',
+        'dark-secondary-container': '#24242A',
+        'dark-on-secondary-container': '#E4E1E8',
+        'dark-tertiary': '#5ED6EC',
+        'dark-on-tertiary': '#00363E',
+        'dark-background': '#111115',
+        'dark-on-background': '#F3EFF7',
+        'dark-surface': '#1B1B20',
+        'dark-on-surface': '#F3EFF7',
+        'dark-surface-variant': '#26262D',
+        'dark-on-surface-variant': '#ACAAB1',
+        'dark-outline': '#303035',
+        'dark-outline-variant': '#47464C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section-sm': '32px',
+        'section-md': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'carousel-slide': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'carousel-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'carousel-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md border-b border-light-outline dark:border-dark-outline">
+      <div class="max-w-5xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-brand-coral text-on-brand-coral shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="9" cy="10" r="1.6" fill="currentColor"></circle>
+              <circle cx="15" cy="10" r="1.6" fill="currentColor"></circle>
+              <path d="M8.5 14.5C9.5 16 14.5 16 15.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">
+            테스트 <span class="text-light-primary dark:text-dark-primary">할래말래?</span>
+          </span>
+        </a>
+
+        <!-- Global Nav & Controls -->
+        <nav class="flex items-center gap-gutter-sm" aria-label="주 메뉴">
+          <a href="#tests" class="inline-flex items-center h-9 px-3.5 rounded bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">테스트</a>
+          <a href="#columns" class="inline-flex items-center h-9 px-3.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-background dark:hover:text-dark-on-background font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">칼럼</a>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button class="inline-flex items-center h-9 gap-1.5 bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface px-3 rounded border border-light-outline dark:border-dark-outline transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">language</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">KO</span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="theme-toggle" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline dark:border-dark-outline transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="다크 모드 전환">
+            <span id="theme-icon" class="material-symbols-outlined text-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 w-full max-w-5xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-section-md">
+
+      <!-- Hero Carousel -->
+      <section aria-label="추천 테스트 배너" class="relative">
+        <div class="relative flex items-center">
+          <button id="hero-prev" class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline shadow-md absolute -left-5 z-10 transition-colors duration-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="이전 추천 테스트">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">chevron_left</span>
+          </button>
+
+          <div class="w-full rounded-xl overflow-hidden bg-light-primary-container dark:bg-dark-primary-container border border-light-outline dark:border-dark-outline">
+            <div id="hero-slides" class="grid grid-cols-1 md:grid-cols-12 items-stretch min-h-[260px]">
+              <!-- Left Copy -->
+              <div class="md:col-span-6 p-gutter-xl md:p-8 flex flex-col justify-center gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="hero-badge" class="inline-flex items-center bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-3 py-1 rounded-full font-label text-label-sm" data-design-text-token="label-sm">엔터</span>
+                </div>
+                <h1 id="hero-title" class="font-headline text-headline-lg text-light-on-primary-container dark:text-dark-on-primary-container text-balance" data-design-text-token="headline-lg">전생에 나는 누구였을까?</h1>
+                <p id="hero-desc" class="font-body text-body-md text-light-on-primary-container/80 dark:text-dark-on-primary-container/85 text-pretty max-w-prose" data-design-text-token="body-md">조선 시대로 돌아간다면? 10가지 장면으로 알아보는 나의 전생</p>
+                <div class="pt-gutter-xs">
+                  <a id="hero-cta" href="#tests" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-primary-container dark:text-dark-on-primary-container hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded" data-design-text-token="label-lg">
+                    <span>테스트 하러 가기</span>
+                    <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+              <!-- Right Artwork -->
+              <div class="md:col-span-6 relative min-h-[200px] md:min-h-[280px] bg-light-surface dark:bg-dark-surface">
+                <img id="hero-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDtylztWIPY3-eKahB6w3_ie_eVPwHDQlUbAPLyAOB6lIq42bDfX3bC92cES2NDlvuWdETNWFvVNDWC0X9oK7NQdEl_euzxU-RgNrumwUQOIn7YE0yArr5WLGhjMiJxobCquFL6f4VzoUT_MAzsuInefjeV014qgZ_A6eeE56UWoOy1RkH8x48bCliw5xA01nbCWPC1h2JWQCTtO6tX70kCLN73BFwMcrw4sC2dVjLiCkrZAvalVQM" alt="전생 테스트 일러스트" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+
+          <button id="hero-next" class="hidden md:inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline shadow-md absolute -right-5 z-10 transition-colors duration-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="다음 추천 테스트">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="flex items-center justify-center gap-1.5 mt-gutter-md" aria-label="배너 페이지 표시">
+          <button type="button" data-slide="0" class="hero-dot w-6 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary transition-colors duration-state-change" aria-label="1번 배너"></button>
+          <button type="button" data-slide="1" class="hero-dot w-2 h-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-colors duration-state-change" aria-label="2번 배너"></button>
+          <button type="button" data-slide="2" class="hero-dot w-2 h-2 rounded-full bg-light-outline-variant dark:bg-dark-outline-variant transition-colors duration-state-change" aria-label="3번 배너"></button>
+        </div>
+      </section>
+
+      <!-- Category Filter Section -->
+      <section id="tests" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-md">어떤 테스트 해볼까요?</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">1~3분이면 끝나는 무료 심리테스트 모음</p>
+        </div>
+
+        <!-- Category Chips Row -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="group" aria-label="테스트 카테고리 필터">
+          <!-- COMPONENT: chip-filter-selected -->
+          <button class="filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-category="all" aria-pressed="true" type="button">
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">전체 52</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button class="filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-category="성격심리" aria-pressed="false" type="button">
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">성격심리 8</span>
+          </button>
+
+          <button class="filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-category="MBTI" aria-pressed="false" type="button">
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">MBTI 5</span>
+          </button>
+
+          <button class="filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-category="연애" aria-pressed="false" type="button">
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">연애 5</span>
+          </button>
+
+          <button class="filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-category="취미" aria-pressed="false" type="button">
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">취미 3</span>
+          </button>
+
+          <button class="filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-category="엔터" aria-pressed="false" type="button">
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">엔터 7</span>
+          </button>
+
+          <button class="filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-category="사투리" aria-pressed="false" type="button">
+            <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">사투리 5</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Research-based Tests Grid -->
+      <section class="flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">연구 기반 심리검사</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">17개 · 근거 문헌 표시</span>
+        </div>
+
+        <div id="test-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <a href="#big5" class="test-card group flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="성격심리">
+            <div class="relative aspect-[3/4] w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden mb-gutter-md transition-transform duration-card-hover ease-card-hover group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBf9BVwsjaI4JMos5cIYVOxKFy_91NPkpu5rh2zfdMRmdHx7bQ-JtgKnrP7nB22_mzH3lkWwF3XkWHr-D79HHz0g7lUVbH4yvZjHrBBq0UmLl5JkrK5zF-Gl08_U1VFJ-H_KBDodh2oDrD9woAdmpCbrO0Gz9-2cLXvbch8fZNDuXhzt7r6x0_RU2LY0DHcHdHYLXyqkg_YuysHsCmmPY3b02xxccBs-BWcw6bjRylfxrTW" alt="Big 5 성격 검사 일러스트" class="w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 p-gutter-md flex items-center gap-1.5 bg-gradient-to-t from-light-secondary/70 via-light-secondary/20 to-transparent">
+                <span class="bg-brand-coral text-on-brand-coral px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">NEW</span>
+                <span class="bg-light-secondary text-light-on-secondary px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">연구 기반</span>
+              </div>
+            </div>
+            <header class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-background dark:text-dark-on-background group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="title-md">Big 5 성격 검사</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">성격심리 · 20문항 · 약 2분</p>
+            </header>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="#attachment" class="test-card group flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="연애">
+            <div class="relative aspect-[3/4] w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden mb-gutter-md transition-transform duration-card-hover ease-card-hover group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMdar_kCxc4elDE11om8GhOY5lisGWCDY1eGTDnXgKitcFtw9ANHgi0zTTiykTJSp7tz_vOr0IK1GaEMgfGCujSLPNRmCp_Y2_RafopXGarVuDV3RmNPQaNhIMzwRKx_B59oCVkBh6OKQeK8MViiX03u4xAe9yo8ReBchZ1iJPNo8PiQr4HViZhtPPIMD8gIuTlYlx3Q-WpfTue_n9yCWkFjmmPnUbTqnyk-iPmgnNHl45YRxJyrtGdA" alt="연애 애착 유형 검사 일러스트" class="w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 p-gutter-md flex items-center gap-1.5 bg-gradient-to-t from-light-secondary/70 via-light-secondary/20 to-transparent">
+                <span class="bg-brand-coral text-on-brand-coral px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">NEW</span>
+                <span class="bg-light-secondary text-light-on-secondary px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">연구 기반</span>
+              </div>
+            </div>
+            <header class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-background dark:text-dark-on-background group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="title-md">연애 애착 유형 검사</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">연애 · 12문항 · 약 1분</p>
+            </header>
+          </a>
+
+          <!-- Card 3 -->
+          <a href="#riasec" class="test-card group flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="취미">
+            <div class="relative aspect-[3/4] w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden mb-gutter-md transition-transform duration-card-hover ease-card-hover group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBB4XiUAz12bgDu-5doGeILPIcPeDATs4cbNTvykOx5dDnymhejHOgLTZW5b8shT3nZVL_flBEhe_j6EmVXr7ljGTBiquZulv2jUcXCApNLdgh5ZS2Rwte01cFLuJqXC704kygvSzaTtgVEarddMxYU0XeqqlU0GkSXA5imVEZ3N8XKbNpcXuRZXmeDd-4f7au5LRKLk0tzMskkBPZCabReW_5OF5ceTSV_Dso_m41EpFw9xEk" alt="흥미 유형으로 찾는 나의 취미 적성 일러스트" class="w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 p-gutter-md flex items-center gap-1.5 bg-gradient-to-t from-light-secondary/70 via-light-secondary/20 to-transparent">
+                <span class="bg-brand-coral text-on-brand-coral px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">NEW</span>
+                <span class="bg-light-secondary text-light-on-secondary px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">연구 기반</span>
+              </div>
+            </div>
+            <header class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-background dark:text-dark-on-background group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="title-md">흥미 유형으로 찾는 나의 취미·적성</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">취미 · 24문항 · 약 3분</p>
+            </header>
+          </a>
+
+          <!-- Card 4 -->
+          <a href="#hsp" class="test-card group flex flex-col h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-category="성격심리">
+            <div class="relative aspect-[3/4] w-full rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline overflow-hidden mb-gutter-md transition-transform duration-card-hover ease-card-hover group-hover:-translate-y-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwX5WHC0qs80sZNOJdkrQEzWn53slGfG5UKH_UxDNovz5UTJtRyUA5iJ3kwYTcYtWMHOiVi2aFUpD38H8JI9Xjl74eTPNlh7S8kCVugPY8OuMUD__TVHG4IfGZwNqS8q8WJLbGQKbSNIZIrUzpkr7jlUCgNfRD9ldM56slhj3z4iJTF-nLu2rKNC4j90JiCjShDBc8Uu_fEevCke8FiMLkn0kVCBLJOxIeFbIWMTaqyA" alt="나는 예민한 사람일까 일러스트" class="w-full h-full object-cover">
+              <div class="absolute inset-x-0 bottom-0 p-gutter-md flex items-center gap-1.5 bg-gradient-to-t from-light-secondary/70 via-light-secondary/20 to-transparent">
+                <span class="bg-brand-coral text-on-brand-coral px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">NEW</span>
+                <span class="bg-light-secondary text-light-on-secondary px-2 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">연구 기반</span>
+              </div>
+            </div>
+            <header class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-light-on-background dark:text-dark-on-background group-hover:text-light-primary dark:group-hover:text-dark-primary transition-colors duration-state-change" data-design-text-token="title-md">나는 예민한 사람일까?</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">성격심리 · 12문항 · 약 1분</p>
+            </header>
+          </a>
+        </div>
+      </section>
+
+      <!-- Psychology Columns Section -->
+      <section id="columns" class="flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-background dark:text-dark-on-background" data-design-text-token="headline-sm">심리 칼럼</h2>
+          <a href="#columns" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">전체 보기</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+          <a href="#col-1" class="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg">
+            <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-5 transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+              <header class="mb-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">MBTI 궁합, 얼마나 믿어도 될까?</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">연구가 말하는 진짜 궁합의 조건</p>
+              </div>
+            </article>
+          </a>
+
+          <a href="#col-2" class="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg">
+            <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-5 transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+              <header class="mb-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">MBTI는 과학일까?</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">성격 5요인(Big 5)과 비교해 보기</p>
+              </div>
+            </article>
+          </a>
+
+          <a href="#col-3" class="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg">
+            <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-5 transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+              <header class="mb-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">연애 애착 유형 4가지</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">나는 왜 이렇게 사랑할까</p>
+              </div>
+            </article>
+          </a>
+
+          <a href="#col-4" class="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg">
+            <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-5 transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+              <header class="mb-1">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">회복탄력성, 기를 수 있을까</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">다시 일어서는 힘의 과학</p>
+              </div>
+            </article>
+          </a>
+        </div>
+      </section>
+
+      <!-- Brand Intro Block -->
+      <section class="bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">테스트할래말래?</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+          심리테스트 사이트를 돌아다니다 보면 문항이 너무 많거나, 결과가 너무 뻔하거나, 뭔가 아쉬울 때가 있더라고요. 그래서 직접 만들기 시작했어요. Big 5나 애착 이론처럼 실제 심리학 연구에서 나온 것들도 있고, 친구랑 같이 해보려고 만든 것들도 있어요.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline dark:border-dark-outline bg-light-background dark:bg-dark-background">
+      <div class="max-w-5xl mx-auto px-page-margin py-section-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <a href="#tests" class="hover:text-light-on-background dark:hover:text-dark-on-background">전체 테스트</a>
+          <a href="#columns" class="hover:text-light-on-background dark:hover:text-dark-on-background">심리 칼럼</a>
+          <a href="#top" class="hover:text-light-on-background dark:hover:text-dark-on-background">소개</a>
+          <a href="#top" class="hover:text-light-on-background dark:hover:text-dark-on-background">문의하기</a>
+          <a href="#top" class="hover:text-light-on-background dark:hover:text-dark-on-background">개인정보처리방침</a>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          모든 테스트는 재미로 즐기는 콘텐츠이며 전문적인 심리 진단을 대신하지 않습니다. · © 2026 테스트 할래말래
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="6230f5df2d5a013f===../../images/hero_past_life.jpg|||023cf1dc67e1e8e3===../../images/test_big5.jpg|||b84809a56b983a84===../../images/test_attachment.jpg">
+    (function () {
+      // Dark mode toggle
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      if (themeToggle && themeIcon) {
+        themeToggle.addEventListener('click', function () {
+          const isDark = document.documentElement.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Hero carousel
+      const slides = [
+        {
+          badge: '엔터',
+          title: '전생에 나는 누구였을까?',
+          desc: '조선 시대로 돌아간다면? 10가지 장면으로 알아보는 나의 전생',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDtylztWIPY3-eKahB6w3_ie_eVPwHDQlUbAPLyAOB6lIq42bDfX3bC92cES2NDlvuWdETNWFvVNDWC0X9oK7NQdEl_euzxU-RgNrumwUQOIn7YE0yArr5WLGhjMiJxobCquFL6f4VzoUT_MAzsuInefjeV014qgZ_A6eeE56UWoOy1RkH8x48bCliw5xA01nbCWPC1h2JWQCTtO6tX70kCLN73BFwMcrw4sC2dVjLiCkrZAvalVQM',
+          alt: '전생 테스트 일러스트'
+        },
+        {
+          badge: '연구 기반 · 성격심리',
+          title: 'Big 5 성격 검사',
+          desc: '심리학에서 가장 널리 쓰이는 성격 5요인 모델로 보는 나',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBf9BVwsjaI4JMos5cIYVOxKFy_91NPkpu5rh2zfdMRmdHx7bQ-JtgKnrP7nB22_mzH3lkWwF3XkWHr-D79HHz0g7lUVbH4yvZjHrBBq0UmLl5JkrK5zF-Gl08_U1VFJ-H_KBDodh2oDrD9woAdmpCbrO0Gz9-2cLXvbch8fZNDuXhzt7r6x0_RU2LY0DHcHdHYLXyqkg_YuysHsCmmPY3b02xxccBs-BWcw6bjRylfxrTW',
+          alt: 'Big 5 성격 검사 일러스트'
+        },
+        {
+          badge: '연구 기반 · 연애',
+          title: '연애 애착 유형 검사',
+          desc: '애착 이론으로 보는 나의 연애 패턴: 안정형·불안형·회피형·혼란형',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBMdar_kCxc4elDE11om8GhOY5lisGWCDY1eGTDnXgKitcFtw9ANHgi0zTTiykTJSp7tz_vOr0IK1GaEMgfGCujSLPNRmCp_Y2_RafopXGarVuDV3RmNPQaNhIMzwRKx_B59oCVkBh6OKQeK8MViiX03u4xAe9yo8ReBchZ1iJPNo8PiQr4HViZhtPPIMD8gIuTlYlx3Q-WpfTue_n9yCWkFjmmPnUbTqnyk-iPmgnNHl45YRxJyrtGdA',
+          alt: '연애 애착 유형 검사 일러스트'
+        }
+      ];
+      let currentSlide = 0;
+      const badgeEl = document.getElementById('hero-badge');
+      const titleEl = document.getElementById('hero-title');
+      const descEl = document.getElementById('hero-desc');
+      const imgEl = document.getElementById('hero-image');
+      const dots = document.querySelectorAll('.hero-dot');
+
+      function renderSlide(idx) {
+        currentSlide = (idx + slides.length) % slides.length;
+        const s = slides[currentSlide];
+        if (badgeEl) badgeEl.textContent = s.badge;
+        if (titleEl) titleEl.textContent = s.title;
+        if (descEl) descEl.textContent = s.desc;
+        if (imgEl) {
+          imgEl.src = s.image;
+          imgEl.alt = s.alt;
+        }
+        dots.forEach(function (dot, i) {
+          if (i === currentSlide) {
+            dot.classList.remove('w-2', 'bg-light-outline-variant', 'dark:bg-dark-outline-variant');
+            dot.classList.add('w-6', 'bg-light-secondary', 'dark:bg-dark-secondary');
+          } else {
+            dot.classList.remove('w-6', 'bg-light-secondary', 'dark:bg-dark-secondary');
+            dot.classList.add('w-2', 'bg-light-outline-variant', 'dark:bg-dark-outline-variant');
+          }
+        });
+      }
+
+      const prevBtn = document.getElementById('hero-prev');
+      const nextBtn = document.getElementById('hero-next');
+      if (prevBtn) prevBtn.addEventListener('click', function () { renderSlide(currentSlide - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { renderSlide(currentSlide + 1); });
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          renderSlide(Number(dot.getAttribute('data-slide') || 0));
+        });
+      });
+
+      // Category filter chips
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.test-card');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const cat = chip.getAttribute('data-category');
+          chips.forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              c.className = 'filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary';
+            } else {
+              c.className = 'filter-chip shrink-0 inline-flex items-center gap-1.5 bg-light-background dark:bg-dark-surface text-light-on-background dark:text-dark-on-surface border border-light-outline dark:border-dark-outline px-4 py-2 rounded-full transition-colors duration-state-change ease-state-change hover:bg-light-surface dark:hover:bg-dark-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary';
+            }
+          });
+          cards.forEach(function (card) {
+            const match = cat === 'all' || card.getAttribute('data-category') === cat;
+            if (match) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
