@@ -247,18 +247,12 @@
     },
   };
 
-  const ILLUST = {
-    pastlife: 'https://lh3.googleusercontent.com/aida/ALJJyrDtylztWIPY3-eKahB6w3_ie_eVPwHDQlUbAPLyAOB6lIq42bDfX3bC92cES2NDlvuWdETNWFvVNDWC0X9oK7NQdEl_euzxU-RgNrumwUQOIn7YE0yArr5WLGhjMiJxobCquFL6f4VzoUT_MAzsuInefjeV014qgZ_A6eeE56UWoOy1RkH8x48bCliw5xA01nbCWPC1h2JWQCTtO6tX70kCLN73BFwMcrw4sC2dVjLiCkrZAvalVQM',
-    bigfive:  'https://lh3.googleusercontent.com/aida/ALJJyrBf9BVwsjaI4JMos5cIYVOxKFy_91NPkpu5rh2zfdMRmdHx7bQ-JtgKnrP7nB22_mzH3lkWwF3XkWHr-D79HHz0g7lUVbH4yvZjHrBBq0UmLl5JkrK5zF-Gl08_U1VFJ-H_KBDodh2oDrD9woAdmpCbrO0Gz9-2cLXvbch8fZNDuXhzt7r6x0_RU2LY0DHcHdHYLXyqkg_YuysHsCmmPY3b02xxccBs-BWcw6bjRylfxrTW',
-    attach:   'https://lh3.googleusercontent.com/aida/ALJJyrBMdar_kCxc4elDE11om8GhOY5lisGWCDY1eGTDnXgKitcFtw9ANHgi0zTTiykTJSp7tz_vOr0IK1GaEMgfGCujSLPNRmCp_Y2_RafopXGarVuDV3RmNPQaNhIMzwRKx_B59oCVkBh6OKQeK8MViiX03u4xAe9yo8ReBchZ1iJPNo8PiQr4HViZhtPPIMD8gIuTlYlx3Q-WpfTue_n9yCWkFjmmPnUbTqnyk-iPmgnNHl45YRxJyrtGdA',
-    riasec:   'https://lh3.googleusercontent.com/aida/ALJJyrBB4XiUAz12bgDu-5doGeILPIcPeDATs4cbNTvykOx5dDnymhejHOgLTZW5b8shT3nZVL_flBEhe_j6EmVXr7ljGTBiquZulv2jUcXCApNLdgh5ZS2Rwte01cFLuJqXC704kygvSzaTtgVEarddMxYU0XeqqlU0GkSXA5imVEZ3N8XKbNpcXuRZXmeDd-4f7au5LRKLk0tzMskkBPZCabReW_5OF5ceTSV_Dso_m41EpFw9xEk',
-    hsp:      'https://lh3.googleusercontent.com/aida/ALJJyrDwX5WHC0qs80sZNOJdkrQEzWn53slGfG5UKH_UxDNovz5UTJtRyUA5iJ3kwYTcYtWMHOuMUD__TVHG4IfGZwNqS8q8WJLbGQKbSNIZIrUzpkr7jlUCgNfRD9ldM56slhj3z4iJTF-nLu2rKNC4j90JiCjShDBc8Uu_fEevCke8FiMLkn0kVCBLJOxIeFbIWMTaqyA',
-  };
+  const ILLUST = { pastlife: 1, bigfive: 1, attach: 1, riasec: 1, hsp: 1 };
 
   let seq = 0;
   window.SYMS = SYM;
   window.coverSVG = function (test) {
-    if (ILLUST[test.id]) return `<img src="${ILLUST[test.id]}" alt="${esc(test.title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy">`;
+    if (ILLUST[test.id]) return `<img src="/covers/${test.id}.svg" alt="${esc(test.title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy">`;
     if (window.mangaCover && window.MANGA && MANGA[test.id]) return mangaCover(test);
     const st = test.style || STYLES[hash(test.id) % STYLES.length];
     const id = test.id.replace(/[^a-z0-9]/gi, '') + (++seq); // 같은 표지가 여러 번 그려져도 id 가 겹치지 않게

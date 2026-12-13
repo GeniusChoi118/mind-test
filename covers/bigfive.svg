@@ -1,66 +1,76 @@
-<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="0.5" y2="1">
-    <stop offset="0%"   stop-color="#F5F2FF"/>
-    <stop offset="100%" stop-color="#EAE4FC"/>
-  </linearGradient>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f0ff"/>
+      <stop offset="100%" stop-color="#e8e0ff"/>
+    </linearGradient>
+    <radialGradient id="c1" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </radialGradient>
+    <radialGradient id="c2" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </radialGradient>
+    <radialGradient id="c3" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </radialGradient>
+    <radialGradient id="c4" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </radialGradient>
+    <radialGradient id="c5" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </radialGradient>
+  </defs>
 
-<rect width="300" height="400" fill="url(#bg)"/>
+  <rect width="300" height="400" fill="url(#bg)"/>
 
-<!-- Grid dots -->
-<g fill="#A898E0" opacity=".18">
-  <circle cx="30" cy="30" r="2"/> <circle cx="90" cy="30" r="2"/> <circle cx="150" cy="30" r="2"/> <circle cx="210" cy="30" r="2"/> <circle cx="270" cy="30" r="2"/>
-  <circle cx="30" cy="90" r="2"/> <circle cx="90" cy="90" r="2"/>                                   <circle cx="210" cy="90" r="2"/> <circle cx="270" cy="90" r="2"/>
-  <circle cx="30" cy="330" r="2"/> <circle cx="90" cy="330" r="2"/> <circle cx="150" cy="330" r="2"/> <circle cx="210" cy="330" r="2"/> <circle cx="270" cy="330" r="2"/>
-  <circle cx="30" cy="390" r="2"/> <circle cx="90" cy="390" r="2"/> <circle cx="150" cy="390" r="2"/> <circle cx="210" cy="390" r="2"/> <circle cx="270" cy="390" r="2"/>
-</g>
+  <!-- Dot grid -->
+  <g opacity="0.1" fill="#6366f1">
+    <circle cx="30" cy="30" r="1.5"/><circle cx="90" cy="30" r="1.5"/><circle cx="150" cy="30" r="1.5"/>
+    <circle cx="210" cy="30" r="1.5"/><circle cx="270" cy="30" r="1.5"/>
+    <circle cx="30" cy="90" r="1.5"/><circle cx="270" cy="90" r="1.5"/>
+    <circle cx="30" cy="150" r="1.5"/><circle cx="270" cy="150" r="1.5"/>
+    <circle cx="30" cy="210" r="1.5"/><circle cx="270" cy="210" r="1.5"/>
+    <circle cx="30" cy="270" r="1.5"/><circle cx="270" cy="270" r="1.5"/>
+  </g>
 
-<!-- Pentagon of 5 circles, centered at (150, 228), radius 82 -->
-<!-- O Openness — purple, top -->
-<circle cx="150" cy="146" r="56" fill="#A855F7" opacity=".8"/>
-<circle cx="150" cy="146" r="56" fill="#C084FC" opacity=".2"/>
+  <!-- 5 overlapping circles — pentagon layout center (150,185) r=68 -->
+  <!-- top: (150,117) NE:(215,162) SE:(191,242) SW:(109,242) NW:(85,162) -->
+  <circle cx="150" cy="117" r="68" fill="url(#c1)" opacity="0.75"/>
+  <circle cx="215" cy="162" r="68" fill="url(#c2)" opacity="0.75"/>
+  <circle cx="191" cy="242" r="68" fill="url(#c3)" opacity="0.75"/>
+  <circle cx="109" cy="242" r="68" fill="url(#c4)" opacity="0.75"/>
+  <circle cx="85"  cy="162" r="68" fill="url(#c5)" opacity="0.75"/>
 
-<!-- C Conscientiousness — teal, top-right -->
-<circle cx="228" cy="200" r="56" fill="#0D9488" opacity=".78"/>
-<circle cx="228" cy="200" r="56" fill="#2DD4BF" opacity=".2"/>
+  <!-- White glow center -->
+  <circle cx="150" cy="188" r="22" fill="#fff" opacity="0.4"/>
 
-<!-- E Extraversion — coral, bottom-right -->
-<circle cx="200" cy="286" r="56" fill="#FF5C39" opacity=".82"/>
-<circle cx="200" cy="286" r="56" fill="#FF8A70" opacity=".2"/>
+  <!-- Person icon center -->
+  <circle cx="150" cy="181" r="11" fill="#fff" opacity="0.92"/>
+  <path d="M134 210 Q142 198 150 196 Q158 198 166 210 Q159 219 150 221 Q141 219 134 210Z" fill="#fff" opacity="0.92"/>
 
-<!-- A Agreeableness — rose, bottom-left -->
-<circle cx="100" cy="286" r="56" fill="#EC4899" opacity=".78"/>
-<circle cx="100" cy="286" r="56" fill="#F472B6" opacity=".2"/>
+  <!-- Trait labels -->
+  <rect x="114" y="48" width="72" height="26" rx="13" fill="#7c3aed"/>
+  <text x="150" y="66" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13" font-weight="700" fill="#fff">개방성</text>
 
-<!-- N Neuroticism — blue, top-left -->
-<circle cx="72"  cy="200" r="56" fill="#3B82F6" opacity=".78"/>
-<circle cx="72"  cy="200" r="56" fill="#60A5FA" opacity=".2"/>
+  <rect x="228" y="126" width="66" height="26" rx="13" fill="#059669"/>
+  <text x="261" y="144" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13" font-weight="700" fill="#fff">성실성</text>
 
-<!-- Center white glow -->
-<circle cx="150" cy="228" r="32" fill="#ffffff" opacity=".55"/>
+  <rect x="216" y="286" width="66" height="26" rx="13" fill="#ea580c"/>
+  <text x="249" y="304" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13" font-weight="700" fill="#fff">외향성</text>
 
-<!-- Center person -->
-<g fill="#2D1B6E">
-  <circle cx="150" cy="218" r="13"/>
-  <ellipse cx="150" cy="236" rx="17" ry="14"/>
-  <ellipse cx="150" cy="246" rx="21" ry="8"/>
-</g>
+  <rect x="18" y="286" width="66" height="26" rx="13" fill="#db2777"/>
+  <text x="51" y="304" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13" font-weight="700" fill="#fff">친화성</text>
 
-<!-- Trait labels -->
-<g font-family="'Do Hyeon','Pretendard Variable',sans-serif" text-anchor="middle" fill="#fff" font-size="12">
-  <text x="150" y="143">개방성</text>
-  <text x="228" y="197">성실성</text>
-  <text x="200" y="283">외향성</text>
-  <text x="100" y="283">친화성</text>
-  <text x="72"  y="197">신경성</text>
-</g>
+  <rect x="6" y="126" width="66" height="26" rx="13" fill="#0284c7"/>
+  <text x="39" y="144" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="13" font-weight="700" fill="#fff">신경성</text>
 
-<!-- Top badge -->
-<rect x="78" y="38" width="144" height="38" rx="19" fill="#A855F7" opacity=".14"/>
-<text x="150" y="62" text-anchor="middle" font-family="'Do Hyeon','Pretendard Variable',sans-serif" font-size="16" fill="#6B21A8" opacity=".85">Big 5 성격 검사</text>
-
-<!-- Bottom label -->
-<rect x="58" y="342" width="184" height="30" rx="8" fill="#A855F7" opacity=".12"/>
-<text x="150" y="362" text-anchor="middle" font-family="'Do Hyeon','Pretendard Variable',sans-serif" font-size="13" fill="#6B21A8" opacity=".75">나를 이루는 5가지 성격</text>
+  <!-- Bottom bar -->
+  <rect x="0" y="354" width="300" height="46" fill="#7c3aed"/>
+  <text x="150" y="374" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#fff">Big 5 성격 검사</text>
+  <text x="150" y="392" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#ddd6fe">5가지 성격 요인 분석</text>
 </svg>
