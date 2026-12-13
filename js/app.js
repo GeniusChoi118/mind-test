@@ -34,10 +34,13 @@
   function initHome() {
     // 배너
     const feat = TESTS.filter((t) => t.featured);
+    const WIDE_IMG = { pastlife: 1 };
     const hero = $('#hero'), dots = $('#dots');
     hero.innerHTML = feat.map((t) => `
       <a class="slide" href="/${t.id}/" style="--tc:${t.color}">
-        ${window.mangaWide && window.MANGA && MANGA[t.id] ? mangaWide(t) : thumbSVG(t)}
+        ${WIDE_IMG[t.id]
+          ? `<img class="thumb-svg wide-img" src="/covers/${t.id}-wide.jpg" alt="" aria-hidden="true" style="position:absolute;right:0;top:0;height:100%;width:auto;max-width:65%;object-fit:cover;object-position:left center;">`
+          : window.mangaWide && window.MANGA && MANGA[t.id] ? mangaWide(t) : thumbSVG(t)}
         <div class="txt">
           <span class="chip">${isSci(t) ? '연구 기반 · ' : ''}${esc(t.cat)}</span>
           <h2>${esc(t.title)}</h2>
