@@ -314,6 +314,14 @@ a.chip:hover { color: var(--ink); }
 
 /* 상단 메뉴 */
 .bar-r { display: flex; align-items: center; gap: 4px; }
+.lang-sw { display: flex; gap: 2px; }
+.lang-btn { padding: 4px 7px; border: 1.5px solid var(--line); border-radius: 7px; background: transparent; font-size: 11px; font-weight: 800; cursor: pointer; letter-spacing: .03em; color: var(--muted); transition: background .15s, color .15s, border-color .15s; }
+.lang-btn:hover { background: var(--surface2); color: var(--ink); border-color: var(--line); }
+.lang-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+/* 구글 번역 툴바 완전히 숨기기 */
+.goog-te-banner-frame, .goog-te-gadget, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.skiptranslate > iframe { display: none !important; }
 .top-nav { display: flex; gap: 2px; }
 .top-nav a { padding: 7px 10px; border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--muted); }
 .top-nav a:hover, .top-nav a.on { background: var(--surface2); color: var(--ink); }

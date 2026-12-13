@@ -556,8 +556,32 @@
     setTimeout(() => t.remove(), 2000);
   }
 
+  // ── 언어 전환 (Google Translate) ──────────────────
+  window.setLang = function (code) {
+    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === code));
+    if (code === 'ko') {
+      ['', '.' + location.hostname].forEach((d) => {
+        document.cookie = `googtrans=; path=/; domain=${d}; expires=Thu, 01 Jan 1970 00:00:00 UTC`;
+      });
+      location.reload();
+      return;
+    }
+    const apply = () => {
+      const sel = document.querySelector('.goog-te-combo');
+      if (sel) { sel.value = code; sel.dispatchEvent(new Event('change')); }
+      else setTimeout(apply, 250);
+    };
+    apply();
+    try { localStorage.setItem('lang', code); } catch (e) {}
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     if (document.body.dataset.page === 'home') initHome();
     if (document.body.dataset.page === 'test') initTest();
+
+    // 현재 번역 언어를 버튼에 반영
+    const m = document.cookie.match(/googtrans=\/ko\/([^;]+)/);
+    const cur = m ? m[1].trim() : 'ko';
+    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === cur));
   });
 })();
