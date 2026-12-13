@@ -62,15 +62,19 @@
     hero.addEventListener('mouseleave', () => paused = false);
     setInterval(() => { if (!paused && !document.hidden && slides.length > 1) go(cur + 1); }, 4500);
 
-    const rowWrap = (cards) => `<div class="row-wrap"><button class="row-arrow row-prev" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="row">${cards}</div><button class="row-arrow row-next" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+    const ARROW_BTN = (cls, label, path) => `<button class="row-arrow ${cls}" aria-label="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="${path}"/></svg></button>`;
+    const rowWrap = (cards) => {
+      const id = 'row' + (++seq);
+      return `<div class="row-wrap"><div class="row" id="${id}">${cards}</div>${ARROW_BTN('row-prev','이전','M15 5l-7 7 7 7')}${ARROW_BTN('row-next','다음','M9 5l7 7-7 7')}</div>`;
+    };
     const initRowArrows = (root) => {
       (root || document).querySelectorAll('.row-wrap').forEach((wrap) => {
         const row = wrap.querySelector('.row');
         const prev = wrap.querySelector('.row-prev');
         const next = wrap.querySelector('.row-next');
         const update = () => { prev.hidden = row.scrollLeft < 8; next.hidden = row.scrollLeft >= row.scrollWidth - row.clientWidth - 8; };
-        prev.onclick = () => row.scrollBy({ left: -300, behavior: 'smooth' });
-        next.onclick = () => row.scrollBy({ left: 300, behavior: 'smooth' });
+        prev.onclick = () => row.scrollBy({ left: -280, behavior: 'smooth' });
+        next.onclick = () => row.scrollBy({ left: 280, behavior: 'smooth' });
         row.addEventListener('scroll', update, { passive: true });
         dragScroll(row);
         setTimeout(update, 120);

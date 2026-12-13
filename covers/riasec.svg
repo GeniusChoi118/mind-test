@@ -5,15 +5,13 @@
       <stop offset="100%" stop-color="#fef3c7"/>
     </linearGradient>
   </defs>
-
-  <!-- Background -->
   <rect width="300" height="400" fill="url(#bg)"/>
   <circle cx="260" cy="55" r="55" fill="#fed7aa" opacity="0.4"/>
   <circle cx="40" cy="345" r="50" fill="#bbf7d0" opacity="0.4"/>
   <circle cx="258" cy="338" r="40" fill="#c7d2fe" opacity="0.4"/>
   <circle cx="42" cy="78" r="35" fill="#fde68a" opacity="0.3"/>
 
-  <!-- ICON 1: Paintbrush / 예술 (top-left) -->
+  <!-- Paintbrush top-left -->
   <rect x="32" y="60" width="60" height="60" rx="16" fill="#fb923c"/>
   <rect x="58" y="68" width="8" height="30" rx="4" fill="#fff"/>
   <ellipse cx="62" cy="102" rx="8" ry="11" fill="#c2410c"/>
@@ -21,7 +19,7 @@
   <circle cx="74" cy="67" r="4" fill="#fef3c7"/>
   <circle cx="50" cy="72" r="3" fill="#fef3c7"/>
 
-  <!-- ICON 2: Book / 학문 (top-right) -->
+  <!-- Book top-right -->
   <rect x="208" y="65" width="60" height="60" rx="16" fill="#818cf8"/>
   <rect x="220" y="77" width="36" height="38" rx="3" fill="#fff"/>
   <rect x="223" y="77" width="4" height="38" rx="2" fill="#c7d2fe"/>
@@ -30,7 +28,7 @@
   <rect x="230" y="101" width="22" height="3" rx="1.5" fill="#c7d2fe"/>
   <rect x="230" y="108" width="14" height="3" rx="1.5" fill="#c7d2fe"/>
 
-  <!-- ICON 3: Music / 음악 (mid-left) -->
+  <!-- Music mid-left -->
   <rect x="28" y="165" width="60" height="60" rx="16" fill="#34d399"/>
   <rect x="52" y="173" width="8" height="28" rx="4" fill="#fff"/>
   <rect x="52" y="173" width="20" height="6" rx="3" fill="#fff"/>
@@ -38,7 +36,7 @@
   <rect x="64" y="179" width="7" height="22" rx="3.5" fill="#d1fae5"/>
   <ellipse cx="67" cy="204" rx="8" ry="6" fill="#d1fae5" transform="rotate(-10 67 204)"/>
 
-  <!-- ICON 4: Gear / 공학 (mid-right) -->
+  <!-- Gear mid-right -->
   <rect x="212" y="170" width="60" height="60" rx="16" fill="#38bdf8"/>
   <circle cx="242" cy="200" r="13" fill="#fff"/>
   <circle cx="242" cy="200" r="7" fill="#38bdf8"/>
@@ -47,7 +45,7 @@
   <rect x="224" y="196" width="10" height="8" rx="3" fill="#fff"/>
   <rect x="250" y="196" width="10" height="8" rx="3" fill="#fff"/>
 
-  <!-- ICON 5: Plant / 자연 (lower-left) -->
+  <!-- Plant lower-left -->
   <rect x="48" y="270" width="60" height="60" rx="16" fill="#a3e635"/>
   <line x1="78" y1="320" x2="78" y2="295" stroke="#365314" stroke-width="4" stroke-linecap="round"/>
   <path d="M78 305 Q60 295 62 280 Q72 288 78 305Z" fill="#4ade80"/>
@@ -57,7 +55,7 @@
   <circle cx="86" cy="280" r="5" fill="#86efac"/>
   <circle cx="78" cy="275" r="5" fill="#4ade80"/>
 
-  <!-- ICON 6: People / 사회 (lower-right) -->
+  <!-- People lower-right -->
   <rect x="192" y="273" width="60" height="60" rx="16" fill="#f472b6"/>
   <circle cx="212" cy="288" r="8" fill="#fff"/>
   <path d="M202 320 Q208 310 212 308 Q216 310 222 320Z" fill="#fff"/>
@@ -74,8 +72,8 @@
   <polygon points="174,210 160,205 164,210 160,215" fill="#f97316"/>
   <circle cx="150" cy="210" r="5" fill="#fff" stroke="#f97316" stroke-width="2.5"/>
 
-  <!-- Bottom bar -->
+  <!-- Bottom bar (no text) -->
   <rect x="0" y="356" width="300" height="44" fill="#f97316"/>
-  <text x="150" y="376" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#fff">흥미 유형 검사</text>
-  <text x="150" y="393" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#fff7ed">나의 취미&#183;적성 발견</text>
+  <rect x="90" y="368" width="120" height="4" rx="2" fill="#fff" opacity="0.9"/>
+  <rect x="110" y="380" width="80" height="3" rx="1.5" fill="#fff" opacity="0.6"/>
 </svg>
