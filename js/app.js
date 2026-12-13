@@ -63,10 +63,7 @@
     setInterval(() => { if (!paused && !document.hidden && slides.length > 1) go(cur + 1); }, 4500);
 
     const ARROW_BTN = (cls, label, path) => `<button class="row-arrow ${cls}" aria-label="${label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="${path}"/></svg></button>`;
-    const rowWrap = (cards) => {
-      const id = 'row' + (++seq);
-      return `<div class="row-wrap"><div class="row" id="${id}">${cards}</div>${ARROW_BTN('row-prev','이전','M15 5l-7 7 7 7')}${ARROW_BTN('row-next','다음','M9 5l7 7-7 7')}</div>`;
-    };
+    const rowWrap = (cards) => `<div class="row-wrap"><div class="row">${cards}</div>${ARROW_BTN('row-prev','이전','M15 5l-7 7 7 7')}${ARROW_BTN('row-next','다음','M9 5l7 7-7 7')}</div>`;
     const initRowArrows = (root) => {
       (root || document).querySelectorAll('.row-wrap').forEach((wrap) => {
         const row = wrap.querySelector('.row');
