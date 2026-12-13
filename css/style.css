@@ -190,7 +190,7 @@ a.chip:hover { color: var(--ink); }
 .r-hero > * { position: relative; }
 .r-test { font-size: 14px; font-weight: 700; color: var(--muted); }
 .r-hero .mascot { width: min(200px, 56vw); margin: 10px auto 4px; animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; }
-.r-hero .r-char { width: min(190px, 54vw); display: block; margin: 10px auto 4px; animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--rc) 40%, transparent)); }
+.r-hero .r-char { width: min(200px, 56vw); height: min(200px, 56vw); display: block; margin: 10px auto 4px; animation: pop .6s cubic-bezier(.2,1.4,.4,1) both; border-radius: 50%; box-shadow: 0 8px 28px color-mix(in srgb, var(--rc) 35%, transparent); }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 .r-you { font-size: 15px; font-weight: 700; }
 .r-hero h1 { font-size: clamp(28px, 7.4vw, 38px); line-height: 1.15; letter-spacing: -.04em; margin: 4px 0 6px; text-wrap: balance; }
