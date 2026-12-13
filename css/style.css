@@ -111,12 +111,14 @@ footer { border-top: 1px solid var(--line); background: var(--surface); color: v
 .cats-arrow.cats-prev { padding-left: 20px; box-shadow: 6px 0 12px var(--bg); }
 .cats-arrow.cats-next { padding-right: 20px; box-shadow: -6px 0 12px var(--bg); }
 .cats-arrow[hidden] { display: none; }
-/* 카테고리 전환 화살표 */
-.cat-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0 2px; }
-.cat-nav-arrow { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--bg); cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: background .15s, color .15s, border-color .15s; }
-.cat-nav-arrow:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.cat-nav-arrow svg { width: 16px; height: 16px; }
-.cat-nav-name { font-size: 14px; font-weight: 800; color: var(--brand); min-width: 70px; text-align: center; letter-spacing: -.01em; }
+/* 카드 행 화살표 */
+.row-wrap { position: relative; }
+.row-arrow { position: absolute; top: 50%; transform: translateY(-75%); z-index: 10; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--bg); box-shadow: 0 2px 10px rgba(0,0,0,.12); cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: background .15s, color .15s; }
+.row-arrow:hover { background: var(--ink); color: var(--bg); }
+.row-arrow svg { width: 16px; height: 16px; }
+.row-prev { left: 2px; }
+.row-next { right: 2px; }
+.row-arrow[hidden] { display: none; }
 .cat-head { margin-top: 18px; padding: 22px; border-radius: 22px; background: var(--surface); }
 .cat-head h2 { font-size: 26px; letter-spacing: -.03em; line-height: 1.2; }
 .cat-head p { color: var(--muted); margin-top: 4px; }

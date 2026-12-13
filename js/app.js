@@ -62,12 +62,28 @@
     hero.addEventListener('mouseleave', () => paused = false);
     setInterval(() => { if (!paused && !document.hidden && slides.length > 1) go(cur + 1); }, 4500);
 
+    const rowWrap = (cards) => `<div class="row-wrap"><button class="row-arrow row-prev" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="row">${cards}</div><button class="row-arrow row-next" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>`;
+    const initRowArrows = (root) => {
+      (root || document).querySelectorAll('.row-wrap').forEach((wrap) => {
+        const row = wrap.querySelector('.row');
+        const prev = wrap.querySelector('.row-prev');
+        const next = wrap.querySelector('.row-next');
+        const update = () => { prev.hidden = row.scrollLeft < 8; next.hidden = row.scrollLeft >= row.scrollWidth - row.clientWidth - 8; };
+        prev.onclick = () => row.scrollBy({ left: -300, behavior: 'smooth' });
+        next.onclick = () => row.scrollBy({ left: 300, behavior: 'smooth' });
+        row.addEventListener('scroll', update, { passive: true });
+        dragScroll(row);
+        setTimeout(update, 120);
+      });
+    };
+
     // 연구 기반 + 새로 나온 테스트
     const sci = TESTS.filter(isSci);
     const fresh = TESTS.filter((t) => t.isNew && !isSci(t));
     $('#new-sec').innerHTML =
-      (sci.length ? `<h2 class="sec-title">연구 기반 심리검사 <small>${sci.length}개 · 근거 문헌 표시</small></h2><div class="row">${sci.map(cardHTML).join('')}</div>` : '') +
-      (fresh.length ? `<h2 class="sec-title">새로 나온 테스트 <small>NEW</small></h2><div class="row">${fresh.map(cardHTML).join('')}</div>` : '');
+      (sci.length ? `<h2 class="sec-title">연구 기반 심리검사 <small>${sci.length}개 · 근거 문헌 표시</small></h2>${rowWrap(sci.map(cardHTML).join(''))}` : '') +
+      (fresh.length ? `<h2 class="sec-title">새로 나온 테스트 <small>NEW</small></h2>${rowWrap(fresh.map(cardHTML).join(''))}` : '');
+    initRowArrows($('#new-sec'));
 
     // 카테고리 + 목록
     const CAT_INFO = {
@@ -101,11 +117,12 @@
         list.innerHTML = allCats.map((c2) => {
           const arr = TESTS.filter((t) => t.cat === c2);
           if (!arr.length) return '';
-          return `<h2 class="sec-title">${esc(c2)} 테스트 <small><a href="?cat=${encodeURIComponent(c2)}" class="go-cat" data-c="${esc(c2)}">${arr.length}개 전체보기</a></small></h2><div class="row">${arr.map(cardHTML).join('')}</div>`;
+          return `<h2 class="sec-title">${esc(c2)} 테스트 <small><a href="?cat=${encodeURIComponent(c2)}" class="go-cat" data-c="${esc(c2)}">${arr.length}개 전체보기</a></small></h2>${rowWrap(arr.map(cardHTML).join(''))}`;
         }).join('');
         list.querySelectorAll('.go-cat').forEach((a) => {
           a.onclick = (e) => { e.preventDefault(); draw(a.dataset.c, true); document.querySelector(`#cats [data-c="${a.dataset.c}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); };
         });
+        initRowArrows(list);
       } else {
         newSec.hidden = true;
         const arr = TESTS.filter((t) => t.cat === c);
@@ -137,24 +154,11 @@
       setTimeout(updateArrows, 100);
     }
 
-    // 카테고리 prev/next 화살표
-    const catPrevBtn = $('#cat-prev-btn'), catNextBtn = $('#cat-next-btn');
-    const switchCat = (dir) => {
-      const idx = CATEGORIES.indexOf(currentCat);
-      const next = CATEGORIES[(idx + dir + CATEGORIES.length) % CATEGORIES.length];
-      draw(next, true);
-      document.querySelector(`#cats [data-c="${next}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-    };
-    catPrevBtn?.addEventListener('click', () => switchCat(-1));
-    catNextBtn?.addEventListener('click', () => switchCat(1));
-
     const initCat = new URLSearchParams(location.search).get('cat');
     draw(initCat || '전체', !!initCat);
 
-    // 드래그 스와이프
+    // 히어로 드래그
     dragScroll(hero);
-    new MutationObserver(() => document.querySelectorAll('.row').forEach(dragScroll)).observe(list, { childList: true });
-    new MutationObserver(() => document.querySelectorAll('.row').forEach(dragScroll)).observe(newSec, { childList: true });
 
     document.querySelectorAll('[data-ad]').forEach((el) => renderAd(el, el.dataset.ad));
   }
