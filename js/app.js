@@ -136,6 +136,11 @@
     const initCat = new URLSearchParams(location.search).get('cat');
     draw(initCat || '전체', !!initCat);
 
+    // 드래그 스와이프
+    dragScroll(hero);
+    new MutationObserver(() => document.querySelectorAll('.row').forEach(dragScroll)).observe(list, { childList: true });
+    new MutationObserver(() => document.querySelectorAll('.row').forEach(dragScroll)).observe(newSec, { childList: true });
+
     document.querySelectorAll('[data-ad]').forEach((el) => renderAd(el, el.dataset.ad));
   }
 
@@ -607,6 +612,13 @@
     updateLangUI(code);
     try { localStorage.setItem('lang', code); } catch (e) {}
   };
+
+  function dragScroll(el) {
+    let down = false, sx = 0, sl = 0;
+    el.addEventListener('mousedown', (e) => { down = true; sx = e.pageX; sl = el.scrollLeft; el.style.cursor = 'grabbing'; e.preventDefault(); });
+    document.addEventListener('mouseup', () => { if (down) { down = false; el.style.cursor = ''; } });
+    el.addEventListener('mousemove', (e) => { if (!down) return; el.scrollLeft = sl - (e.pageX - sx); });
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
     if (document.body.dataset.page === 'home') initHome();
