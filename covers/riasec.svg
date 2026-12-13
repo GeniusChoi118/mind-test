@@ -66,7 +66,7 @@
     <!-- diagonal teeth -->
     <rect x="6" y="-17" width="8" height="10" rx="3" fill="#fff" transform="rotate(45 6 -17)"/>
     <rect x="-14" y="7" width="8" height="10" rx="3" fill="#fff" transform="rotate(45 -14 7)"/>
-    <rect x="6"  cy="7" x="6" y="7"  width="8" height="10" rx="3" fill="#fff" transform="rotate(-45 6 7)"/>
+    <rect x="6" y="7" width="8" height="10" rx="3" fill="#fff" transform="rotate(-45 6 7)"/>
     <rect x="-14" y="-17" width="8" height="10" rx="3" fill="#fff" transform="rotate(-45 -14 -17)"/>
   </g>
 
