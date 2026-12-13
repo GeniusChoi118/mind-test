@@ -13,7 +13,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #111114; --surface: #1b1b20; --surface2: #24242a; --ink: #f2f1ee; --muted: #9d9da8;
-  --line: #2b2b31; --brand: #ff7452; --mix: #1b1b20; --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --line: #2b2b31; --brand: #ff7452; --mix: #2e2e38; --shadow: 0 10px 30px rgba(0,0,0,.35);
   --header: rgba(17,17,20,.85);
   color-scheme: dark;
 }
@@ -237,7 +237,7 @@ a.chip:hover { color: var(--ink); }
 .doc p, .doc li { font-size: 15px; color: var(--ink); opacity: .85; }
 .doc ul { padding-left: 20px; display: grid; gap: 6px; }
 .doc a { color: var(--brand); text-decoration: underline; }
-:root[data-theme="dark"] .thumb-svg, :root[data-theme="dark"] .r-hero .mascot { filter: brightness(1.08) saturate(0.9); }
+:root[data-theme="dark"] .thumb-svg, :root[data-theme="dark"] .r-hero .mascot { filter: brightness(1.15); }
 :root[data-theme="dark"] .card .pic img { filter: brightness(0.95); }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
