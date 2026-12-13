@@ -11,7 +11,7 @@
     return '#' + ((1 << 24) + (Math.round((t - r) * p + r) << 16) + (Math.round((t - g) * p + g) << 8) + Math.round((t - b) * p + b)).toString(16).slice(1);
   }
   function svg(viewBox, bg, inner) {
-    return `<svg class="r-char" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" rx="100" fill="${bg}"/>${inner}</svg>`;
+    return `<svg class="r-char" viewBox="${viewBox}" width="200" height="200" overflow="hidden" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="100" r="100" fill="#fff"/><circle cx="100" cy="100" r="100" fill="${bg}" opacity="0.25"/>${inner}</svg>`;
   }
 
   // ── 고양이: 앉은 고양이 전신 ──────────────────────────
