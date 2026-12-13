@@ -1,25 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fff7ed"/>
-      <stop offset="100%" stop-color="#fef3c7"/>
-    </linearGradient>
-  </defs>
-  <rect width="300" height="400" fill="url(#bg)"/>
-  <circle cx="260" cy="55" r="55" fill="#fed7aa" opacity="0.4"/>
-  <circle cx="40" cy="345" r="50" fill="#bbf7d0" opacity="0.4"/>
-  <circle cx="258" cy="338" r="40" fill="#c7d2fe" opacity="0.4"/>
-  <circle cx="42" cy="78" r="35" fill="#fde68a" opacity="0.3"/>
-
-  <!-- Paintbrush top-left -->
+  <rect width="300" height="400" fill="#fff7ed"/>
+  <circle cx="260" cy="55" r="55" fill="#fed7aa" opacity="0.5"/>
+  <circle cx="40" cy="345" r="50" fill="#bbf7d0" opacity="0.5"/>
+  <circle cx="258" cy="338" r="40" fill="#c7d2fe" opacity="0.5"/>
+  <circle cx="42" cy="78" r="35" fill="#fde68a" opacity="0.4"/>
   <rect x="32" y="60" width="60" height="60" rx="16" fill="#fb923c"/>
   <rect x="58" y="68" width="8" height="30" rx="4" fill="#fff"/>
   <ellipse cx="62" cy="102" rx="8" ry="11" fill="#c2410c"/>
   <ellipse cx="62" cy="108" rx="5" ry="6" fill="#7c2d12"/>
   <circle cx="74" cy="67" r="4" fill="#fef3c7"/>
   <circle cx="50" cy="72" r="3" fill="#fef3c7"/>
-
-  <!-- Book top-right -->
   <rect x="208" y="65" width="60" height="60" rx="16" fill="#818cf8"/>
   <rect x="220" y="77" width="36" height="38" rx="3" fill="#fff"/>
   <rect x="223" y="77" width="4" height="38" rx="2" fill="#c7d2fe"/>
@@ -27,16 +17,12 @@
   <rect x="230" y="94" width="22" height="3" rx="1.5" fill="#c7d2fe"/>
   <rect x="230" y="101" width="22" height="3" rx="1.5" fill="#c7d2fe"/>
   <rect x="230" y="108" width="14" height="3" rx="1.5" fill="#c7d2fe"/>
-
-  <!-- Music mid-left -->
   <rect x="28" y="165" width="60" height="60" rx="16" fill="#34d399"/>
   <rect x="52" y="173" width="8" height="28" rx="4" fill="#fff"/>
   <rect x="52" y="173" width="20" height="6" rx="3" fill="#fff"/>
-  <ellipse cx="56" cy="204" rx="10" ry="7" fill="#fff" transform="rotate(-10 56 204)"/>
+  <ellipse cx="56" cy="204" rx="10" ry="7" fill="#fff"/>
   <rect x="64" y="179" width="7" height="22" rx="3.5" fill="#d1fae5"/>
-  <ellipse cx="67" cy="204" rx="8" ry="6" fill="#d1fae5" transform="rotate(-10 67 204)"/>
-
-  <!-- Gear mid-right -->
+  <ellipse cx="67" cy="204" rx="8" ry="6" fill="#d1fae5"/>
   <rect x="212" y="170" width="60" height="60" rx="16" fill="#38bdf8"/>
   <circle cx="242" cy="200" r="13" fill="#fff"/>
   <circle cx="242" cy="200" r="7" fill="#38bdf8"/>
@@ -44,36 +30,24 @@
   <rect x="238" y="208" width="8" height="10" rx="3" fill="#fff"/>
   <rect x="224" y="196" width="10" height="8" rx="3" fill="#fff"/>
   <rect x="250" y="196" width="10" height="8" rx="3" fill="#fff"/>
-
-  <!-- Plant lower-left -->
   <rect x="48" y="270" width="60" height="60" rx="16" fill="#a3e635"/>
-  <line x1="78" y1="320" x2="78" y2="295" stroke="#365314" stroke-width="4" stroke-linecap="round"/>
-  <path d="M78 305 Q60 295 62 280 Q72 288 78 305Z" fill="#4ade80"/>
-  <path d="M78 305 Q96 295 94 280 Q84 288 78 305Z" fill="#86efac"/>
+  <rect x="75" y="295" width="6" height="26" rx="3" fill="#365314"/>
   <circle cx="78" cy="286" r="6" fill="#fde047"/>
   <circle cx="70" cy="280" r="5" fill="#86efac"/>
   <circle cx="86" cy="280" r="5" fill="#86efac"/>
   <circle cx="78" cy="275" r="5" fill="#4ade80"/>
-
-  <!-- People lower-right -->
   <rect x="192" y="273" width="60" height="60" rx="16" fill="#f472b6"/>
   <circle cx="212" cy="288" r="8" fill="#fff"/>
-  <path d="M202 320 Q208 310 212 308 Q216 310 222 320Z" fill="#fff"/>
+  <rect x="204" y="303" width="16" height="18" rx="8" fill="#fff"/>
   <circle cx="232" cy="288" r="8" fill="#fce7f3"/>
-  <path d="M222 320 Q228 310 232 308 Q236 310 242 320Z" fill="#fce7f3"/>
-  <path d="M222 296 C216 300 216 294 222 290 C228 294 228 300 222 296Z" fill="#be185d"/>
-
-  <!-- Center compass -->
+  <rect x="224" y="303" width="16" height="18" rx="8" fill="#fce7f3"/>
   <circle cx="150" cy="210" r="42" fill="#fff" opacity="0.75"/>
   <circle cx="150" cy="210" r="34" fill="none" stroke="#f97316" stroke-width="4"/>
-  <polygon points="150,186 145,200 150,196 155,200" fill="#f97316"/>
-  <polygon points="150,234 145,220 150,224 155,220" fill="#94a3b8"/>
-  <polygon points="126,210 140,205 136,210 140,215" fill="#94a3b8"/>
-  <polygon points="174,210 160,205 164,210 160,215" fill="#f97316"/>
-  <circle cx="150" cy="210" r="5" fill="#fff" stroke="#f97316" stroke-width="2.5"/>
-
-  <!-- Bottom bar (no text) -->
+  <rect x="147" y="184" width="6" height="16" rx="3" fill="#f97316"/>
+  <rect x="147" y="210" width="6" height="16" rx="3" fill="#94a3b8"/>
+  <rect x="124" y="207" width="16" height="6" rx="3" fill="#94a3b8"/>
+  <rect x="160" y="207" width="16" height="6" rx="3" fill="#f97316"/>
+  <circle cx="150" cy="210" r="5" fill="#fff"/>
+  <circle cx="150" cy="210" r="5" fill="none" stroke="#f97316" stroke-width="2.5"/>
   <rect x="0" y="356" width="300" height="44" fill="#f97316"/>
-  <rect x="90" y="368" width="120" height="4" rx="2" fill="#fff" opacity="0.9"/>
-  <rect x="110" y="380" width="80" height="3" rx="1.5" fill="#fff" opacity="0.6"/>
 </svg>
