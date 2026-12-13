@@ -3,6 +3,19 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const qs = (t) => t.items || t.questions;
+
+  const PROP_EMOJI = { heart:'❤️', star:'⭐', sparkle:'✨', note:'🎵', crown:'👑', glasses:'🕶️', bulb:'💡', leaf:'🍀', plane:'✈️', cloud:'☁️', moon:'🌙', flame:'🔥', bowl:'🍜', flag:'🏁', drop:'💧' };
+  const EARS_EMOJI = { cat:'🐱', dog:'🐶', fox:'🦊', bear:'🐻' };
+  function pickEmoji(R) {
+    const em = (R.title || '').match(/\p{Emoji_Presentation}|\p{Extended_Pictographic}/gu);
+    if (em && em.length) return em[0];
+    if (R.look?.prop && PROP_EMOJI[R.look.prop]) return PROP_EMOJI[R.look.prop];
+    if (R.look?.ears && EARS_EMOJI[R.look.ears]) return EARS_EMOJI[R.look.ears];
+    return '✨';
+  }
+  function resultEmojiHTML(R) {
+    return `<div class="r-emoji">${pickEmoji(R)}</div>`;
+  }
   const isL = (t) => t.kind === 'likert';
   const isC = (t) => t.kind === 'choice';
   const isSci = (t) => !!t.source;
@@ -377,7 +390,7 @@
       <section class="r-hero">
         ${fromLink ? '<span class="shared-note">친구가 공유한 결과예요</span>' : ''}
         <p class="r-test">${esc(test.title)}</p>
-        ${mascotSVG(R.color, R.look)}
+        ${resultEmojiHTML(R)}
         <p class="r-you">${fromLink ? '이 친구는' : '당신은'}</p>
         <h1>${esc(R.title)}</h1>
         <p class="r-sub">${esc(resolvedSub)}</p>
