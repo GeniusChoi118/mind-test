@@ -39,7 +39,7 @@
     hero.innerHTML = feat.map((t) => `
       <a class="slide" href="/${t.id}/" style="--tc:${t.color}">
         ${WIDE_IMG[t.id]
-          ? `<img class="thumb-svg wide-img" src="/covers/${t.id}-wide.jpg?v=2" alt="" aria-hidden="true" style="object-fit:cover;object-position:right center;">`
+          ? `<img class="thumb-svg wide-img" src="/covers/${t.id}.jpg?v=3" alt="" aria-hidden="true" style="object-fit:cover;object-position:bottom center;">`
           : window.mangaWide && window.MANGA && MANGA[t.id] ? mangaWide(t) : thumbSVG(t)}
         <div class="txt">
           <span class="chip">${isSci(t) ? '연구 기반 · ' : ''}${esc(t.cat)}</span>
