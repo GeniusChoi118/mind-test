@@ -557,8 +557,39 @@
   }
 
   // ── 언어 전환 (Google Translate) ──────────────────
+  const LANG_LABELS = { ko: 'KO', en: 'EN', ja: 'JA', 'zh-CN': 'ZH', es: 'ES', fr: 'FR', vi: 'VI', th: 'TH' };
+
+  function updateLangUI(code) {
+    const cur = document.getElementById('lang-cur');
+    if (cur) cur.textContent = LANG_LABELS[code] || code.slice(0, 2).toUpperCase();
+    document.querySelectorAll('.lang-opt').forEach((b) => b.classList.toggle('active', b.dataset.lang === code));
+  }
+
+  window.toggleLangMenu = function () {
+    const menu = document.getElementById('lang-menu');
+    const trigger = document.getElementById('lang-trigger');
+    if (!menu) return;
+    const open = !menu.hidden;
+    menu.hidden = open;
+    trigger.setAttribute('aria-expanded', String(!open));
+  };
+
+  document.addEventListener('click', (e) => {
+    const sw = document.getElementById('lang-sw');
+    if (sw && !sw.contains(e.target)) {
+      const menu = document.getElementById('lang-menu');
+      if (menu && !menu.hidden) {
+        menu.hidden = true;
+        document.getElementById('lang-trigger')?.setAttribute('aria-expanded', 'false');
+      }
+    }
+  });
+
   window.setLang = function (code) {
-    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === code));
+    // 메뉴 닫기
+    const menu = document.getElementById('lang-menu');
+    if (menu) { menu.hidden = true; document.getElementById('lang-trigger')?.setAttribute('aria-expanded', 'false'); }
+
     if (code === 'ko') {
       ['', '.' + location.hostname].forEach((d) => {
         document.cookie = `googtrans=; path=/; domain=${d}; expires=Thu, 01 Jan 1970 00:00:00 UTC`;
@@ -572,6 +603,7 @@
       else setTimeout(apply, 250);
     };
     apply();
+    updateLangUI(code);
     try { localStorage.setItem('lang', code); } catch (e) {}
   };
 
@@ -579,9 +611,9 @@
     if (document.body.dataset.page === 'home') initHome();
     if (document.body.dataset.page === 'test') initTest();
 
-    // 현재 번역 언어를 버튼에 반영
+    // 현재 번역 언어 UI 반영
     const m = document.cookie.match(/googtrans=\/ko\/([^;]+)/);
     const cur = m ? m[1].trim() : 'ko';
-    document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === cur));
+    updateLangUI(cur);
   });
 })();
