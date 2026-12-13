@@ -2,140 +2,177 @@
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0d0828"/>
-      <stop offset="55%" stop-color="#2d1050"/>
-      <stop offset="100%" stop-color="#6b2060"/>
+      <stop offset="50%" stop-color="#2d1050"/>
+      <stop offset="100%" stop-color="#5c1a50"/>
     </linearGradient>
     <radialGradient id="mglow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fffde7" stop-opacity="0.3"/>
+      <stop offset="0%" stop-color="#fffde7" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#fffde7" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="moon" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fffef0"/>
-      <stop offset="100%" stop-color="#fff3c0"/>
+    <radialGradient id="moon" cx="40%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#fffef5"/>
+      <stop offset="100%" stop-color="#fff3b0"/>
     </radialGradient>
   </defs>
 
-  <!-- Background -->
   <rect width="300" height="400" fill="url(#bg)"/>
 
-  <!-- Moon glow halo -->
-  <circle cx="230" cy="75" r="60" fill="url(#mglow)"/>
+  <!-- Moon glow -->
+  <circle cx="230" cy="72" r="62" fill="url(#mglow)"/>
   <!-- Moon -->
-  <circle cx="230" cy="75" r="34" fill="url(#moon)"/>
-  <!-- Moon crater shadow -->
-  <circle cx="220" cy="68" r="8" fill="#f5e88a" opacity="0.4"/>
-  <circle cx="238" cy="82" r="5" fill="#f5e88a" opacity="0.3"/>
+  <circle cx="230" cy="72" r="35" fill="url(#moon)"/>
+  <circle cx="230" cy="72" r="35" fill="none" stroke="#f5e070" stroke-width="1.5" opacity="0.4"/>
+  <!-- Moon shadow face -->
+  <circle cx="220" cy="65" r="9"  fill="#f0d84a" opacity="0.3"/>
+  <circle cx="238" cy="80" r="6"  fill="#f0d84a" opacity="0.2"/>
 
   <!-- Stars -->
-  <circle cx="30" cy="40" r="1.5" fill="#fffde7" opacity="0.9"/>
-  <circle cx="60" cy="25" r="1" fill="#fffde7" opacity="0.7"/>
-  <circle cx="100" cy="38" r="1.5" fill="#fffde7" opacity="0.8"/>
-  <circle cx="140" cy="18" r="1" fill="#fffde7" opacity="0.6"/>
-  <circle cx="170" cy="45" r="1.2" fill="#fffde7" opacity="0.7"/>
-  <circle cx="50" cy="80" r="1" fill="#fffde7" opacity="0.5"/>
-  <circle cx="80" cy="110" r="1.5" fill="#fffde7" opacity="0.6"/>
-  <circle cx="20" cy="130" r="1" fill="#fffde7" opacity="0.5"/>
-  <circle cx="270" cy="40" r="1.2" fill="#fffde7" opacity="0.6"/>
-  <circle cx="190" cy="30" r="1" fill="#fffde7" opacity="0.5"/>
+  <circle cx="30"  cy="38"  r="1.8" fill="#fffde7" opacity="0.9"/>
+  <circle cx="58"  cy="22"  r="1.2" fill="#fffde7" opacity="0.7"/>
+  <circle cx="98"  cy="35"  r="1.6" fill="#fffde7" opacity="0.8"/>
+  <circle cx="142" cy="16"  r="1"   fill="#fffde7" opacity="0.6"/>
+  <circle cx="168" cy="42"  r="1.3" fill="#fffde7" opacity="0.7"/>
+  <circle cx="52"  cy="78"  r="1"   fill="#fffde7" opacity="0.5"/>
+  <circle cx="80"  cy="108" r="1.4" fill="#fffde7" opacity="0.6"/>
+  <circle cx="20"  cy="130" r="1"   fill="#fffde7" opacity="0.5"/>
+  <circle cx="270" cy="38"  r="1.2" fill="#fffde7" opacity="0.6"/>
+  <circle cx="185" cy="28"  r="1"   fill="#fffde7" opacity="0.5"/>
+  <circle cx="260" cy="110" r="1.3" fill="#fffde7" opacity="0.5"/>
+  <!-- Star twinkle -->
+  <path d="M44 55 L45.2 51 L46.4 55 L50.4 56.2 L46.4 57.4 L45.2 61.4 L44 57.4 L40 56.2Z" fill="#fffde7" opacity="0.7"/>
 
-  <!-- Plum branch (매화) -->
-  <line x1="10" y1="400" x2="65" y2="230" stroke="#3d1a30" stroke-width="9" stroke-linecap="round"/>
-  <line x1="65" y1="230" x2="105" y2="155" stroke="#3d1a30" stroke-width="6" stroke-linecap="round"/>
-  <line x1="65" y1="230" x2="30" y2="185" stroke="#3d1a30" stroke-width="4" stroke-linecap="round"/>
-  <line x1="105" y1="155" x2="130" y2="95" stroke="#3d1a30" stroke-width="4.5" stroke-linecap="round"/>
-  <line x1="105" y1="155" x2="155" y2="165" stroke="#3d1a30" stroke-width="3" stroke-linecap="round"/>
-  <line x1="130" y1="95" x2="110" y2="60" stroke="#3d1a30" stroke-width="3" stroke-linecap="round"/>
-  <line x1="130" y1="95" x2="162" y2="80" stroke="#3d1a30" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Plum branch -->
+  <line x1="8"   y1="400" x2="62"  y2="225" stroke="#3d1a30" stroke-width="10" stroke-linecap="round"/>
+  <line x1="62"  y1="225" x2="100" y2="150" stroke="#3d1a30" stroke-width="6.5" stroke-linecap="round"/>
+  <line x1="62"  y1="225" x2="28"  y2="182" stroke="#3d1a30" stroke-width="4.5" stroke-linecap="round"/>
+  <line x1="100" y1="150" x2="128" y2="92"  stroke="#3d1a30" stroke-width="5"   stroke-linecap="round"/>
+  <line x1="100" y1="150" x2="152" y2="162" stroke="#3d1a30" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="128" y1="92"  x2="108" y2="58"  stroke="#3d1a30" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="128" y1="92"  x2="162" y2="76"  stroke="#3d1a30" stroke-width="3"   stroke-linecap="round"/>
 
-  <!-- Blossoms helper: 5-petal flower macro -->
-  <!-- Flower at (112, 60) -->
-  <circle cx="102" cy="55" r="9" fill="#ffb3c8"/>
-  <circle cx="122" cy="55" r="9" fill="#ff8fab"/>
-  <circle cx="96" cy="68" r="9" fill="#ffb3c8"/>
-  <circle cx="128" cy="68" r="9" fill="#ff8fab"/>
-  <circle cx="112" cy="72" r="9" fill="#ffb3c8"/>
-  <circle cx="112" cy="62" r="10" fill="#ffc8d8" opacity="0.6"/>
-  <circle cx="112" cy="62" r="4" fill="#ffe082"/>
+  <!-- Blossoms (5-petal each) -->
+  <!-- Flower at (108,56) -->
+  <g transform="translate(108 56)">
+    <circle cx="-10" cy="-10" r="10" fill="#ffb3c8"/><circle cx="10" cy="-10" r="10" fill="#ff8fab"/>
+    <circle cx="-13" cy="4"   r="10" fill="#ffb3c8"/><circle cx="13"  cy="4"  r="10" fill="#ff8fab"/>
+    <circle cx="0"   cy="12"  r="10" fill="#ffccd8"/>
+    <circle cx="0"   cy="0"   r="5"  fill="#ffe082"/>
+    <circle cx="0"   cy="0"   r="5"  fill="none" stroke="#f5b800" stroke-width="1"/>
+  </g>
+  <!-- Flower at (162,76) -->
+  <g transform="translate(162 76)">
+    <circle cx="-9" cy="-9" r="9" fill="#ffb3c8"/><circle cx="9" cy="-9" r="9" fill="#ff8fab"/>
+    <circle cx="-12" cy="4" r="9" fill="#ffb3c8"/><circle cx="12" cy="4" r="9" fill="#ff8fab"/>
+    <circle cx="0"  cy="11" r="9" fill="#ffccd8"/>
+    <circle cx="0"  cy="0"  r="4.5" fill="#ffe082"/>
+  </g>
+  <!-- Flower at (28,182) -->
+  <g transform="translate(28 182)">
+    <circle cx="-8" cy="-8" r="8" fill="#ffb3c8"/><circle cx="8" cy="-8" r="8" fill="#ff8fab"/>
+    <circle cx="-10" cy="4" r="8" fill="#ffb3c8"/><circle cx="10" cy="4" r="8" fill="#ff8fab"/>
+    <circle cx="0"   cy="10" r="8" fill="#ffccd8"/>
+    <circle cx="0"   cy="0"  r="4" fill="#ffe082"/>
+  </g>
+  <!-- Flower at (152,162) -->
+  <g transform="translate(152 162)">
+    <circle cx="-7" cy="-7" r="7" fill="#ffccd8"/><circle cx="7" cy="-7" r="7" fill="#ff8fab"/>
+    <circle cx="-9" cy="4"  r="7" fill="#ffb3c8"/><circle cx="9" cy="4"  r="7" fill="#ffccd8"/>
+    <circle cx="0"  cy="9"  r="7" fill="#ffb3c8"/>
+    <circle cx="0"  cy="0"  r="3.5" fill="#ffe082"/>
+  </g>
 
-  <!-- Flower at (162, 80) -->
-  <circle cx="153" cy="75" r="8" fill="#ffb3c8"/>
-  <circle cx="171" cy="75" r="8" fill="#ff8fab"/>
-  <circle cx="148" cy="87" r="8" fill="#ffb3c8"/>
-  <circle cx="176" cy="87" r="8" fill="#ff8fab"/>
-  <circle cx="162" cy="90" r="8" fill="#ffb3c8"/>
-  <circle cx="162" cy="82" r="4" fill="#ffe082"/>
+  <!-- Petals floating -->
+  <ellipse cx="183" cy="102" rx="4.5" ry="7" fill="#ffb3c8" opacity="0.65" transform="rotate(28 183 102)"/>
+  <ellipse cx="208" cy="145" rx="3.5" ry="6" fill="#ff8fab" opacity="0.5"  transform="rotate(-18 208 145)"/>
+  <ellipse cx="258" cy="128" rx="3"   ry="5" fill="#ffccd8" opacity="0.45" transform="rotate(50 258 128)"/>
+  <ellipse cx="174" cy="195" rx="3.5" ry="5.5" fill="#ffb3c8" opacity="0.4" transform="rotate(-28 174 195)"/>
 
-  <!-- Flower at (30, 185) -->
-  <circle cx="22" cy="180" r="7" fill="#ffb3c8"/>
-  <circle cx="38" cy="180" r="7" fill="#ff8fab"/>
-  <circle cx="17" cy="191" r="7" fill="#ffb3c8"/>
-  <circle cx="43" cy="191" r="7" fill="#ff8fab"/>
-  <circle cx="30" cy="194" r="7" fill="#ffb3c8"/>
-  <circle cx="30" cy="186" r="3.5" fill="#ffe082"/>
+  <!-- Roof silhouette -->
+  <path d="M0 310 Q75 272 150 292 Q225 272 300 310 L300 400 L0 400Z" fill="#180a28"/>
+  <path d="M0 310 Q75 277 150 296 Q225 277 300 310" fill="none" stroke="#2a1040" stroke-width="3.5"/>
+  <path d="M0 310 C5 303 15 298 0 294 C-5 302 -2 308 0 310Z" fill="#2a1040"/>
+  <path d="M300 310 C295 303 285 298 300 294 C305 302 302 308 300 310Z" fill="#2a1040"/>
 
-  <!-- Flower at (155, 165) -->
-  <circle cx="147" cy="160" r="6" fill="#ffc8d8"/>
-  <circle cx="163" cy="160" r="6" fill="#ff8fab"/>
-  <circle cx="143" cy="170" r="6" fill="#ffb3c8"/>
-  <circle cx="167" cy="170" r="6" fill="#ffc8d8"/>
-  <circle cx="155" cy="173" r="6" fill="#ffb3c8"/>
-  <circle cx="155" cy="165" r="3" fill="#ffe082"/>
-
-  <!-- Falling petals -->
-  <ellipse cx="185" cy="105" rx="4" ry="6" fill="#ffb3c8" opacity="0.65" transform="rotate(25 185 105)"/>
-  <ellipse cx="210" cy="150" rx="3" ry="5" fill="#ff8fab" opacity="0.5" transform="rotate(-15 210 150)"/>
-  <ellipse cx="260" cy="130" rx="3" ry="5" fill="#ffc8d8" opacity="0.45" transform="rotate(50 260 130)"/>
-  <ellipse cx="175" cy="200" rx="3" ry="4.5" fill="#ffb3c8" opacity="0.4" transform="rotate(-30 175 200)"/>
-
-  <!-- Roof silhouette (기와지붕) -->
-  <path d="M0 310 Q75 275 150 295 Q225 275 300 310 L300 400 L0 400Z" fill="#180a28"/>
-  <path d="M0 310 Q75 280 150 298 Q225 280 300 310" fill="none" stroke="#2a1040" stroke-width="3"/>
-  <!-- Roof edge upturn -->
-  <path d="M0 310 Q-5 300 10 295" fill="none" stroke="#2a1040" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M300 310 Q305 300 290 295" fill="none" stroke="#2a1040" stroke-width="2.5" stroke-linecap="round"/>
-
-  <!-- Woman figure (한복 여인) -->
-  <!-- Hair (쪽머리) -->
-  <ellipse cx="192" cy="202" rx="22" ry="20" fill="#120808"/>
-  <!-- Head -->
-  <circle cx="192" cy="208" r="21" fill="#f5d5a8"/>
-  <!-- Hair top -->
-  <ellipse cx="192" cy="192" rx="17" ry="8" fill="#120808"/>
-  <!-- Hairpin (비녀) -->
-  <ellipse cx="210" cy="193" rx="6" ry="5" fill="#b8762e"/>
-  <circle cx="215" cy="190" r="3" fill="#e8a040"/>
-  <!-- Face blush -->
-  <ellipse cx="183" cy="212" rx="6" ry="4" fill="#f0a890" opacity="0.5"/>
-  <ellipse cx="201" cy="212" rx="6" ry="4" fill="#f0a890" opacity="0.5"/>
-  <!-- Eyes -->
-  <ellipse cx="185" cy="208" rx="3" ry="2.5" fill="#2a1010"/>
-  <ellipse cx="199" cy="208" rx="3" ry="2.5" fill="#2a1010"/>
-  <!-- Mouth -->
-  <path d="M189 216 Q192 219 195 216" fill="none" stroke="#c07060" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- ===== CHIBI KOREAN WOMAN ===== -->
+  <!-- Skirt (치마) — wide, behind body -->
+  <path d="M148 272 Q166 265 184 268 Q202 265 220 272 L232 358 Q206 372 184 375 Q162 372 136 358Z" fill="#7c22a8"/>
+  <!-- Skirt shading lines -->
+  <line x1="184" y1="268" x2="192" y2="374" stroke="#6218a0" stroke-width="1.5" opacity="0.4"/>
+  <line x1="184" y1="268" x2="174" y2="373" stroke="#6218a0" stroke-width="1"   opacity="0.3"/>
+  <line x1="184" y1="268" x2="210" y2="368" stroke="#6218a0" stroke-width="1"   opacity="0.25"/>
 
   <!-- Jeogori (저고리) -->
-  <path d="M170 228 Q180 224 192 226 Q204 224 214 228 L218 262 Q204 257 192 259 Q180 257 166 262Z" fill="#e8a0c0"/>
-  <!-- White collar (동정) -->
-  <path d="M178 228 L192 244 L206 228" fill="none" stroke="#f8f0f0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 240 Q168 234 184 236 Q200 234 214 240 L218 272 Q202 267 184 269 Q166 267 150 272Z" fill="#e879a0"/>
+  <!-- Collar -->
+  <path d="M170 240 L184 256 L198 240" fill="none" stroke="#f8f0f0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- Ribbon (고름) -->
-  <path d="M192 244 Q180 254 170 260" fill="none" stroke="#f9b8d0" stroke-width="4" stroke-linecap="round"/>
-  <path d="M192 244 Q194 256 190 266" fill="none" stroke="#f9b8d0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M184 256 Q172 268 162 273" fill="none" stroke="#f9c0d8" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M184 256 Q186 269 182 279" fill="none" stroke="#f9c0d8" stroke-width="4.5" stroke-linecap="round"/>
 
-  <!-- Left sleeve -->
-  <path d="M170 234 Q155 244 148 260 Q153 266 162 260 Q170 252 173 242Z" fill="#e8a0c0"/>
-  <ellipse cx="145" cy="263" rx="9" ry="7" fill="#f5d5a8"/>
-  <!-- Right sleeve -->
-  <path d="M214 234 Q229 244 236 260 Q231 266 222 260 Q214 252 211 242Z" fill="#e8a0c0"/>
-  <ellipse cx="239" cy="263" rx="9" ry="7" fill="#f5d5a8"/>
+  <!-- Sleeves -->
+  <path d="M154 246 Q136 258 130 274 Q136 282 146 276 Q156 264 160 252Z" fill="#e879a0"/>
+  <ellipse cx="127" cy="277" rx="11" ry="8" fill="#fde68a"/>
+  <!-- Fan in hand -->
+  <path d="M120 268 Q104 248 118 238 Q128 244 128 262 Q128 268 120 268Z" fill="#f8e090" stroke="#c8a050" stroke-width="1.5"/>
+  <line x1="120" y1="268" x2="118" y2="238" stroke="#c8a050" stroke-width="1" opacity="0.6"/>
+  <line x1="120" y1="268" x2="108" y2="244" stroke="#c8a050" stroke-width="1" opacity="0.6"/>
 
-  <!-- Skirt (치마) — wide A-line -->
-  <path d="M166 258 Q178 253 192 256 Q206 253 218 258 L234 360 Q210 375 192 378 Q174 375 150 360Z" fill="#8830a8"/>
-  <!-- Skirt shading -->
-  <path d="M192 256 L200 375" stroke="#6a2088" stroke-width="1.5" opacity="0.4"/>
-  <path d="M192 256 L180 374" stroke="#6a2088" stroke-width="1" opacity="0.3"/>
+  <path d="M214 246 Q232 258 238 274 Q232 282 222 276 Q212 264 208 252Z" fill="#e879a0"/>
+  <ellipse cx="241" cy="277" rx="11" ry="8" fill="#fde68a"/>
 
-  <!-- Fan (부채) in right hand -->
-  <path d="M236 255 Q255 235 268 248 Q262 264 245 268 Q238 265 236 255Z" fill="#f8e090" stroke="#c8a050" stroke-width="1.5"/>
-  <line x1="236" y1="255" x2="248" y2="270" stroke="#c8a050" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="252" y1="237" x2="248" y2="270" stroke="#c8a050" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+  <!-- CHIBI HEAD (big!) -->
+  <circle cx="184" cy="196" r="52" fill="#fde68a"/>
+  <circle cx="184" cy="196" r="52" fill="none" stroke="#c8900a" stroke-width="2.5"/>
+
+  <!-- Hair (쪽머리) — elegant updo -->
+  <path d="M134 190 Q136 148 184 142 Q232 148 234 190 Q220 158 184 154 Q148 158 134 190Z" fill="#120808"/>
+  <path d="M134 190 Q126 202 128 220 Q132 210 140 206Z" fill="#120808"/>
+  <path d="M234 190 Q242 202 240 220 Q236 210 228 206Z" fill="#120808"/>
+  <!-- Top bun -->
+  <ellipse cx="184" cy="148" rx="20" ry="10" fill="#120808"/>
+  <!-- Hairpin (비녀) decoration -->
+  <ellipse cx="204" cy="142" rx="8"  ry="6"  fill="#c8793a"/>
+  <ellipse cx="210" cy="138" rx="4.5" ry="4.5" fill="#e8a040"/>
+  <circle  cx="210" cy="138" r="2"  fill="#fff8e0"/>
+  <!-- Secondary hairpin -->
+  <line x1="192" y1="138" x2="206" y2="148" stroke="#c8793a" stroke-width="2.5"/>
+  <circle cx="192" cy="138" r="3" fill="#e8a040"/>
+
+  <!-- Manga eyes (elegant, slightly almond shaped) -->
+  <!-- Left eye -->
+  <ellipse cx="168" cy="198" rx="14" ry="13" fill="#fff"/>
+  <ellipse cx="168" cy="198" rx="14" ry="13" fill="none" stroke="#120808" stroke-width="2.5"/>
+  <ellipse cx="168" cy="200" rx="10" ry="10" fill="#8b4513"/>
+  <ellipse cx="168" cy="202" rx="6.5" ry="7" fill="#1a0a0a"/>
+  <ellipse cx="163" cy="196" rx="4"   ry="4.5" fill="#fff"/>
+  <circle  cx="172" cy="199" r="1.8"  fill="#fff"/>
+  <!-- Lash line -->
+  <path d="M154 190 Q162 184 182 188" fill="none" stroke="#120808" stroke-width="3" stroke-linecap="round"/>
+  <line x1="156" y1="190" x2="152" y2="184" stroke="#120808" stroke-width="2" stroke-linecap="round"/>
+  <line x1="162" y1="186" x2="160" y2="180" stroke="#120808" stroke-width="2" stroke-linecap="round"/>
+  <!-- Bottom lash -->
+  <path d="M154 208 Q162 213 182 212" fill="none" stroke="#120808" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Right eye -->
+  <ellipse cx="200" cy="198" rx="14" ry="13" fill="#fff"/>
+  <ellipse cx="200" cy="198" rx="14" ry="13" fill="none" stroke="#120808" stroke-width="2.5"/>
+  <ellipse cx="200" cy="200" rx="10" ry="10" fill="#8b4513"/>
+  <ellipse cx="200" cy="202" rx="6.5" ry="7" fill="#1a0a0a"/>
+  <ellipse cx="195" cy="196" rx="4"   ry="4.5" fill="#fff"/>
+  <circle  cx="204" cy="199" r="1.8"  fill="#fff"/>
+  <path d="M186 188 Q206 184 214 190" fill="none" stroke="#120808" stroke-width="3" stroke-linecap="round"/>
+  <line x1="212" y1="190" x2="216" y2="184" stroke="#120808" stroke-width="2" stroke-linecap="round"/>
+  <line x1="206" y1="186" x2="208" y2="180" stroke="#120808" stroke-width="2" stroke-linecap="round"/>
+  <path d="M186 212 Q206 213 214 208" fill="none" stroke="#120808" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Blush -->
+  <ellipse cx="152" cy="212" rx="12" ry="7" fill="#f0a0a0" opacity="0.5"/>
+  <ellipse cx="216" cy="212" rx="12" ry="7" fill="#f0a0a0" opacity="0.5"/>
+
+  <!-- Nose — tiny elegant -->
+  <path d="M181 220 Q184 224 187 220" fill="none" stroke="#c89060" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Mouth — small rosy -->
+  <path d="M174 230 Q184 238 194 230" fill="none" stroke="#c06060" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="184" cy="233" rx="5" ry="2.5" fill="#f0a0a0" opacity="0.3"/>
 </svg>

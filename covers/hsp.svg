@@ -1,117 +1,150 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0fdfa"/>
-      <stop offset="100%" stop-color="#ecfdf5"/>
+      <stop offset="0%" stop-color="#f0fdf9"/>
+      <stop offset="100%" stop-color="#e0faf2"/>
     </linearGradient>
-    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.3"/>
+    <radialGradient id="aura" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <rect width="300" height="400" fill="url(#bg)"/>
+  <rect width="300" height="400" fill="url(#aura)"/>
 
-  <!-- Background blobs -->
-  <circle cx="30"  cy="60"  r="45" fill="#ccfbf1" opacity="0.5"/>
-  <circle cx="270" cy="80"  r="40" fill="#d1fae5" opacity="0.4"/>
-  <circle cx="260" cy="340" r="55" fill="#a7f3d0" opacity="0.3"/>
-  <circle cx="40"  cy="350" r="40" fill="#ccfbf1" opacity="0.4"/>
+  <!-- Background soft blobs -->
+  <circle cx="30"  cy="60"  r="50" fill="#a7f3d0" opacity="0.3"/>
+  <circle cx="270" cy="80"  r="45" fill="#6ee7b7" opacity="0.25"/>
+  <circle cx="260" cy="340" r="60" fill="#a7f3d0" opacity="0.25"/>
+  <circle cx="40"  cy="350" r="45" fill="#d1fae5" opacity="0.3"/>
 
-  <!-- Concentric aura rings around person -->
-  <circle cx="150" cy="210" r="130" fill="none" stroke="#5eead4" stroke-width="1.5" opacity="0.2"/>
-  <circle cx="150" cy="210" r="108" fill="none" stroke="#34d399" stroke-width="1.8" opacity="0.28"/>
-  <circle cx="150" cy="210" r="88"  fill="none" stroke="#10b981" stroke-width="2"   opacity="0.35"/>
-  <circle cx="150" cy="210" r="70"  fill="none" stroke="#059669" stroke-width="2.2" opacity="0.4"/>
-  <circle cx="150" cy="210" r="54"  fill="none" stroke="#047857" stroke-width="2.5" opacity="0.45"/>
+  <!-- Aura rings (concentric, behind figure) -->
+  <circle cx="150" cy="225" r="135" fill="none" stroke="#5eead4" stroke-width="1.5" opacity="0.18"/>
+  <circle cx="150" cy="225" r="112" fill="none" stroke="#34d399" stroke-width="1.8" opacity="0.25"/>
+  <circle cx="150" cy="225" r="92"  fill="none" stroke="#10b981" stroke-width="2"   opacity="0.32"/>
+  <circle cx="150" cy="225" r="74"  fill="none" stroke="#059669" stroke-width="2.2" opacity="0.38"/>
+  <circle cx="150" cy="225" r="56"  fill="none" stroke="#047857" stroke-width="2.5" opacity="0.44"/>
 
-  <!-- Aura glow -->
-  <circle cx="150" cy="210" r="52" fill="url(#aura)"/>
+  <!-- Ground shadow -->
+  <ellipse cx="150" cy="318" rx="62" ry="14" fill="#6ee7b7" opacity="0.5"/>
 
-  <!-- Ground / mat -->
-  <ellipse cx="150" cy="310" rx="58" ry="12" fill="#a7f3d0" opacity="0.6"/>
+  <!-- Legs / lotus pose -->
+  <path d="M94 302 Q108 272 150 268 Q192 272 206 302 Q180 318 150 320 Q120 318 94 302Z" fill="#5eead4"/>
+  <path d="M94 302 Q88 308 90 316 Q104 320 112 310 Q110 300 102 298Z" fill="#34d399"/>
+  <path d="M206 302 Q212 308 210 316 Q196 320 188 310 Q190 300 198 298Z" fill="#34d399"/>
+  <!-- Feet -->
+  <ellipse cx="96"  cy="314" rx="20" ry="10" fill="#a7f3d0" transform="rotate(-10 96 314)"/>
+  <ellipse cx="204" cy="314" rx="20" ry="10" fill="#a7f3d0" transform="rotate(10 204 314)"/>
 
-  <!-- Person sitting (lotus pose) -->
-  <!-- Legs / base -->
-  <path d="M100 300 Q110 272 150 268 Q190 272 200 300 Q175 316 150 318 Q125 316 100 300Z" fill="#6ee7b7"/>
-  <!-- Right foot -->
-  <ellipse cx="104" cy="301" rx="16" ry="10" fill="#34d399" transform="rotate(-15 104 301)"/>
-  <!-- Left foot -->
-  <ellipse cx="196" cy="301" rx="16" ry="10" fill="#34d399" transform="rotate(15 196 301)"/>
+  <!-- Body (torso) -->
+  <rect x="122" y="232" width="56" height="44" rx="18" fill="#5eead4"/>
+  <!-- Body outline -->
+  <rect x="122" y="232" width="56" height="44" rx="18" fill="none" stroke="#34d399" stroke-width="2"/>
+  <!-- Clothes detail -->
+  <path d="M136 232 L150 248 L164 232" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="150" cy="256" rx="10" ry="6" fill="#34d399"/>
 
-  <!-- Body -->
-  <rect x="128" y="224" width="44" height="52" rx="14" fill="#5eead4"/>
-  <!-- Hands on knees (resting mudra) -->
-  <ellipse cx="118" cy="284" rx="14" ry="10" fill="#fde68a"/>
-  <ellipse cx="182" cy="284" rx="14" ry="10" fill="#fde68a"/>
+  <!-- Hands (mudra pose) -->
+  <!-- Left hand on knee -->
+  <ellipse cx="118" cy="288" rx="16" ry="12" fill="#fde68a"/>
+  <ellipse cx="118" cy="288" rx="16" ry="12" fill="none" stroke="#c8900a" stroke-width="1.5"/>
+  <!-- Right hand on knee -->
+  <ellipse cx="182" cy="288" rx="16" ry="12" fill="#fde68a"/>
+  <ellipse cx="182" cy="288" rx="16" ry="12" fill="none" stroke="#c8900a" stroke-width="1.5"/>
+  <!-- Left arm -->
+  <path d="M128 258 Q114 268 110 282 Q118 290 126 284 Q134 272 136 260Z" fill="#5eead4"/>
+  <!-- Right arm -->
+  <path d="M172 258 Q186 268 190 282 Q182 290 174 284 Q166 272 164 260Z" fill="#5eead4"/>
 
   <!-- Neck -->
-  <rect x="143" y="214" width="14" height="14" rx="7" fill="#fde68a"/>
+  <rect x="143" y="222" width="14" height="14" rx="7" fill="#fde68a"/>
+  <rect x="143" y="222" width="14" height="14" rx="7" fill="none" stroke="#c8900a" stroke-width="1.5"/>
 
-  <!-- Head -->
-  <circle cx="150" cy="200" r="30" fill="#fde68a"/>
+  <!-- ===== CHIBI HEAD ===== -->
+  <circle cx="150" cy="195" r="46" fill="#fde68a"/>
+  <circle cx="150" cy="195" r="46" fill="none" stroke="#c8900a" stroke-width="2.5"/>
 
-  <!-- Hair -->
-  <ellipse cx="150" cy="175" rx="24" ry="11" fill="#292524"/>
-  <rect x="126" y="170" width="48" height="16" rx="8" fill="#292524"/>
-  <!-- Side bangs -->
-  <ellipse cx="130" cy="183" rx="8" ry="10" fill="#292524"/>
-  <ellipse cx="170" cy="183" rx="8" ry="10" fill="#292524"/>
-  <!-- Middle part -->
-  <path d="M148 170 Q150 180 152 170" fill="#1c1917" opacity="0.5"/>
+  <!-- Hair — calm short bob -->
+  <path d="M106 192 Q108 152 150 148 Q192 152 194 192 Q182 162 150 158 Q118 162 106 192Z" fill="#374151"/>
+  <path d="M106 192 Q100 202 102 218 Q106 210 114 206Z" fill="#374151"/>
+  <path d="M194 192 Q200 202 198 218 Q194 210 186 206Z" fill="#374151"/>
+  <!-- Hair curl detail -->
+  <path d="M114 158 Q110 148 118 143 Q122 150 118 160Z" fill="#374151"/>
+  <path d="M186 158 Q190 148 182 143 Q178 150 182 160Z" fill="#374151"/>
 
-  <!-- Eyes (closed, peaceful) -->
-  <path d="M139 198 Q143 203 147 198" fill="none" stroke="#292524" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M153 198 Q157 203 161 198" fill="none" stroke="#292524" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- Lashes -->
-  <line x1="140" y1="198" x2="138" y2="195" stroke="#292524" stroke-width="1.5" stroke-linecap="round"/>
-  <line x1="161" y1="198" x2="163" y2="195" stroke="#292524" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- MANGA EYES (big, calm, pretty) -->
+  <!-- Left eye -->
+  <ellipse cx="134" cy="198" rx="14" ry="16" fill="#fff"/>
+  <ellipse cx="134" cy="198" rx="14" ry="16" fill="none" stroke="#374151" stroke-width="2.5"/>
+  <ellipse cx="134" cy="200" rx="10" ry="11" fill="#059669"/>
+  <ellipse cx="134" cy="202" rx="7"  ry="7.5" fill="#064e3b"/>
+  <ellipse cx="129" cy="196" rx="4.5" ry="5" fill="#fff"/>
+  <circle  cx="138" cy="199" r="2"   fill="#fff"/>
+  <circle  cx="136" cy="195" r="1"   fill="#fff" opacity="0.7"/>
+  <!-- Top lash -->
+  <path d="M120 189 Q128 183 148 187" fill="none" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+  <line x1="122" y1="189" x2="118" y2="183" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+  <line x1="128" y1="185" x2="126" y2="179" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+  <line x1="134" y1="183" x2="134" y2="177" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Blush -->
-  <ellipse cx="138" cy="206" rx="8" ry="5" fill="#fca5a5" opacity="0.45"/>
-  <ellipse cx="162" cy="206" rx="8" ry="5" fill="#fca5a5" opacity="0.45"/>
+  <!-- Right eye -->
+  <ellipse cx="166" cy="198" rx="14" ry="16" fill="#fff"/>
+  <ellipse cx="166" cy="198" rx="14" ry="16" fill="none" stroke="#374151" stroke-width="2.5"/>
+  <ellipse cx="166" cy="200" rx="10" ry="11" fill="#059669"/>
+  <ellipse cx="166" cy="202" rx="7"  ry="7.5" fill="#064e3b"/>
+  <ellipse cx="161" cy="196" rx="4.5" ry="5" fill="#fff"/>
+  <circle  cx="170" cy="199" r="2"   fill="#fff"/>
+  <circle  cx="168" cy="195" r="1"   fill="#fff" opacity="0.7"/>
+  <path d="M152 187 Q172 183 180 189" fill="none" stroke="#374151" stroke-width="3" stroke-linecap="round"/>
+  <line x1="178" y1="189" x2="182" y2="183" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+  <line x1="172" y1="185" x2="174" y2="179" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
+  <line x1="166" y1="183" x2="166" y2="177" stroke="#374151" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Mouth (gentle smile) -->
-  <path d="M144 212 Q150 217 156 212" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+  <!-- Blush — rosy cheeks -->
+  <ellipse cx="118" cy="212" rx="12" ry="7" fill="#fca5a5" opacity="0.55"/>
+  <ellipse cx="182" cy="212" rx="12" ry="7" fill="#fca5a5" opacity="0.55"/>
 
-  <!-- Floating elements -->
-  <!-- Butterfly left -->
-  <g transform="translate(68 155) rotate(-15)">
-    <path d="M0 0 Q-16 -20 -24 -6 Q-16 8 0 0Z" fill="#34d399" opacity="0.8"/>
-    <path d="M0 0 Q-12 12 -20 2 Q-12 -6 0 0Z" fill="#6ee7b7" opacity="0.8"/>
-    <path d="M0 0 Q16 -20 24 -6 Q16 8 0 0Z" fill="#a7f3d0" opacity="0.8"/>
-    <path d="M0 0 Q12 12 20 2 Q12 -6 0 0Z" fill="#34d399" opacity="0.8"/>
-    <line x1="-3" y1="-6" x2="3" y2="6" stroke="#292524" stroke-width="1.2" opacity="0.5"/>
+  <!-- Nose -->
+  <circle cx="150" cy="218" r="2.5" fill="#e5a04a" opacity="0.55"/>
+
+  <!-- Peaceful closed smile -->
+  <path d="M140 226 Q150 234 160 226" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="150" cy="230" rx="6" ry="2.5" fill="#f0a090" opacity="0.3"/>
+
+  <!-- Third eye (sensitivity symbol) -->
+  <ellipse cx="150" cy="183" rx="6" ry="4.5" fill="#10b981" opacity="0.5"/>
+  <ellipse cx="150" cy="183" rx="3.5" ry="2.5" fill="#6ee7b7" opacity="0.6"/>
+  <ellipse cx="150" cy="183" rx="1.5" ry="1.2" fill="#fff" opacity="0.8"/>
+
+  <!-- Floating butterflies -->
+  <g transform="translate(62 155) rotate(-12)">
+    <path d="M0 0 Q-18 -22 -26 -6 Q-18 8 0 0Z" fill="#34d399" opacity="0.85"/>
+    <path d="M0 0 Q-14 14 -22 2 Q-14 -6 0 0Z"  fill="#6ee7b7" opacity="0.85"/>
+    <path d="M0 0 Q18 -22 26 -6 Q18 8 0 0Z"    fill="#a7f3d0" opacity="0.85"/>
+    <path d="M0 0 Q14 14 22 2 Q14 -6 0 0Z"     fill="#34d399" opacity="0.85"/>
+    <ellipse cx="0" cy="0" rx="3" ry="8" fill="#374151" opacity="0.5"/>
+    <line x1="0" y1="-10" x2="-4" y2="-18" stroke="#374151" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
+    <line x1="0" y1="-10" x2="4"  y2="-18" stroke="#374151" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
   </g>
-  <!-- Butterfly right -->
-  <g transform="translate(232 165) rotate(10)">
-    <path d="M0 0 Q-14 -18 -20 -5 Q-14 7 0 0Z" fill="#6ee7b7" opacity="0.8"/>
-    <path d="M0 0 Q-10 10 -17 2 Q-10 -5 0 0Z" fill="#a7f3d0" opacity="0.8"/>
-    <path d="M0 0 Q14 -18 20 -5 Q14 7 0 0Z" fill="#34d399" opacity="0.8"/>
-    <path d="M0 0 Q10 10 17 2 Q10 -5 0 0Z" fill="#6ee7b7" opacity="0.8"/>
-    <line x1="-2" y1="-5" x2="2" y2="5" stroke="#292524" stroke-width="1.2" opacity="0.5"/>
+  <g transform="translate(238 162) rotate(8)">
+    <path d="M0 0 Q-15 -19 -22 -5 Q-15 7 0 0Z"  fill="#6ee7b7" opacity="0.85"/>
+    <path d="M0 0 Q-12 12 -18 2 Q-12 -5 0 0Z"   fill="#a7f3d0" opacity="0.85"/>
+    <path d="M0 0 Q15 -19 22 -5 Q15 7 0 0Z"     fill="#34d399" opacity="0.85"/>
+    <path d="M0 0 Q12 12 18 2 Q12 -5 0 0Z"      fill="#6ee7b7" opacity="0.85"/>
+    <ellipse cx="0" cy="0" rx="2.5" ry="7" fill="#374151" opacity="0.5"/>
   </g>
 
-  <!-- Small sparkles / particles -->
-  <circle cx="58"  cy="230" r="4" fill="#5eead4" opacity="0.6"/>
-  <circle cx="242" cy="240" r="4" fill="#34d399" opacity="0.6"/>
-  <circle cx="75"  cy="275" r="3" fill="#10b981" opacity="0.5"/>
-  <circle cx="228" cy="275" r="3" fill="#34d399" opacity="0.5"/>
-  <!-- Star sparkles -->
-  <path d="M50 180 L52 174 L54 180 L60 182 L54 184 L52 190 L50 184 L44 182Z" fill="#34d399" opacity="0.7"/>
-  <path d="M248 185 L250 179 L252 185 L258 187 L252 189 L250 195 L248 189 L242 187Z" fill="#10b981" opacity="0.6"/>
-  <!-- Leaves floating -->
-  <ellipse cx="90" cy="130" rx="10" ry="5" fill="#6ee7b7" opacity="0.5" transform="rotate(30 90 130)"/>
-  <ellipse cx="210" cy="135" rx="9" ry="4.5" fill="#34d399" opacity="0.5" transform="rotate(-25 210 135)"/>
-  <ellipse cx="55" cy="310" rx="8" ry="4" fill="#a7f3d0" opacity="0.5" transform="rotate(20 55 310)"/>
-  <ellipse cx="248" cy="318" rx="8" ry="4" fill="#6ee7b7" opacity="0.5" transform="rotate(-15 248 318)"/>
-
-  <!-- Third eye glow (symbolic sensitivity) -->
-  <ellipse cx="150" cy="190" rx="5" ry="3.5" fill="#10b981" opacity="0.5"/>
-  <ellipse cx="150" cy="190" rx="2.5" ry="2" fill="#fff" opacity="0.7"/>
+  <!-- Small sparkles -->
+  <path d="M50 180 L51.5 175 L53 180 L58 181.5 L53 183 L51.5 188 L50 183 L45 181.5Z" fill="#34d399" opacity="0.7"/>
+  <path d="M248 185 L249.5 180 L251 185 L256 186.5 L251 188 L249.5 193 L248 188 L243 186.5Z" fill="#10b981" opacity="0.65"/>
+  <circle cx="58"  cy="235" r="4" fill="#5eead4" opacity="0.55"/>
+  <circle cx="242" cy="248" r="4" fill="#34d399" opacity="0.55"/>
+  <circle cx="40"  cy="280" r="3" fill="#6ee7b7" opacity="0.5"/>
+  <circle cx="260" cy="275" r="3" fill="#34d399" opacity="0.5"/>
 
   <!-- Bottom bar -->
   <rect x="0" y="356" width="300" height="44" fill="#059669"/>
-  <text x="150" y="376" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#fff">나는 예민한 사람일까?</text>
-  <text x="150" y="393" text-anchor="middle" font-family="'Nanum Gothic', 'Apple SD Gothic Neo', sans-serif" font-size="11" fill="#d1fae5">고감도 민감성 자기 진단</text>
+  <text x="150" y="376" text-anchor="middle" font-family="'Nanum Gothic','Apple SD Gothic Neo',sans-serif" font-size="14" font-weight="700" fill="#fff">나는 예민한 사람일까?</text>
+  <text x="150" y="393" text-anchor="middle" font-family="'Nanum Gothic','Apple SD Gothic Neo',sans-serif" font-size="11" fill="#d1fae5">고감도 민감성 자기 진단</text>
 </svg>

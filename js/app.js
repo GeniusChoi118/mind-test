@@ -86,8 +86,12 @@
     const cats = $('#cats'), list = $('#list'), newSec = $('#new-sec');
     const count = (c) => c === '전체' ? TESTS.length : TESTS.filter((t) => t.cat === c).length;
     const block = (title, arr, note) => arr.length ? `<h2 class="sec-title">${title} <small>${note || arr.length + '개'}</small></h2><div class="grid">${arr.map(cardHTML).join('')}</div>` : '';
+    let currentCat = '전체';
     const draw = (c, scroll) => {
       if (!CATEGORIES.includes(c)) c = '전체';
+      currentCat = c;
+      const navName = $('#cat-nav-name');
+      if (navName) navName.textContent = c;
       [...cats.children].forEach((b) => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       if (c === '전체') {
         newSec.hidden = false;
@@ -132,6 +136,17 @@
       cats.addEventListener('scroll', updateArrows, { passive: true });
       setTimeout(updateArrows, 100);
     }
+
+    // 카테고리 prev/next 화살표
+    const catPrevBtn = $('#cat-prev-btn'), catNextBtn = $('#cat-next-btn');
+    const switchCat = (dir) => {
+      const idx = CATEGORIES.indexOf(currentCat);
+      const next = CATEGORIES[(idx + dir + CATEGORIES.length) % CATEGORIES.length];
+      draw(next, true);
+      document.querySelector(`#cats [data-c="${next}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    };
+    catPrevBtn?.addEventListener('click', () => switchCat(-1));
+    catNextBtn?.addEventListener('click', () => switchCat(1));
 
     const initCat = new URLSearchParams(location.search).get('cat');
     draw(initCat || '전체', !!initCat);
