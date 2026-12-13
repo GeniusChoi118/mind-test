@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://testhallae.com/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://testhallae.com/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://testhallae.com/about</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://testhallae.com/contact</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://testhallae.com/privacy</loc><lastmod>2026-12-12</lastmod></url>
@@ -69,4 +69,9 @@
   <url><loc>https://testhallae.com/weather/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://testhallae.com/resilience/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://testhallae.com/selfesteem/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://testhallae.com/dialect-gs/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://testhallae.com/dialect-cc/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://testhallae.com/dialect-jl/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://testhallae.com/dialect-jj/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://testhallae.com/dialect-sl/</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

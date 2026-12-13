@@ -62,6 +62,14 @@ footer { border-top: 1px solid var(--line); background: var(--surface); color: v
 .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn.brand { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
 .btn.kakao { background: #fee500; border-color: #fee500; color: #191919; }
+.btn.x-btn { background: #000; border-color: #000; color: #fff; }
+.btn.threads-btn { background: #101010; border-color: #101010; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn.x-btn { background: #fff; border-color: #fff; color: #000; }
+  :root:not([data-theme="light"]) .btn.threads-btn { background: #f0f0f0; border-color: #f0f0f0; color: #000; }
+}
+:root[data-theme="dark"] .btn.x-btn { background: #fff; border-color: #fff; color: #000; }
+:root[data-theme="dark"] .btn.threads-btn { background: #f0f0f0; border-color: #f0f0f0; color: #000; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 
 /* ---------- 메인: 배너 ---------- */

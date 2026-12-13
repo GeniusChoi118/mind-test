@@ -17,6 +17,8 @@
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
     retry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+    threads: '<svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>',
   };
 
   function cardHTML(t) {
@@ -74,6 +76,7 @@
       '우정': '친구 사이에서 드러나는 나의 공감·유머·관계 스타일',
       '가족': '가족 안에서의 나의 역할과 대화 습관',
       '일상': '수면 리듬, 번아웃, 돈 습관처럼 매일의 나를 점검하는 검사',
+      '지역': '서울부터 경상도·충청도·전라도·제주도까지, 나의 지역 사투리 향토 지수',
       '취미': '나에게 맞는 취미와 적성을 찾는 검사',
       '덕질': '최애를 사랑하는 나만의 방식과 건강한 덕질 체크',
       '엔터': '음악, 드라마, 아이돌로 보는 나의 취향과 성격',
@@ -293,11 +296,12 @@
     const R = test.results[key];
     const good = R.good && test.results[R.good], bad = R.bad && test.results[R.bad];
     const overall = score && (test.mode === 'total' ? avg(score) : isC(test) ? score.total : null);
+    const resolvedSub = (overall != null && R.sub.includes('{score}')) ? R.sub.replace(/{score}/g, String(overall)) : R.sub;
     const L = isL(test);
     const qsx = `?r=${key}` + (L && score ? '&s=' + Object.keys(test.dims).map((d) => score[d]).join('.') : '') + (isC(test) && score ? '&s=' + score.total : '');
     const url = `${C.siteUrl}/${test.id}/${qsx}`;
     history.replaceState(null, '', location.pathname + qsx);
-    setMeta(`${R.title} - ${test.title}`, R.sub);
+    setMeta(`${R.title} - ${test.title}`, resolvedSub);
     window.scrollTo(0, 0);
     document.body.style.setProperty('--rc', R.color);
 
@@ -323,8 +327,8 @@
         ${mascotSVG(R.color, R.look)}
         <p class="r-you">${fromLink ? '이 친구는' : '당신은'}</p>
         <h1>${esc(R.title)}</h1>
-        <p class="r-sub">${esc(R.sub)}</p>
-        ${overall != null ? `<p class="r-score">${test.id === 'chrono' ? '아침형 지수' : '종합 점수'} <b>${overall}</b><small>/100</small></p>` : ''}
+        <p class="r-sub">${esc(resolvedSub)}</p>
+        ${overall != null ? `<p class="r-score">${test.scoreLabel || (test.id === 'chrono' ? '아침형 지수' : '종합 점수')} <b>${overall}</b><small>${test.scoreUnit || '/100'}</small></p>` : ''}
         <ul class="tags">${R.tags.map((t) => `<li>#${esc(t)}</li>`).join('')}</ul>
       </section>
       ${fromLink ? `<div style="margin-top:14px"><a class="btn brand" href="${test.id}/">나도 테스트 하기 ${ICON.arrow}</a></div>` : ''}
@@ -351,6 +355,8 @@
         <div class="share-grid">
           <button class="btn primary wide" id="s-img">${ICON.down} 결과 이미지 저장</button>
           ${C.kakaoKey ? '<button class="btn kakao wide" id="s-kakao">카카오톡으로 공유</button>' : ''}
+          <button class="btn x-btn" id="s-x">${ICON.x} X(트위터)</button>
+          <button class="btn threads-btn" id="s-threads">${ICON.threads} 스레드</button>
           <button class="btn" id="s-copy">${ICON.link} 링크 복사</button>
           <button class="btn" id="s-native">${ICON.share} 공유하기</button>
         </div>
@@ -364,7 +370,9 @@
     loadCrowd(test, key, fromLink);
     requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('.fill').forEach((f) => f.style.width = f.dataset.w + '%'), 60));
 
-    const shareText = `나는 "${R.title}"! 너는 어떤 유형이야? - ${test.title}`;
+    const shareText = test.shareTemplate
+      ? test.shareTemplate.replace(/{score}/g, String(overall ?? '')).replace(/{title}/g, R.title)
+      : `나는 "${R.title}"! 너는 어떤 유형이야? - ${test.title}`;
     $('#s-copy').onclick = async () => {
       try { await navigator.clipboard.writeText(url); toast('링크가 복사되었어요'); }
       catch (e) { toast('복사에 실패했어요. 주소창의 링크를 복사해 주세요'); }
@@ -377,6 +385,14 @@
     };
     $('#s-img').onclick = () => { saveImage(test, R); track('share', { method: 'image', test: test.id }); };
     if (C.kakaoKey) $('#s-kakao').onclick = () => shareKakao(test, R, url);
+    $('#s-x').onclick = () => {
+      window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(url), '_blank', 'noopener,noreferrer,width=600,height=400');
+      track('share', { method: 'x', test: test.id });
+    };
+    $('#s-threads').onclick = () => {
+      window.open('https://www.threads.net/intent/post?text=' + encodeURIComponent(shareText + ' ' + url), '_blank', 'noopener,noreferrer');
+      track('share', { method: 'threads', test: test.id });
+    };
   }
 
   // =============== 리커트 채점 ===============
@@ -402,7 +418,7 @@
     return `<div class="panel"><h2>${fromLink ? '이 친구의' : '나의'} 위치</h2>
       <div class="meter"><div class="meter-bar">${test.ranges.map(([m], i) => { const nx = test.ranges[i + 1] ? test.ranges[i + 1][0] : 100; return `<i style="left:${m}%;width:${nx - m}%;background:${test.results[test.ranges[i][1]].color}"></i>`; }).join('')}<b style="left:${v}%"></b></div>
       <div class="meter-lb">${marks}</div></div>
-      <p class="small">${test.id === 'chrono' ? '왼쪽일수록 저녁형, 오른쪽일수록 아침형이에요.' : ''} 점수 ${v}/100</p></div>`;
+      <p class="small">${test.meterNote || (test.id === 'chrono' ? '왼쪽일수록 저녁형, 오른쪽일수록 아침형이에요.' : '')} ${test.scoreLabel || '점수'} ${v}${test.scoreUnit || '/100'}</p></div>`;
   }
 
   function profileHTML(test, pct, key, fromLink) {

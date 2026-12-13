@@ -6,6 +6,6 @@
 cd "$(dirname "$0")/.."
 ES="npx --yes esbuild@0.24.0"
 $ES js/config.js --minify --target=es2017 --charset=utf8 --log-level=warning --outfile=js/config.min.js
-cat js/mascot.js js/cover.js js/art.js js/manga.js js/tests.js js/tests-sci.js js/tests-more.js js/tests-psy.js js/tests-fun.js js/tests-mbti.js js/app.js \
+cat js/mascot.js js/cover.js js/art.js js/manga.js js/tests.js js/tests-sci.js js/tests-more.js js/tests-psy.js js/tests-fun.js js/tests-mbti.js js/tests-dialect.js js/app.js \
   | $ES --minify --target=es2017 --charset=utf8 --log-level=warning --loader=js > js/site.min.js
 echo "minified: config $(wc -c < js/config.min.js)B, site $(wc -c < js/site.min.js)B (원본 $(cat js/mascot.js js/cover.js js/art.js js/manga.js js/tests*.js js/app.js | wc -c)B)"
