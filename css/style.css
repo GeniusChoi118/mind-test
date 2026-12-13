@@ -99,11 +99,17 @@ footer { border-top: 1px solid var(--line); background: var(--surface); color: v
 .dots button.on { width: 22px; background: var(--ink); }
 
 /* ---------- 메인: 카테고리 & 카드 ---------- */
-.cats { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px -20px 0; padding: 10px 20px; position: sticky; top: 65px; z-index: 15; background: var(--bg); }
+.cats-wrap { display: flex; align-items: center; margin: 18px -20px 0; position: sticky; top: 65px; z-index: 15; background: var(--bg); }
+.cats { flex: 1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 10px 0; min-width: 0; }
 .cats::-webkit-scrollbar { display: none; }
 .cats button { flex: none; height: 42px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); font-size: 15px; font-weight: 700; cursor: pointer; color: var(--muted); }
 .cats button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .cats button span { margin-left: 6px; font-size: 12px; font-weight: 800; opacity: .55; }
+.cats-arrow { flex: none; width: 40px; height: 44px; border: 0; background: var(--bg); cursor: pointer; display: grid; place-items: center; color: var(--ink); transition: opacity .15s; position: relative; z-index: 1; }
+.cats-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cats-arrow.cats-prev { padding-left: 20px; box-shadow: 6px 0 12px var(--bg); }
+.cats-arrow.cats-next { padding-right: 20px; box-shadow: -6px 0 12px var(--bg); }
+.cats-arrow[hidden] { display: none; }
 .cat-head { margin-top: 18px; padding: 22px; border-radius: 22px; background: var(--surface); }
 .cat-head h2 { font-size: 26px; letter-spacing: -.03em; line-height: 1.2; }
 .cat-head p { color: var(--muted); margin-top: 4px; }

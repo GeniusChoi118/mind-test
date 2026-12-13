@@ -76,7 +76,7 @@
       '우정': '친구 사이에서 드러나는 나의 공감·유머·관계 스타일',
       '가족': '가족 안에서의 나의 역할과 대화 습관',
       '일상': '수면 리듬, 번아웃, 돈 습관처럼 매일의 나를 점검하는 검사',
-      '지역': '서울부터 경상도·충청도·전라도·제주도까지, 나의 지역 사투리 향토 지수',
+      '사투리': '경상도·충청도·전라도·제주도·서울말 — 나의 사투리 향토 지수를 테스트해봐요',
       '취미': '나에게 맞는 취미와 적성을 찾는 검사',
       '덕질': '최애를 사랑하는 나만의 방식과 건강한 덕질 체크',
       '엔터': '음악, 드라마, 아이돌로 보는 나의 취향과 성격',
@@ -108,6 +108,20 @@
       b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
       track('category', { name: b.dataset.c });
     };
+
+    // 카테고리 탭 화살표
+    const catsPrev = $('#cats-prev'), catsNext = $('#cats-next');
+    if (catsPrev && catsNext) {
+      const updateArrows = () => {
+        catsPrev.hidden = cats.scrollLeft < 8;
+        catsNext.hidden = cats.scrollLeft >= cats.scrollWidth - cats.clientWidth - 8;
+      };
+      catsPrev.onclick = () => cats.scrollBy({ left: -180, behavior: 'smooth' });
+      catsNext.onclick = () => cats.scrollBy({ left: 180, behavior: 'smooth' });
+      cats.addEventListener('scroll', updateArrows, { passive: true });
+      setTimeout(updateArrows, 100);
+    }
+
     const initCat = new URLSearchParams(location.search).get('cat');
     draw(initCat || '전체', !!initCat);
 
