@@ -247,12 +247,28 @@
     },
   };
 
+  const ILLUST = { pastlife: 1 };
+
   let seq = 0;
   window.SYMS = SYM;
-  window.coverSVG = function (test) {
+
+  function genSVG(test) {
     if (window.mangaCover && window.MANGA && MANGA[test.id]) return mangaCover(test);
     const st = test.style || STYLES[hash(test.id) % STYLES.length];
     const id = test.id.replace(/[^a-z0-9]/gi, '') + (++seq);
     return `<svg class="cover-svg" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(test.title)}">${(S[st] || S.bubble)(test, id)}</svg>`;
+  }
+
+  window._illustFallback = function (img, testId) {
+    const test = window.TESTS && TESTS.find((t) => t.id === testId);
+    if (!test || !img.parentNode) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = genSVG(test);
+    img.parentNode.replaceChild(tmp.firstChild, img);
+  };
+
+  window.coverSVG = function (test) {
+    if (ILLUST[test.id]) return `<img src="/covers/${test.id}.svg" alt="${esc(test.title)}" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" onerror="window._illustFallback(this,'${esc(test.id)}')">`;
+    return genSVG(test);
   };
 })();
