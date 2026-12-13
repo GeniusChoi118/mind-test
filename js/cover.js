@@ -158,6 +158,41 @@
         ${ttl}
         ${r.slice(0, 4).map((x, i) => { const P = [[30, 150, -8], [160, 160, 6], [40, 270, 5], [170, 280, -6]][i]; return `<g transform="translate(${P[0] + 50} ${P[1] + 50}) rotate(${P[2]})"><circle r="56" fill="#fff" stroke="${shade(x.color, .4)}" stroke-width="3"/><g transform="translate(-46 -48) scale(.46)">${mascotG(x.color, x.look)}</g></g>`; }).join('')}`;
     },
+    dialectmap(t, id) {
+      const rk = t.id.replace('dialect-', '');
+      const hi = t.color, lo = '#c5c9d8', bg = shade(t.color, 0.9), dark = shade(t.color, -0.3);
+      // 한반도 외곽선 (남한 단순화)
+      const outer = `M 95,48 L 218,48 L 243,90 L 250,135 L 245,170 L 240,210 L 215,265 L 190,280 L 158,282 L 112,282 L 84,260 L 58,210 L 60,170 L 65,105 Z`;
+      const P = {
+        sl: `M 95,48 L 218,48 L 243,90 L 65,105 Z`,
+        cc: `M 65,105 L 243,90 L 250,135 L 245,170 L 60,170 Z`,
+        gs: `M 162,170 L 245,170 L 240,210 L 215,265 L 190,280 L 158,282 Z`,
+        jl: `M 60,170 L 162,170 L 158,282 L 112,282 L 84,260 L 58,210 Z`,
+      };
+      const rFill = (k, p) => `<path d="${p}" fill="${rk === k ? hi : lo}"/>`;
+      const borders = [`M 65,105 L 243,90`, `M 60,170 L 245,170`, `M 162,170 L 158,282`]
+        .map((d) => `<path d="${d}" stroke="#fff" stroke-width="1.8" fill="none" opacity=".7"/>`).join('');
+      const jeju = `<ellipse cx="148" cy="308" rx="43" ry="21" fill="${rk === 'jj' ? hi : lo}"/>`;
+      const jejuRing = `<ellipse cx="148" cy="308" rx="43" ry="21" fill="none" stroke="${dark}" stroke-width="1.8"/>`;
+      const centers = { sl: [152, 80], cc: [152, 138], gs: [200, 224], jl: [108, 224], jj: [148, 308] };
+      const labels = { sl: '서울', cc: '충청도', gs: '경상도', jl: '전라도', jj: '제주도' };
+      const [cx, cy] = centers[rk] || [150, 165];
+      const seoulMark = rk === 'sl'
+        ? `<circle cx="${cx}" cy="${cy}" r="20" fill="${hi}" opacity=".9"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${F.clean}" font-size="11" fill="#fff" font-weight="800">서울</text>`
+        : `<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" opacity=".55"/>`;
+      const regionLbl = rk !== 'sl'
+        ? `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${F.clean}" font-size="${rk === 'jj' ? 10 : 11}" fill="#fff" font-weight="800" opacity=".9">${labels[rk]}</text>`
+        : '';
+      const ttl = title(t, { y: 347, f: F.bold, fill: dark, max: 32 });
+      return `<rect width="300" height="400" fill="${bg}"/>
+        <circle cx="265" cy="42" r="55" fill="${hi}" opacity=".2"/>
+        ${rFill('sl', P.sl)}${rFill('cc', P.cc)}${rFill('gs', P.gs)}${rFill('jl', P.jl)}
+        ${jeju}${borders}
+        <path d="${outer}" fill="none" stroke="${dark}" stroke-width="2.2" stroke-linejoin="round"/>
+        ${jejuRing}${seoulMark}${regionLbl}
+        <text x="150" y="22" text-anchor="middle" font-family="${F.round}" font-size="14" fill="${dark}" opacity=".65">한반도 사투리 테스트</text>
+        ${ttl}`;
+    },
   };
 
   let seq = 0;
