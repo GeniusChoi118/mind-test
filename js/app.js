@@ -4,12 +4,6 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const qs = (t) => t.items || t.questions;
 
-  function dicebearImg(R) {
-    const seed = encodeURIComponent(R.title || '');
-    const bg = (R.color || '#888').replace('#', '') + '22';
-    return '<img class="r-char" src="https://api.dicebear.com/9.x/adventurer/svg?seed=' + seed + '&backgroundColor=' + bg + '&backgroundType=gradientLinear" alt="" loading="lazy">';
-  }
-
   const isL = (t) => t.kind === 'likert';
   const isC = (t) => t.kind === 'choice';
   const isSci = (t) => !!t.source;
@@ -384,7 +378,7 @@
       <section class="r-hero">
         ${fromLink ? '<span class="shared-note">친구가 공유한 결과예요</span>' : ''}
         <p class="r-test">${esc(test.title)}</p>
-        ${dicebearImg(R)}
+        ${window.resultChar ? resultChar(test, R) : mascotSVG(R.color, R.look)}
         <p class="r-you">${fromLink ? '이 친구는' : '당신은'}</p>
         <h1>${esc(R.title)}</h1>
         <p class="r-sub">${esc(resolvedSub)}</p>
