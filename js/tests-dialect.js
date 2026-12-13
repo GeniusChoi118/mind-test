@@ -10,7 +10,7 @@ TESTS.push(
   //  경상도 사투리 테스트
   // ────────────────────────────────────────
   {
-    id: 'dialect-gs', cat: '사투리', kind: 'choice', style: 'dialectmap', isNew: true, featured: true,
+    id: 'dialect-gs', cat: '사투리', kind: 'choice', style: 'dialectart', isNew: true, featured: true,
     title: '경상도 사투리 테스트',
     desc: '와이카노, 가가가가, 억수로… 경상도 말 얼마나 아세요? 🌶️',
     color: '#e63946',
@@ -134,7 +134,7 @@ TESTS.push(
   //  충청도 사투리 테스트
   // ────────────────────────────────────────
   {
-    id: 'dialect-cc', cat: '사투리', kind: 'choice', style: 'dialectmap', isNew: true,
+    id: 'dialect-cc', cat: '사투리', kind: 'choice', style: 'dialectart', isNew: true,
     title: '충청도 사투리 테스트',
     desc: '거시기, 그랴, 느그들 가유… 충청도 말 얼마나 아세유? 🐢',
     color: '#40c057',
@@ -258,7 +258,7 @@ TESTS.push(
   //  전라도 사투리 테스트
   // ────────────────────────────────────────
   {
-    id: 'dialect-jl', cat: '사투리', kind: 'choice', style: 'dialectmap', isNew: true,
+    id: 'dialect-jl', cat: '사투리', kind: 'choice', style: 'dialectart', isNew: true,
     title: '전라도 사투리 테스트',
     desc: '아따, 맹글었다, 거그서 뭐 혔냐… 전라도 말 얼마나 아세요? 🌸',
     color: '#f03e3e',
@@ -382,7 +382,7 @@ TESTS.push(
   //  제주도 사투리 테스트
   // ────────────────────────────────────────
   {
-    id: 'dialect-jj', cat: '사투리', kind: 'choice', style: 'dialectmap', isNew: true,
+    id: 'dialect-jj', cat: '사투리', kind: 'choice', style: 'dialectart', isNew: true,
     title: '제주도 사투리 테스트',
     desc: '혼저 옵서예, 하르방, 느영 나영… 제주도 말은 외국어 수준? 🍊',
     color: '#f76707',
@@ -506,7 +506,7 @@ TESTS.push(
   //  서울말 테스트
   // ────────────────────────────────────────
   {
-    id: 'dialect-sl', cat: '사투리', kind: 'choice', style: 'dialectmap', isNew: true,
+    id: 'dialect-sl', cat: '사투리', kind: 'choice', style: 'dialectart', isNew: true,
     title: '서울말 테스트',
     desc: '"완전", "그니까", "아아 한 잔이요"… 나는 몇 % 서울 사람? 🗼',
     color: '#7048e8',

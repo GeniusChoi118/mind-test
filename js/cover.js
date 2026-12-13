@@ -158,40 +158,92 @@
         ${ttl}
         ${r.slice(0, 4).map((x, i) => { const P = [[30, 150, -8], [160, 160, 6], [40, 270, 5], [170, 280, -6]][i]; return `<g transform="translate(${P[0] + 50} ${P[1] + 50}) rotate(${P[2]})"><circle r="56" fill="#fff" stroke="${shade(x.color, .4)}" stroke-width="3"/><g transform="translate(-46 -48) scale(.46)">${mascotG(x.color, x.look)}</g></g>`; }).join('')}`;
     },
-    dialectmap(t, id) {
+    dialectart(t, id) {
       const rk = t.id.replace('dialect-', '');
-      const hi = t.color, lo = '#c5c9d8', bg = shade(t.color, 0.9), dark = shade(t.color, -0.3);
-      // 한반도 외곽선 (남한 단순화)
-      const outer = `M 95,48 L 218,48 L 243,90 L 250,135 L 245,170 L 240,210 L 215,265 L 190,280 L 158,282 L 112,282 L 84,260 L 58,210 L 60,170 L 65,105 Z`;
-      const P = {
-        sl: `M 95,48 L 218,48 L 243,90 L 65,105 Z`,
-        cc: `M 65,105 L 243,90 L 250,135 L 245,170 L 60,170 Z`,
-        gs: `M 162,170 L 245,170 L 240,210 L 215,265 L 190,280 L 158,282 Z`,
-        jl: `M 60,170 L 162,170 L 158,282 L 112,282 L 84,260 L 58,210 Z`,
-      };
-      const rFill = (k, p) => `<path d="${p}" fill="${rk === k ? hi : lo}"/>`;
-      const borders = [`M 65,105 L 243,90`, `M 60,170 L 245,170`, `M 162,170 L 158,282`]
-        .map((d) => `<path d="${d}" stroke="#fff" stroke-width="1.8" fill="none" opacity=".7"/>`).join('');
-      const jeju = `<ellipse cx="148" cy="308" rx="43" ry="21" fill="${rk === 'jj' ? hi : lo}"/>`;
-      const jejuRing = `<ellipse cx="148" cy="308" rx="43" ry="21" fill="none" stroke="${dark}" stroke-width="1.8"/>`;
-      const centers = { sl: [152, 80], cc: [152, 138], gs: [200, 224], jl: [108, 224], jj: [148, 308] };
-      const labels = { sl: '서울', cc: '충청도', gs: '경상도', jl: '전라도', jj: '제주도' };
-      const [cx, cy] = centers[rk] || [150, 165];
-      const seoulMark = rk === 'sl'
-        ? `<circle cx="${cx}" cy="${cy}" r="20" fill="${hi}" opacity=".9"/><text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${F.clean}" font-size="11" fill="#fff" font-weight="800">서울</text>`
-        : `<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" opacity=".55"/>`;
-      const regionLbl = rk !== 'sl'
-        ? `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="${F.clean}" font-size="${rk === 'jj' ? 10 : 11}" fill="#fff" font-weight="800" opacity=".9">${labels[rk]}</text>`
-        : '';
-      const ttl = title(t, { y: 347, f: F.bold, fill: dark, max: 32 });
-      return `<rect width="300" height="400" fill="${bg}"/>
-        <circle cx="265" cy="42" r="55" fill="${hi}" opacity=".2"/>
-        ${rFill('sl', P.sl)}${rFill('cc', P.cc)}${rFill('gs', P.gs)}${rFill('jl', P.jl)}
-        ${jeju}${borders}
-        <path d="${outer}" fill="none" stroke="${dark}" stroke-width="2.2" stroke-linejoin="round"/>
-        ${jejuRing}${seoulMark}${regionLbl}
-        <text x="150" y="22" text-anchor="middle" font-family="${F.round}" font-size="14" fill="${dark}" opacity=".65">한반도 사투리 테스트</text>
-        ${ttl}`;
+
+      if (rk === 'gs') {
+        // 경상도 — 불타는 빨강, 대각선 열기 스트라이프, "와이카노?"
+        const c = '#c92a2a', c2 = '#e8590c';
+        const stripes = [...Array(7)].map((_, i) => `<path d="M${-80 + i * 58},0 L${-52 + i * 58},0 L${-52 + i * 58 + 240},400 L${-80 + i * 58 + 240},400Z" fill="${c2}" opacity=".28"/>`).join('');
+        return `<rect width="300" height="400" fill="${c}"/>
+          ${stripes}
+          <circle cx="150" cy="-20" r="130" fill="${c2}" opacity=".3"/>
+          <text x="150" y="58" text-anchor="middle" font-family="${F.round}" font-size="14" fill="rgba(255,255,255,.6)">경상도 사투리 테스트</text>
+          <text x="152" y="202" text-anchor="middle" font-family="${F.bold}" font-size="58" fill="${c2}" stroke="${c}" stroke-width="7" stroke-linejoin="round" paint-order="stroke">와이카노?</text>
+          <text x="150" y="200" text-anchor="middle" font-family="${F.bold}" font-size="58" fill="#fff">와이카노?</text>
+          <text x="150" y="248" text-anchor="middle" font-family="${F.clean}" font-size="17" fill="rgba(255,220,180,.9)">"왜 그러냐?" 의 경상도 말</text>
+          <rect x="30" y="308" width="240" height="58" rx="12" fill="rgba(0,0,0,.35)"/>
+          <text x="150" y="345" text-anchor="middle" font-family="${F.bold}" font-size="20" fill="#fff">경상도 향토 지수 테스트</text>`;
+      }
+
+      if (rk === 'cc') {
+        // 충청도 — 고요한 초록, 물결, 크림 배경, "거시기~"
+        const c = '#2f9e44', bg = '#f1f9f3';
+        const waves = `<path d="M0,292 Q75,270 150,290 Q225,310 300,292 L300,400 L0,400Z" fill="${shade(c, .48)}" opacity=".85"/>
+          <path d="M0,322 Q75,302 150,320 Q225,340 300,322 L300,400 L0,400Z" fill="${shade(c, .33)}" opacity=".9"/>`;
+        return `<rect width="300" height="400" fill="${bg}"/>
+          <circle cx="68" cy="68" r="52" fill="${shade(c, .62)}" opacity=".45"/>
+          <circle cx="248" cy="260" r="36" fill="${shade(c, .62)}" opacity=".35"/>
+          ${waves}
+          <text x="150" y="58" text-anchor="middle" font-family="${F.round}" font-size="14" fill="${shade(c, -0.08)}">충청도 사투리 테스트</text>
+          <text x="150" y="200" text-anchor="middle" font-family="${F.bold}" font-size="64" fill="${c}" stroke="${bg}" stroke-width="9" stroke-linejoin="round" paint-order="stroke">거시기~</text>
+          <text x="150" y="248" text-anchor="middle" font-family="${F.clean}" font-size="17" fill="${shade(c, -0.05)}">"그 뭐냐..." 의 충청도 말</text>
+          <text x="150" y="362" text-anchor="middle" font-family="${F.bold}" font-size="20" fill="#fff">충청도 향토 지수 테스트</text>`;
+      }
+
+      if (rk === 'jl') {
+        // 전라도 — 화려한 꽃 패턴, 따뜻한 코랄, "아따!"
+        const c = '#e03131', bg = '#fff5f5';
+        const petals = [...Array(8)].map((_, i) => {
+          const a = i * Math.PI / 4;
+          return `<circle cx="${150 + Math.cos(a) * 64}" cy="${162 + Math.sin(a) * 64}" r="30" fill="${shade(c, .42)}" opacity=".6"/>`;
+        }).join('');
+        return `<rect width="300" height="400" fill="${bg}"/>
+          ${petals}
+          <circle cx="150" cy="162" r="46" fill="${c}"/>
+          <circle cx="150" cy="162" r="28" fill="${shade(c, .55)}" opacity=".5"/>
+          <text x="150" y="58" text-anchor="middle" font-family="${F.round}" font-size="14" fill="${shade(c, -0.05)}">전라도 사투리 테스트</text>
+          <text x="150" y="302" text-anchor="middle" font-family="${F.bold}" font-size="88" fill="${c}" stroke="${bg}" stroke-width="10" stroke-linejoin="round" paint-order="stroke">아따!</text>
+          <rect x="0" y="340" width="300" height="60" fill="${c}" opacity=".9"/>
+          <text x="150" y="378" text-anchor="middle" font-family="${F.clean}" font-size="16" fill="#fff">"세상에, 어머나" 의 전라도 말</text>`;
+      }
+
+      if (rk === 'jj') {
+        // 제주도 — 깊은 바다 그라디언트, 감귤 태양, "혼저 옵서예"
+        const c = '#f76707';
+        return `<defs><linearGradient id="jjg${id}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1864ab"/>
+            <stop offset=".65" stop-color="#0c8599"/>
+            <stop offset="1" stop-color="#0a6962"/>
+          </linearGradient></defs>
+          <rect width="300" height="400" fill="url(#jjg${id})"/>
+          <path d="M0,298 Q75,275 150,296 Q225,318 300,298 L300,400 L0,400Z" fill="#095e57" opacity=".65"/>
+          <path d="M0,330 Q75,310 150,328 Q225,348 300,330 L300,400 L0,400Z" fill="#063f39" opacity=".75"/>
+          <circle cx="150" cy="142" r="74" fill="${c}" opacity=".95"/>
+          <circle cx="150" cy="142" r="90" fill="${c}" opacity=".22"/>
+          <text x="150" y="58" text-anchor="middle" font-family="${F.round}" font-size="14" fill="rgba(255,255,255,.7)">제주도 사투리 테스트</text>
+          <text x="150" y="155" text-anchor="middle" font-family="${F.bold}" font-size="37" fill="#fff" stroke="${shade(c, -0.3)}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">혼저 옵서예</text>
+          <text x="150" y="245" text-anchor="middle" font-family="${F.clean}" font-size="16" fill="rgba(255,255,255,.85)">"어서 오세요" 의 제주도 말</text>
+          <text x="150" y="362" text-anchor="middle" font-family="${F.bold}" font-size="20" fill="rgba(255,255,255,.95)">제주도 향토 지수 테스트</text>`;
+      }
+
+      if (rk === 'sl') {
+        // 서울말 — 다크 도시, 네온 보라, 도시 스카이라인, "완전~"
+        const c = '#7048e8';
+        const glow = `<filter id="slg${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+        const skyline = `<path d="M0,375 L0,345 L22,345 L22,312 L38,312 L38,292 L52,292 L52,275 L67,275 L67,308 L88,308 L88,328 L112,328 L112,295 L126,295 L126,272 L140,272 L140,295 L154,295 L154,318 L170,318 L170,282 L185,282 L185,256 L200,256 L200,282 L222,282 L222,322 L246,322 L246,342 L266,342 L266,358 L300,358 L300,375Z" fill="${c}" opacity=".2"/>`;
+        const dots = [...Array(20)].map((_, i) => `<circle cx="${(i * 83 + 15) % 280 + 10}" cy="${(i * 67 + 25) % 290 + 15}" r="${i % 4 === 0 ? 2.5 : 1.3}" fill="${c}" opacity="${.12 + .22 * (i % 3)}"/>`).join('');
+        return `<defs>${glow}</defs>
+          <rect width="300" height="400" fill="#0e0e1c"/>
+          ${dots}${skyline}
+          <text x="150" y="58" text-anchor="middle" font-family="${F.round}" font-size="14" fill="rgba(255,255,255,.4)">서울말 테스트</text>
+          <text x="150" y="210" text-anchor="middle" font-family="${F.bold}" font-size="78" fill="${c}" filter="url(#slg${id})">완전~</text>
+          <text x="150" y="210" text-anchor="middle" font-family="${F.bold}" font-size="78" fill="#fff">완전~</text>
+          <text x="150" y="262" text-anchor="middle" font-family="${F.clean}" font-size="16" fill="rgba(255,255,255,.65)">"진짜로, 정말로" 의 서울 말</text>
+          <text x="150" y="362" text-anchor="middle" font-family="${F.bold}" font-size="20" fill="rgba(255,255,255,.9)">서울 감성 지수 테스트</text>`;
+      }
+
+      return S.bubble(t, id);
     },
   };
 
