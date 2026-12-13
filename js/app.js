@@ -90,7 +90,17 @@
       [...cats.children].forEach((b) => { const on = b.dataset.c === c; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
       if (c === '전체') {
         newSec.hidden = false;
-        list.innerHTML = block('전체 테스트', ordered());
+        // 카테고리별 가로 스크롤 행 (넷플릭스 스타일)
+        const allCats = CATEGORIES.filter((c2) => c2 !== '전체')
+          .concat([...new Set(TESTS.map((t) => t.cat))].filter((c2) => !CATEGORIES.includes(c2)));
+        list.innerHTML = allCats.map((c2) => {
+          const arr = TESTS.filter((t) => t.cat === c2);
+          if (!arr.length) return '';
+          return `<h2 class="sec-title">${esc(c2)} 테스트 <small><a href="?cat=${encodeURIComponent(c2)}" class="go-cat" data-c="${esc(c2)}">${arr.length}개 전체보기</a></small></h2><div class="row">${arr.map(cardHTML).join('')}</div>`;
+        }).join('');
+        list.querySelectorAll('.go-cat').forEach((a) => {
+          a.onclick = (e) => { e.preventDefault(); draw(a.dataset.c, true); document.querySelector(`#cats [data-c="${a.dataset.c}"]`)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); };
+        });
       } else {
         newSec.hidden = true;
         const arr = TESTS.filter((t) => t.cat === c);
