@@ -20,6 +20,14 @@ for (const f of ['js/config.js', 'js/tests.js', 'js/tests-sci.js', 'js/tests-mor
 const C = ctx.SITE_CONFIG, TESTS = ctx.TESTS;
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
+// 결과 유형 상세 글 (tools/type-details/<테스트id>.js)
+const DET_DIR = path.join(__dirname, 'type-details');
+const DETAILS = {};
+for (const f of fs.readdirSync(DET_DIR).filter((f) => f.endsWith('.js'))) DETAILS[f.replace(/\.js$/, '')] = require(path.join(DET_DIR, f));
+const typeSlug = (k) => String(k).toLowerCase();
+const typeUrl = (id, k) => `/${id}/${typeSlug(k)}/`;
+const hasType = (id, k) => !!(DETAILS[id] && DETAILS[id].types[k]);
+
 const tpl = read('test.html');
 const TOKEN = '<!--TEST-->';
 let made = 0;
@@ -37,7 +45,7 @@ for (const t of TESTS) {
     ${t.source ? `<h2>근거 이론</h2><p>${esc(t.source)}</p>` : ''}
     ${t.guide ? `<p>${esc(t.guide)}</p>` : ''}
     <h2>결과 유형 ${results.length}가지</h2>
-    <ul>${results.map((r) => `<li><b>${esc(r.title)}</b> — ${esc(r.sub)}</li>`).join('')}</ul>
+    <ul>${Object.entries(t.results).map(([k, r]) => `<li>${hasType(t.id, k) ? `<a href="${typeUrl(t.id, k)}"><b>${esc(r.title)}</b></a>` : `<b>${esc(r.title)}</b>`} — ${esc(r.sub)}</li>`).join('')}</ul>
     <h2>문항 미리보기</h2>
     <ol>${qs.slice(0, 5).map((q) => `<li>${esc(q.q)}</li>`).join('')}</ol>
     <p><a href="/${t.id}/">테스트 시작하기</a> · <a href="/">다른 테스트 보기</a></p>
@@ -74,10 +82,96 @@ for (const t of TESTS) {
   fs.writeFileSync(path.join(ROOT, 'index.html'), home);
 }
 
+// 결과 유형 상세 페이지: /<테스트id>/<유형>/  (글은 tools/type-details/<테스트id>.js)
+const typePages = [];
+{
+  const base = read('articles/index.html');
+  const headTpl = base.split('<main')[0]
+    .replace(/\n?<!--SEO-->[\s\S]*?<!--\/SEO-->/, '')
+    .replace('<base href="../">', '<base href="../../">')
+    .replace(/<title>.*?<\/title>/, '<title>__TITLE__</title>')
+    .replace(/<meta name="description" content=".*?">/, '<meta name="description" content="__DESC__">\n__SEO__');
+  const footTpl = '</main>' + base.split('</main>')[1];
+  const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+  for (const [id, D] of Object.entries(DETAILS)) {
+    const t = TESTS.find((x) => x.id === id);
+    if (!t) { console.warn('type-details: 테스트 없음', id); continue; }
+    const keys = Object.keys(t.results);
+    const art = ctx.RELATED_ARTICLES[t.id] || ctx.DEFAULT_ARTICLE;
+    for (const k of keys) {
+      const d = D.types[k];
+      if (!d) continue;
+      const R = t.results[k];
+      const u = typeUrl(id, k), url = C.siteUrl + u;
+      const short = R.title.replace(/\s*·\s*/, ' ');
+      const title = `${d.h1} | ${C.titleSuffix || C.siteName}`;
+      const img = `${C.siteUrl}/og/${id}.png`;
+      const faq = [...(d.faq || []), ...(D.faq || [])];
+      const pair = (key, label, cls) => key && t.results[key] ? `<a class="${cls}" href="${hasType(id, key) ? typeUrl(id, key) : `/${id}/`}"><span>${label}</span><b>${esc(t.results[key].title)}</b><small>${esc(t.results[key].sub)}</small></a>` : '';
+      const pairLbl = id === 'attach' ? ['잘 맞는 유형', '부딪히기 쉬운 유형'] : ['찰떡궁합', '환장궁합'];
+      const body = `<main class="narrow doc type-doc" style="--rc:${R.color}">
+<p class="small"><a href="/">홈</a> › <a href="/${id}/">${esc(t.title)}</a> › ${esc(short)}</p>
+<h1>${esc(d.h1)}</h1>
+<section class="type-hero">
+  <p class="th-test">${esc(t.title)} 결과 유형</p>
+  <p class="th-name">${esc(R.title)}</p>
+  <p class="th-sub">${esc(R.sub)}</p>
+  <ul class="tags">${R.tags.map((x) => `<li>#${esc(x)}</li>`).join('')}</ul>
+</section>
+<h2>한눈에 보기</h2>
+<p>${esc(R.desc)}</p>
+<h2>이런 모습, 나만 그런가요?</h2>
+<ul>${d.signs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+${d.sections.map(([h, p]) => `<h2>${esc(h)}</h2>\n<p>${esc(p)}</p>`).join('\n')}
+<h2>강점과 약점</h2>
+<div class="sw">
+  <div><h3>강점</h3><ul>${R.strengths.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div><h3>약점</h3><ul>${R.weaknesses.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+</div>
+<h2>이렇게 해 보세요</h2>
+<ul>${d.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+<p class="type-advice">${esc(R.advice)}</p>
+${R.good && R.bad ? `<h2>${id === 'attach' ? '잘 맞는 유형 · 부딪히기 쉬운 유형' : '궁합'}</h2>\n<div class="type-pair">${pair(R.good, pairLbl[0], 'good')}${pair(R.bad, pairLbl[1], 'bad')}</div>` : ''}
+<h2>${esc(t.title)}란?</h2>
+<p>${esc(D.intro)}</p>
+<h2>다른 유형도 알아보기</h2>
+<ul class="type-others">${keys.filter((x) => x !== k).map((x) => `<li>${hasType(id, x) ? `<a href="${typeUrl(id, x)}">${esc(t.results[x].title)}</a>` : esc(t.results[x].title)}</li>`).join('')}</ul>
+<div class="type-cta"><a class="btn brand" href="/${id}/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<h2>자주 묻는 질문</h2>
+${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
+${art ? `<p>함께 읽으면 좋은 심리 칼럼: <a href="/articles/${art[0]}">${esc(art[1])}</a></p>` : ''}
+<p class="small" style="margin-top:24px">${esc(t.source || '이 글은 재미와 자기 이해를 위한 정보예요.')} 이 글은 전문적인 진단이나 상담을 대신하지 않아요.</p>
+`;
+      const seo = [
+        `<link rel="canonical" href="${url}">`,
+        `<meta property="og:type" content="article">`,
+        `<meta property="og:site_name" content="${esc(C.siteName)}">`,
+        `<meta property="og:locale" content="ko_KR">`,
+        `<meta property="og:title" content="${esc(d.h1)}">`,
+        `<meta property="og:description" content="${esc(d.desc)}">`,
+        `<meta property="og:url" content="${url}">`,
+        `<meta property="og:image" content="${img}">`,
+        `<meta property="og:image:alt" content="${esc(t.title)}">`,
+        `<meta name="twitter:card" content="summary_large_image">`,
+        `<meta name="twitter:title" content="${esc(d.h1)}">`,
+        `<meta name="twitter:description" content="${esc(d.desc)}">`,
+        `<meta name="twitter:image" content="${img}">`,
+        ld({ '@context': 'https://schema.org', '@type': 'Article', headline: d.h1, description: d.desc, image: [img], inLanguage: 'ko', author: { '@type': 'Organization', name: C.siteName, url: C.siteUrl + '/about' }, publisher: { '@type': 'Organization', name: C.siteName, url: C.siteUrl + '/', logo: { '@type': 'ImageObject', url: C.siteUrl + '/icon-512.png' } }, mainEntityOfPage: url }),
+        ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }),
+        ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['홈', '/'], [t.title, `/${id}/`], [short, u]].map(([n, x], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: C.siteUrl + x })) }),
+      ].join('\n');
+      const html = headTpl.replace('__TITLE__', esc(title)).replace('__DESC__', esc(d.desc)).replace('__SEO__', seo) + body + footTpl;
+      fs.mkdirSync(path.join(ROOT, id, typeSlug(k)), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, id, typeSlug(k), 'index.html'), html);
+      typePages.push(u.slice(1));
+    }
+  }
+}
+
 // 사이트맵
 const today = new Date().toISOString().slice(0, 10);
 const arts = fs.existsSync(path.join(ROOT, 'articles')) ? fs.readdirSync(path.join(ROOT, 'articles')).filter((f) => f.endsWith('.html')) : [];
-const urls = ['', 'about', 'contact', 'privacy', ...arts.map((f) => 'articles/' + (f === 'index.html' ? '' : f.replace(/\.html$/, ''))), ...TESTS.map((t) => t.id + '/')];
+const urls = ['', 'about', 'contact', 'privacy', ...arts.map((f) => 'articles/' + (f === 'index.html' ? '' : f.replace(/\.html$/, ''))), ...TESTS.map((t) => t.id + '/'), ...typePages];
 // lastmod: 페이지 내용이 실제로 바뀐 날만 갱신 (버전 번호 ?v= 는 무시)
 const LM = path.join(__dirname, 'lastmod.json');
 const lm = fs.existsSync(LM) ? JSON.parse(fs.readFileSync(LM, 'utf8')) : {};
@@ -129,4 +223,4 @@ ${artInfo.join('\n')}
 - [사이트맵](${C.siteUrl}/sitemap.xml), [칼럼 RSS](${C.siteUrl}/rss.xml)
 `);
 }
-console.log(`pages ${made}, sitemap ${urls.length} urls`);
+console.log(`pages ${made}, type pages ${typePages.length}, sitemap ${urls.length} urls`);

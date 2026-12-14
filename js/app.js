@@ -217,7 +217,7 @@
         ${test.source ? `<div class="panel"><h2>어떤 근거로 만들었나요?</h2><p class="small">${esc(test.source)}</p></div>` : ''}
         <div class="panel"><h2>${keys.length}가지 유형 중 나는 누구일까?</h2>
           <div class="cast">${keys.map((k) => `<div>${mascotSVG('#c9c7c1', { ears: test.results[k].look.ears, eyes: 'dot' })}?</div>`).join('')}</div>
-          <ul class="type-list">${keys.map((k) => `<li><b>${esc(test.results[k].title)}</b> — ${esc(test.results[k].sub)}</li>`).join('')}</ul>
+          <ul class="type-list">${keys.map((k) => `<li>${(window.TYPE_PAGES || {})[test.id] ? `<a href="/${test.id}/${String(k).toLowerCase()}/"><b>${esc(test.results[k].title)}</b></a>` : `<b>${esc(test.results[k].title)}</b>`} — ${esc(test.results[k].sub)}</li>`).join('')}</ul>
         </div>
         ${test.guide ? `<p class="guide">${esc(test.guide)}</p>` : ''}
         <div class="start-wrap"><button class="btn brand" id="start">테스트 시작하기 ${ICON.arrow}</button></div>
@@ -396,6 +396,7 @@
       ${R.place ? `<div class="panel"><h2>추천 여행지</h2><p class="desc">${esc(R.place)}</p></div>` : ''}
       ${R.extra ? `<div class="panel"><h2>${esc(R.extra.label)}</h2><p class="desc">${esc(R.extra.text)}</p></div>` : ''}
       <div class="panel"><h2>한 줄 조언</h2><p class="advice">${esc(R.advice)}</p></div>
+      ${(window.TYPE_PAGES || {})[test.id] ? `<a class="rel-col type-more" href="/${test.id}/${String(key).toLowerCase()}/"><small>이 유형 더 알아보기</small><b>${esc(R.title)} 특징·관계·실천 팁 자세히 보기 →</b></a>` : ''}
       <div class="ad" id="ad-result"></div>
       ${good && bad ? `<div class="panel"><h2>${test.id === 'attach' ? '잘 맞는 유형 · 부딪히기 쉬운 유형' : '궁합'}</h2>
         <div class="match">
