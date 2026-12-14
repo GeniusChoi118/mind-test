@@ -396,6 +396,8 @@ body { top: 0 !important; }
 .type-cta-done { margin: 22px 0 6px; text-align: center; }
 .type-cta-done h3 { text-align: left; margin-top: 22px; }
 .doc .type-recs { list-style: none; padding: 0; display: grid; gap: 8px; text-align: left; }
-.doc .type-recs a { display: block; text-decoration: none; color: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.doc .type-recs a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
 .type-recs b { display: block; font-size: 15px; }
 .type-recs small { display: block; font-size: 13px; opacity: .75; margin-top: 2px; }
+.type-recs img { flex: none; width: 64px; height: auto; aspect-ratio: 176 / 228; border-radius: 10px; object-fit: cover; background: var(--bg); }
+.type-recs span { min-width: 0; }

@@ -147,7 +147,7 @@ ${R.good && R.bad ? `<h2>${id === 'attach' ? '잘 맞는 유형 · 부딪히기 
   <button class="btn brand" id="type-share" type="button">이 유형 친구에게 공유하기</button>
   <p class="small" id="type-share-msg" hidden>링크를 복사했어요. 친구에게 붙여넣어 보내 주세요.</p>
   <h3>이 테스트도 해보세요</h3>
-  <ul class="type-recs">${recs(t).map((x) => `<li><a href="/${x.id}/"><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></a></li>`).join('')}</ul>
+  <ul class="type-recs">${recs(t).map((x) => `<li><a href="/${x.id}/"><img src="og/thumb/${x.id}.webp" width="176" height="228" alt="" loading="lazy" decoding="async"><span><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></span></a></li>`).join('')}</ul>
 </div>
 <script>(function(){var k;try{k=localStorage.getItem('done:${id}')}catch(e){}if(!k)return;document.getElementById('cta-new').hidden=true;document.getElementById('cta-done').hidden=false;var mine=k===${JSON.stringify(k)};var b=document.getElementById('type-share');if(mine)b.textContent='내 유형 친구에게 공유하기';b.onclick=function(){var d={title:document.title,text:${JSON.stringify(R.title + ' — ' + R.sub)},url:${JSON.stringify(url)}};if(navigator.share){navigator.share(d).catch(function(){});return}(navigator.clipboard?navigator.clipboard.writeText(d.url):Promise.reject()).then(function(){document.getElementById('type-share-msg').hidden=false}).catch(function(){prompt('이 링크를 복사해 주세요',d.url)})}})();</script>
 <h2>자주 묻는 질문</h2>
