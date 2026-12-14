@@ -54,7 +54,7 @@ window.RELATED_ARTICLES = {
 };
 // 위에 없는 테스트는 모두 바넘 효과 칼럼으로 연결
 // 결과 유형 상세 페이지가 있는 테스트 (/<id>/<유형>/ — 글은 tools/type-details/<id>.js, 새로 추가하면 여기에도 적기)
-window.TYPE_PAGES = { mbti: 1, attach: 1, lovelang: 1, burnout: 1 };
+window.TYPE_PAGES = { mbti: 1, attach: 1, lovelang: 1, burnout: 1, triangle: 1, hsp: 1, bigfive: 1, gottman: 1 };
 window.DEFAULT_ARTICLE = ['barnum-effect', '심리테스트 결과가 딱 내 얘기 같은 이유: 바넘 효과'];
 
 // 테스트별 자주 묻는 질문 (테스트 화면·검색로봇용 본문·구조화 데이터에 똑같이 사용)
