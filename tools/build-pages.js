@@ -84,6 +84,12 @@ for (const t of TESTS) {
 
 // 결과 유형 상세 페이지: /<테스트id>/<유형>/  (글은 tools/type-details/<테스트id>.js)
 const typePages = [];
+// 다른 테스트 추천 3개: 같은 카테고리 먼저, 매번 같은 결과(빌드할 때마다 바뀌지 않게)
+const recs = (t) => {
+  const others = TESTS.filter((x) => x.id !== t.id && x.cat !== '어린이');
+  const same = others.filter((x) => x.cat === t.cat), diff = others.filter((x) => x.cat !== t.cat && x.featured !== false);
+  return [...same.slice(0, 2), ...diff.filter((x) => x.source).slice(0, 3 - Math.min(2, same.length))].slice(0, 3);
+};
 {
   const base = read('articles/index.html');
   const headTpl = base.split('<main')[0]
@@ -136,7 +142,14 @@ ${R.good && R.bad ? `<h2>${id === 'attach' ? '잘 맞는 유형 · 부딪히기 
 <p>${esc(D.intro)}</p>
 <h2>다른 유형도 알아보기</h2>
 <ul class="type-others">${keys.filter((x) => x !== k).map((x) => `<li>${hasType(id, x) ? `<a href="${typeUrl(id, x)}">${esc(t.results[x].title)}</a>` : esc(t.results[x].title)}</li>`).join('')}</ul>
-<div class="type-cta"><a class="btn brand" href="/${id}/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta" id="cta-new"><a class="btn brand" href="/${id}/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta-done" id="cta-done" hidden>
+  <button class="btn brand" id="type-share" type="button">이 유형 친구에게 공유하기</button>
+  <p class="small" id="type-share-msg" hidden>링크를 복사했어요. 친구에게 붙여넣어 보내 주세요.</p>
+  <h3>이 테스트도 해보세요</h3>
+  <ul class="type-recs">${recs(t).map((x) => `<li><a href="/${x.id}/"><b>${esc(x.title)}</b><small>${esc(x.desc)}</small></a></li>`).join('')}</ul>
+</div>
+<script>(function(){var k;try{k=localStorage.getItem('done:${id}')}catch(e){}if(!k)return;document.getElementById('cta-new').hidden=true;document.getElementById('cta-done').hidden=false;var mine=k===${JSON.stringify(k)};var b=document.getElementById('type-share');if(mine)b.textContent='내 유형 친구에게 공유하기';b.onclick=function(){var d={title:document.title,text:${JSON.stringify(R.title + ' — ' + R.sub)},url:${JSON.stringify(url)}};if(navigator.share){navigator.share(d).catch(function(){});return}(navigator.clipboard?navigator.clipboard.writeText(d.url):Promise.reject()).then(function(){document.getElementById('type-share-msg').hidden=false}).catch(function(){prompt('이 링크를 복사해 주세요',d.url)})}})();</script>
 <h2>자주 묻는 질문</h2>
 ${faq.map(([q, a]) => `<h3>${esc(q)}</h3>\n<p>${esc(a)}</p>`).join('\n')}
 ${art ? `<p>함께 읽으면 좋은 심리 칼럼: <a href="/articles/${art[0]}">${esc(art[1])}</a></p>` : ''}

@@ -358,6 +358,7 @@
     setMeta(`${R.title} - ${test.title}`, resolvedSub);
     window.scrollTo(0, 0);
     document.body.style.setProperty('--rc', R.color);
+    if (!fromLink) try { localStorage.setItem('done:' + test.id, key); } catch (e) {} // 유형 설명 글에서 '이미 해본 사람'용 버튼을 보여주려고 기록
 
     // 성향 분포: 직접 푼 경우 실제 점수, 공유 링크로 들어온 경우 분포 생략
     let distHTML = '';

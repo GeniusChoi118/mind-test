@@ -393,3 +393,9 @@ body { top: 0 !important; }
 .type-cta { margin: 22px 0 6px; text-align: center; }
 .doc .type-cta a { color: var(--on-brand); text-decoration: none; }
 @media (min-width: 560px) { .type-doc .sw { grid-template-columns: 1fr 1fr; } }
+.type-cta-done { margin: 22px 0 6px; text-align: center; }
+.type-cta-done h3 { text-align: left; margin-top: 22px; }
+.doc .type-recs { list-style: none; padding: 0; display: grid; gap: 8px; text-align: left; }
+.doc .type-recs a { display: block; text-decoration: none; color: inherit; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.type-recs b { display: block; font-size: 15px; }
+.type-recs small { display: block; font-size: 13px; opacity: .75; margin-top: 2px; }

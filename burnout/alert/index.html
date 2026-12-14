@@ -29,12 +29,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=202612141426">
+<link rel="stylesheet" href="css/style.css?v=202612141432">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<script src="js/config.min.js?v=202612141426" defer></script>
+<script src="js/config.min.js?v=202612141432" defer></script>
 <title>번아웃 증상 경고 단계 — 버티기보다 바꿔야 할 때 | 테스트 할래말래 - 심리테스트</title>
 <meta name="description" content="번아웃 경고 단계의 증상(탈진·냉소·무기력)과, 의지 대신 환경을 바꾸는 회복 방법, 도움을 요청하는 법을 정리했어요.">
 <link rel="canonical" href="https://testhallae.com/burnout/alert/">
@@ -100,7 +100,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>번아웃은 오랜 업무·학업 스트레스가 제대로 해소되지 않을 때 생기는 소진 상태예요. 심리학자 크리스티나 매슬랙은 번아웃을 ① 정서적 탈진(에너지가 바닥남), ② 냉소(일에 대한 거리감·무관심), ③ 효능감 저하(잘 해낼 수 없다는 느낌) 세 가지로 설명했어요. 세계보건기구(WHO)도 2019년 ICD-11에서 번아웃을 &quot;직업 관련 현상&quot;으로 분류했어요.</p>
 <h2>다른 유형도 알아보기</h2>
 <ul class="type-others"><li><a href="/burnout/fine/">건강한 상태</a></li><li><a href="/burnout/warn/">피로 누적 단계</a></li><li><a href="/burnout/risk/">번아웃 위험 단계</a></li></ul>
-<div class="type-cta"><a class="btn brand" href="/burnout/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta" id="cta-new"><a class="btn brand" href="/burnout/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta-done" id="cta-done" hidden>
+  <button class="btn brand" id="type-share" type="button">이 유형 친구에게 공유하기</button>
+  <p class="small" id="type-share-msg" hidden>링크를 복사했어요. 친구에게 붙여넣어 보내 주세요.</p>
+  <h3>이 테스트도 해보세요</h3>
+  <ul class="type-recs"><li><a href="/office/"><b>회사에서 나는 어떤 캐릭터?</b><small>오피스 속 나의 숨은 캐릭터와 생존 스타일</small></a></li><li><a href="/stress/"><b>나의 스트레스 대처 유형</b><small>힘든 순간, 나는 어떻게 버티고 회복할까?</small></a></li><li><a href="/bigfive/"><b>Big 5 성격 검사</b><small>심리학에서 가장 널리 쓰이는 성격 5요인 모델로 보는 나</small></a></li></ul>
+</div>
+<script>(function(){var k;try{k=localStorage.getItem('done:burnout')}catch(e){}if(!k)return;document.getElementById('cta-new').hidden=true;document.getElementById('cta-done').hidden=false;var mine=k==="alert";var b=document.getElementById('type-share');if(mine)b.textContent='내 유형 친구에게 공유하기';b.onclick=function(){var d={title:document.title,text:"번아웃 경고 단계 — 소진이 꽤 진행된 상태예요",url:"https://testhallae.com/burnout/alert/"};if(navigator.share){navigator.share(d).catch(function(){});return}(navigator.clipboard?navigator.clipboard.writeText(d.url):Promise.reject()).then(function(){document.getElementById('type-share-msg').hidden=false}).catch(function(){prompt('이 링크를 복사해 주세요',d.url)})}})();</script>
 <h2>자주 묻는 질문</h2>
 <h3>일을 그만둬야 할까요?</h3>
 <p>바로 결정하기보다 먼저 업무량 조정, 휴가, 부서 이동처럼 지금 자리에서 바꿀 수 있는 것을 시도해 보세요. 그래도 나아지지 않거나 건강이 계속 나빠진다면 그때 이직이나 휴직을 고민해도 늦지 않아요. 지친 상태에서는 큰 결정을 미루는 게 좋아요.</p>

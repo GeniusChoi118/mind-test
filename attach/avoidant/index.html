@@ -29,12 +29,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=202612141426">
+<link rel="stylesheet" href="css/style.css?v=202612141432">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<script src="js/config.min.js?v=202612141426" defer></script>
+<script src="js/config.min.js?v=202612141432" defer></script>
 <title>회피형 애착 특징 — 가까워질수록 거리를 두는 이유 | 테스트 할래말래 - 심리테스트</title>
 <meta name="description" content="회피형 애착의 특징과 연애 패턴, 연인이 회피형일 때 대하는 법, 회피형 스스로 관계를 편하게 만드는 방법을 정리했어요.">
 <link rel="canonical" href="https://testhallae.com/attach/avoidant/">
@@ -101,7 +101,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>애착 유형은 어린 시절 양육자와의 관계에서 만들어져 어른이 된 뒤 연애·우정에서도 비슷하게 나타나는 &quot;가까운 사람을 대하는 방식&quot;이에요. 연구자들은 관계 불안(버림받을까 걱정하는 정도)과 친밀감 회피(가까워지는 걸 불편해하는 정도) 두 가지 축으로 네 유형을 나눠요.</p>
 <h2>다른 유형도 알아보기</h2>
 <ul class="type-others"><li><a href="/attach/secure/">안정형</a></li><li><a href="/attach/anxious/">불안형</a></li><li><a href="/attach/fearful/">혼란형</a></li></ul>
-<div class="type-cta"><a class="btn brand" href="/attach/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta" id="cta-new"><a class="btn brand" href="/attach/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta-done" id="cta-done" hidden>
+  <button class="btn brand" id="type-share" type="button">이 유형 친구에게 공유하기</button>
+  <p class="small" id="type-share-msg" hidden>링크를 복사했어요. 친구에게 붙여넣어 보내 주세요.</p>
+  <h3>이 테스트도 해보세요</h3>
+  <ul class="type-recs"><li><a href="/love/"><b>연애할 때 나는 어떤 스타일?</b><small>썸부터 연애까지, 숨겨진 나의 연애 유형 찾기</small></a></li><li><a href="/lovelang/"><b>내가 원하는 사랑 표현 방식은?</b><small>말, 시간, 선물, 행동, 스킨십 중 나를 가장 채워주는 사랑</small></a></li><li><a href="/bigfive/"><b>Big 5 성격 검사</b><small>심리학에서 가장 널리 쓰이는 성격 5요인 모델로 보는 나</small></a></li></ul>
+</div>
+<script>(function(){var k;try{k=localStorage.getItem('done:attach')}catch(e){}if(!k)return;document.getElementById('cta-new').hidden=true;document.getElementById('cta-done').hidden=false;var mine=k==="avoidant";var b=document.getElementById('type-share');if(mine)b.textContent='내 유형 친구에게 공유하기';b.onclick=function(){var d={title:document.title,text:"회피형 — 가까워질수록 혼자만의 공간이 필요한 사람",url:"https://testhallae.com/attach/avoidant/"};if(navigator.share){navigator.share(d).catch(function(){});return}(navigator.clipboard?navigator.clipboard.writeText(d.url):Promise.reject()).then(function(){document.getElementById('type-share-msg').hidden=false}).catch(function(){prompt('이 링크를 복사해 주세요',d.url)})}})();</script>
 <h2>자주 묻는 질문</h2>
 <h3>연인이 회피형이면 어떻게 대해야 하나요?</h3>
 <p>쫓아가며 대답을 재촉하기보다 &quot;네가 준비되면 얘기하자&quot;고 공간을 주는 게 좋아요. 대신 &quot;언제쯤 얘기할 수 있을지&quot;는 꼭 약속을 받아두세요. 공간과 약속을 함께 주면 회피형도 훨씬 편하게 돌아와요.</p>

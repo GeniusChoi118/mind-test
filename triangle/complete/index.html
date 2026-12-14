@@ -29,12 +29,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=202612141426">
+<link rel="stylesheet" href="css/style.css?v=202612141432">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-<script src="js/config.min.js?v=202612141426" defer></script>
+<script src="js/config.min.js?v=202612141432" defer></script>
 <title>완전한 사랑 — 친밀감·열정·헌신이 모두 높은 관계 | 테스트 할래말래 - 심리테스트</title>
 <meta name="description" content="스턴버그 사랑의 삼각형에서 &quot;완전한 사랑&quot;의 의미와 특징, 이 상태를 오래 지키는 방법을 정리했어요.">
 <link rel="canonical" href="https://testhallae.com/triangle/complete/">
@@ -100,7 +100,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>심리학자 로버트 스턴버그(Robert Sternberg)는 1986년 사랑을 친밀감(마음이 가까운 정도), 열정(설렘과 끌림), 헌신(관계를 이어가겠다는 결심) 세 요소로 설명했어요. 세 요소가 어떻게 조합되느냐에 따라 사랑의 모양이 달라지고, 같은 커플도 시간이 지나면서 모양이 바뀌어요.</p>
 <h2>다른 유형도 알아보기</h2>
 <ul class="type-others"><li><a href="/triangle/romantic/">낭만적 사랑</a></li><li><a href="/triangle/companion/">동반자적 사랑</a></li><li><a href="/triangle/fatuous/">폭풍 같은 사랑</a></li><li><a href="/triangle/liking/">좋아함(우정 같은 사랑)</a></li><li><a href="/triangle/infatuation/">도취적 사랑</a></li><li><a href="/triangle/empty/">공허한 사랑</a></li><li><a href="/triangle/explore/">탐색 중인 사랑</a></li></ul>
-<div class="type-cta"><a class="btn brand" href="/triangle/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta" id="cta-new"><a class="btn brand" href="/triangle/">나는 어떤 유형일까? 테스트 하러 가기 →</a></div>
+<div class="type-cta-done" id="cta-done" hidden>
+  <button class="btn brand" id="type-share" type="button">이 유형 친구에게 공유하기</button>
+  <p class="small" id="type-share-msg" hidden>링크를 복사했어요. 친구에게 붙여넣어 보내 주세요.</p>
+  <h3>이 테스트도 해보세요</h3>
+  <ul class="type-recs"><li><a href="/attach/"><b>연애 애착 유형 검사</b><small>애착 이론으로 보는 나의 연애 패턴: 안정형·불안형·회피형·혼란형</small></a></li><li><a href="/love/"><b>연애할 때 나는 어떤 스타일?</b><small>썸부터 연애까지, 숨겨진 나의 연애 유형 찾기</small></a></li><li><a href="/bigfive/"><b>Big 5 성격 검사</b><small>심리학에서 가장 널리 쓰이는 성격 5요인 모델로 보는 나</small></a></li></ul>
+</div>
+<script>(function(){var k;try{k=localStorage.getItem('done:triangle')}catch(e){}if(!k)return;document.getElementById('cta-new').hidden=true;document.getElementById('cta-done').hidden=false;var mine=k==="complete";var b=document.getElementById('type-share');if(mine)b.textContent='내 유형 친구에게 공유하기';b.onclick=function(){var d={title:document.title,text:"완전한 사랑 — 친밀감·열정·헌신 모두 높음",url:"https://testhallae.com/triangle/complete/"};if(navigator.share){navigator.share(d).catch(function(){});return}(navigator.clipboard?navigator.clipboard.writeText(d.url):Promise.reject()).then(function(){document.getElementById('type-share-msg').hidden=false}).catch(function(){prompt('이 링크를 복사해 주세요',d.url)})}})();</script>
 <h2>자주 묻는 질문</h2>
 <h3>완전한 사랑이면 다툼이 없나요?</h3>
 <p>아니에요. 완전한 사랑인 커플도 다퉈요. 차이는 다툼이 관계를 흔들지 않는다는 믿음이 있다는 점이에요. 다툼 뒤에 잘 화해하는 경험이 오히려 친밀감과 헌신을 더 단단하게 만들어요.</p>
