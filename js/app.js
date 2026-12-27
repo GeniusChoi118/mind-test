@@ -380,7 +380,7 @@
         ${fromLink ? '<span class="shared-note">친구가 공유한 결과예요</span>' : ''}
         <p class="r-test">${esc(test.title)}</p>
         ${window.resultChar ? resultChar(test, R) : mascotSVG(R.color, R.look)}
-        <p class="r-you">${fromLink ? '이 친구는' : '당신은'}</p>
+        <p class="r-you">${test.youLabel ? (fromLink ? test.youLabel[1] : test.youLabel[0]) : (fromLink ? '이 친구는' : '당신은')}</p>
         <h1>${esc(R.title)}</h1>
         <p class="r-sub">${esc(resolvedSub)}</p>
         ${overall != null ? `<p class="r-score">${test.scoreLabel || (test.id === 'chrono' ? '아침형 지수' : '종합 점수')} <b>${overall}</b><small>${test.scoreUnit || '/100'}</small></p>` : ''}

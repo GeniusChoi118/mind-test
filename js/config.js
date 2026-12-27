@@ -50,6 +50,7 @@ window.RELATED_ARTICLES = {
   friend: ['empathy-types', '공감에도 종류가 있다: 생각하는 공감과 느끼는 공감'],
   stress: ['stress-coping', '스트레스 대처법, 나에게 맞는 방식은?'],
   resilience: ['resilience', '회복탄력성, 타고나는 걸까 기르는 걸까'],
+  newyear: ['growth-mindset', '성장 마인드셋, 정말 효과가 있을까?'],
   selfesteem: ['self-esteem', '건강한 자존감이란? 높을수록 좋은 걸까'],
 };
 // 위에 없는 테스트는 모두 바넘 효과 칼럼으로 연결
