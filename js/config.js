@@ -7,7 +7,7 @@ window.SITE_CONFIG = {
   siteUrl: 'https://testhallae.com', 
 
   // Google AdSense — 승인 후 입력 (비어 있으면 "광고 영역" 자리표시만 보임)
-  adsenseClient: '', // 예: 'ca-pub-1234567890123456'
+  adsenseClient: 'ca-pub-1560895704481080', // 예: 'ca-pub-1234567890123456'
   adSlots: {
     home: '',      // 메인 목록 중간
     quiz: '',      // 문제 화면 하단
@@ -103,7 +103,7 @@ window.testFAQ = function (t) {
 
 (function () {
   const c = window.SITE_CONFIG;
-  if (c.adsenseClient) {
+  if (c.adsenseClient && !document.querySelector('script[src*="adsbygoogle.js"]') && document.body && document.body.dataset.page !== '404') {
     const s = document.createElement('script');
     s.async = true;
     s.crossOrigin = 'anonymous';
